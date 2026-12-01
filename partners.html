@@ -1,94 +1,139 @@
 <!DOCTYPE html>
-<!-- saved from url=(0081)file:///I:/Vs%20code/New%20folder%20(2)/bootstrap-5.0.2-examples/cover/index.html -->
-<html lang="en" class="h-100"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
-    <meta name="generator" content="Hugo 0.84.0">
-    <title>Remote Coders</title>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Remote Coders</title>
+  <meta name="description" content="Remote Coders — Security research, programming notes, and TryHackMe walkthroughs." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.0/examples/cover/">
-    <link rel="shortcut icon" href="res/web_icon.png">
-    
-
-    <!-- Bootstrap core CSS -->
-<link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-    </style>
-
-    
-    <!-- Custom styles for this template -->
-    <link href="css/cover.css" rel="stylesheet">
-  </head>
-  <body class="d-flex h-100 text-center text-white bg-dark">
-    
-<div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
-  <header class="mb-auto">
-    <div>
-      <h3 class="float-md-start mb-0">Partners</h3>
-      <nav class="nav nav-masthead justify-content-center float-md-end">
-        <a class="nav-link" aria-current="page" href="index.html">Home</a>
-        <a class="nav-link" href="blogs.html">Blogs</a>
-        <a class="nav-link" href="tryhackme.html">THM WALKTHROUGHS</a>
-        <a class="nav-link" href="partners.html">Partners</a>
-        <a class="nav-link" href="supporters.html">Supporters</a>
-        <a class="nav-link" href="contact us.html">Contact Us</a>
-        <a class="nav-link" href="about us.html">About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
-<main class="px-3">
-   
-                <div class="both">
-    <div class="box">
-      <div class="imgBx">
-          <img src="res/cybermaartial.jpg">
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Remote Coders</p>
+            <p class="hud faint rhs">Remote Coders</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>Remote Coders</h1>
+          
+        </div>
+
+        <div class="article-wrap">
+          <div class="prose">
+<div>
+    <div>
+      <div>
+          <img src="res/cybermaartial.jpg" />
       </div>
-      <div class="content">
-          <h2>cyber maartial <br>
-              <span>Owner - Ajax Walter <br>
-                  Founder Of Cyber Martial <br>
+      <div>
+          <h2>cyber maartial <br />
+              <span>Owner - Ajax Walter <br />
+                  Founder Of Cyber Martial <br />
                   <a href="https://linktr.ee/TechnicalGuys">https://linktr.ee/TechnicalGuys</a></span>
           </h2>
       </div>
   </div>    
-                 <div class="box">
-      <div class="imgBx">
-          <img src="res/hack devs.jpg">
+                 <div>
+      <div>
+          <img src="res/hack devs.jpg" />
       </div>
-      <div class="content">
-          <h2>Hack Devs<br>
-              <span>Owner - MG Hacker <br>
-                  Founder Of Hack Devs <br>
+      <div>
+          <h2>Hack Devs<br />
+              <span>Owner - MG Hacker <br />
+                  Founder Of Hack Devs <br />
                   <a href="https://hack-devs.netlify.app">https://hack-devs.netlify.app</a>
               </span>
           </h2>
       </div>
   </div>  
            
-                <div class="box">
-    <div class="imgBx">
-        <img src="res/Network Slutter.jpg">
+                <div>
+    <div>
+        <img src="res/Network Slutter.jpg" />
     </div>
-    <div class="content">
-        <h2>Network Slutter<br>
-            <span>Owner - OffShake <br>
-                Founder Of Network Slutter <br>
+    <div>
+        <h2>Network Slutter<br />
+            <span>Owner - OffShake <br />
+                Founder Of Network Slutter <br />
                 <a href="https://telegram.me/netslutter">https://telegram.me/netslutter</a>
             </span>
         </h2>
@@ -97,15 +142,44 @@
      
   
   
-</main>
-  <br>
-  <br><br>
-  <footer class="mt-auto text-white-50">
-    <hr>
-    © 2022 Remote Coders(A Community for Hackers and Programmars) <br> by - Tanmay Tiwari
-    <br>
-  </footer>
 </div>
-<script src=index.js></script>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+  <script defer src="js/rc-ui.js"></script>
 </body>
 </html>

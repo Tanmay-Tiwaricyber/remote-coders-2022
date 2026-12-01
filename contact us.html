@@ -1,206 +1,217 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Tanmay Tiwari" />
-  <meta name="description" content="Contact Remote Coders via WhatsApp or Telegram." />
-  <meta name="theme-color" content="#000000" />
-  <title>Remote Coders — Contact</title>
-
-  <!-- Favicon -->
+  <meta name="author" content="Tanmay Tiwari, Remote Coders" />
+  <title>Remote Coders — Contact Us</title>
+  <meta name="description" content="Contact Remote Coders with ideas, feedback, or collaboration requests." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
-  <!-- Page CSS -->
-  <link rel="stylesheet" href="CSS/contact.css" />
-
-  <!-- Global JS -->
-  <script defer src="index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link active" aria-current="page" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html" aria-current="page">> Contact Us</a>
-        <a class="overlay-link" href="about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink active" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html"><span class="chip">Contact</span></a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-<!--         <p class="status monospace" data-reveal>
-          <span class="dot"></span> SYS: ONLINE • CONTACT
-        </p> -->
-        <h1 class="hero-title glitch" data-text="CONTACT" data-reveal>CONTACT</h1>
-        <p class="hero-subtitle monospace" data-reveal>
-          Reach out via WhatsApp. Telegram group status: Not available.
-        </p>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact-section">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Brand / Logo -->
-          <div class="card tilt contact-card" data-reveal>
-            <div class="thumb">
-              <img src="logo.png" alt="Remote Coders logo" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">Remote Coders</div>
-              <h3 class="title">We’re listening.</h3>
-              <p class="excerpt">
-                Community for hackers and programmers. Ping us if you’ve got ideas,
-                feedback, or collaboration requests.
-              </p>
-              <div class="contact-list monospace">
-                <div class="row">
-                  <span class="k">Timezone</span>
-                  <span class="v">IST (UTC+5:30)</span>
-                </div>
-                <div class="row">
-                  <span class="k">Response</span>
-                  <span class="v">Typically within 24h</span>
-                </div>
-              </div>
-            </div>
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Contact</p>
+            <p class="hud faint rhs">IST (UTC+5:30) · Response within 24h</p>
           </div>
-
-          <!-- WhatsApp -->
-          <div class="card tilt contact-card" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Direct Message</div>
-              <h3 class="title">WhatsApp</h3>
-              <p class="excerpt">Message Silent Programmer on WhatsApp.</p>
-
-              <div class="contact-info">
-                <span class="mono-pill">ERROR 404</span>
-                <div class="actions">
-                  <a class="btn btn-primary" href="#" target="_blank" rel="noopener">> Chat</a>
-                  <button id="copyPhone" class="btn btn-ghost" type="button">> Copy</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Telegram -->
-          <div class="card tilt contact-card" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Community</div>
-              <h3 class="title">Telegram Group</h3>
-              <p class="excerpt">Group status is currently not available.</p>
-
-              <div class="contact-info">
-                <span class="mono-pill">t.me/remote_coders</span>
-                <div class="actions">
-                  <a class="btn btn-ghost is-disabled" href="https://t.me/remote_coders" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">> Open</a>
-                  <span class="note monospace">Soon</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        <!-- Callout -->
-        <div class="callout mono-center" data-reveal>
-          <div class="callout-inner">
-            <h2 class="glitch" data-text="BUILD WITH US">BUILD WITH US</h2>
-            <p class="hero-subtitle monospace">Want to contribute posts, THM writeups, or tools?</p>
-            <a class="btn btn-primary" href="blogs.html">> Explore Blogs</a>
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>Get in <span class="app-hl">touch</span>.</h1>
+          <p class="hero-sub" data-reveal>
+            Have ideas, feedback, or collaboration requests? Reach out to Remote Coders through our community channels.
+          </p>
+        </div>
+
+        <!-- 3-Column Contact Cards -->
+        <div class="grid-3">
+          <div class="gcard" data-reveal>
+            <div>
+              <div class="gcard-thumb contain" style="height:120px">
+                <pre class="ascii-logo ascii-logo-sm" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+              </div>
+              <div class="gcard-top"><span class="hud app-hl">Remote Coders</span><span class="hud faint">01</span></div>
+              <h3>We're listening.</h3>
+              <p>Community for hackers and programmers. Ping us if you've got ideas, feedback, or collaboration requests.</p>
+            </div>
+            <div class="table-wrap" style="margin-top:20px;border:1px solid var(--line)">
+              <table>
+                <tbody>
+                  <tr><td class="hud faint" style="padding:10px 14px">Timezone</td><td style="padding:10px 14px"><strong>IST (UTC+5:30)</strong></td></tr>
+                  <tr><td class="hud faint" style="padding:10px 14px">Response</td><td style="padding:10px 14px"><strong>Typically within 24h</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="gcard" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud app-hl">Direct Message</span><span class="hud faint">02</span></div>
+              <h3>WhatsApp</h3>
+              <p>Message Silent Programmer on WhatsApp for direct inquiries and collaboration.</p>
+              <div class="chips" style="margin-top:18px">
+                <span class="chip-sm">Status: Unavailable (404)</span>
+              </div>
+            </div>
+            <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
+              <span class="btn btn-outline" aria-disabled="true" style="opacity:.5;cursor:not-allowed">WhatsApp Offline</span>
+            </div>
+          </div>
+
+          <div class="gcard" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud app-hl">Community</span><span class="hud faint">03</span></div>
+              <h3>Telegram Group</h3>
+              <p>Group status is currently not available. Check back soon for community updates.</p>
+              <div class="chips" style="margin-top:18px">
+                <span class="chip-sm hot">t.me/remote_coders</span>
+                <span class="chip-sm">Coming Soon</span>
+              </div>
+            </div>
+            <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
+              <a class="btn btn-outline" href="https://t.me/remote_coders" target="_blank" rel="noopener">Open Telegram</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split CTA -->
+        <div class="split-cta">
+          <div class="split-panel" data-reveal>
+            <p class="hud app-hl">Contribute</p>
+            <h2>Build with us.</h2>
+            <p>Want to contribute technical posts, TryHackMe writeups, or open-source security tools?</p>
+          </div>
+          <div class="action-panel" data-reveal>
+            <p class="hud">Explore</p>
+            <h3>Browse our existing blogs and walkthroughs.</h3>
+            <a class="btn" href="blogs.html">Explore Blogs</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html">Blogs</a>
-          <a href="tryhackme.html">THM</a>
-          <a href="contact us.html" aria-current="page">Contact</a>
-          <a href="about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
-
-  <!-- Page script -->
-  <script>
-    document.documentElement.classList.remove('no-js');
-
-    // Copy WhatsApp number
-    (function () {
-      const btn = document.getElementById('copyPhone');
-      if (!btn) return;
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('+916306256015');
-          const prev = btn.textContent;
-          btn.textContent = '> Copied!';
-          setTimeout(() => btn.textContent = prev, 1200);
-        } catch (e) {
-          const prev = btn.textContent;
-          btn.textContent = '> Press Ctrl+C';
-          setTimeout(() => btn.textContent = prev, 1500);
-        }
-      });
-    })();
-  </script>
+  <script defer src="js/rc-ui.js"></script>
 </body>
 </html>
-

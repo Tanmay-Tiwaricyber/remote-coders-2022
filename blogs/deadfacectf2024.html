@@ -1,245 +1,205 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Tanmay Tiwari" />
-  <meta name="description" content="DEADFACE CTF 2024 write-ups: misc challenges and SkyWave SQL series." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="author" content="Remote Coders" />
   <title>Remote Coders — DEADFACE CTF 2024</title>
-
-  <!-- Favicon -->
+  <meta name="description" content="DEADFACE CTF 2024 write-ups: misc challenges and SkyWave SQL series." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="../res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="../CSS/style.css" />
-  <!-- Page CSS -->
-  <link rel="stylesheet" href="../CSS/deadface.css" />
-
-  <!-- Global JS -->
-  <script defer src="../index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="../index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link active" href="../blogs.html" aria-current="page">Blogs</a></li>
-          <li><a class="nav-link" href="../tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="../contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="../about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="../index.html">> Home</a>
-        <a class="overlay-link" href="../blogs.html">> Blogs</a>
-        <a class="overlay-link" href="../tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="../contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="../about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="../blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="../contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="../about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="../blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="../index.html">Home</a>
+      <a class="mlink" href="../blogs.html">Blogs</a>
+      <a class="mlink" href="../tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="../contact us.html">Contact</a>
+      <a class="mlink" href="../about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="../blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <!-- <p class="status monospace" data-reveal>
-          <span class="dot"></span> SYS: ONLINE • DEADFACE CTF 2024
-        </p> -->
-        <h1 class="hero-title glitch" data-text="DEADFACE CTF 2024" data-reveal>DEADFACE CTF 2024</h1>
-        <p class="hero-subtitle monospace" data-reveal>
-          Misc puzzles and the SkyWave SQL series — clean write-ups and methodology.
-        </p>
-      </div>
-    </section>
-
-    <!-- Toolbar (reuses blog-toolbar for global filter script) -->
-    <section class="blog-toolbar">
-      <div class="container">
-        <input id="search" class="search-input monospace" type="search" placeholder="Search challenges, tags..." aria-label="Search challenges" />
-        <div class="tags" role="toolbar" aria-label="Filter by tag">
-          <button class="tag monospace" data-tag="misc" aria-pressed="false">#misc</button>
-          <button class="tag monospace" data-tag="sql" aria-pressed="false">#sql</button>
-          <button class="tag monospace" data-tag="deadface" aria-pressed="false">#deadface</button>
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Article</p>
+            <p class="hud faint rhs">Remote Coders · Knowledge Base</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CTF Grid (reuses blog-card for global filter script) -->
-    <section class="ctf-section">
-      <div class="container">
-        <div id="ctfGrid" class="blog-grid">
-          <!-- Sleeping (Marble) Beauty -->
-          <a href="deadface/Sleeping (Marble) Beauty.html" class="card tilt blog-card" data-reveal
-             data-tags="misc deadface" data-title="Sleeping (Marble) Beauty" data-date="2024-10-21">
-            <div class="thumb">
-              <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/sleepingmarblebeauty.jpg" alt="Sleeping (Marble) Beauty" />
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">21 October 2024 • Misc</div>
-              <h3 class="title">Sleeping (Marble) Beauty</h3>
-              <p class="excerpt">Image-based riddle — decode the hint and extract the flag.</p>
-              <div class="thm-badges">
-                <span class="chip monospace">#misc</span>
-                <span class="chip monospace">#deadface</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <!-- Winning Factors -->
-          <a href="deadface/Winning Factors.html" class="card tilt blog-card" data-reveal
-             data-tags="misc deadface" data-title="Winning Factors" data-date="2024-10-21">
-            <div class="thumb">
-              <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/winningfactors.jpg" alt="Winning Factors" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">21 October 2024 • Misc</div>
-              <h3 class="title">Winning Factors</h3>
-              <p class="excerpt">Spot the hidden message, then transform it to the correct format.</p>
-              <div class="thm-badges">
-                <span class="chip monospace">#misc</span>
-                <span class="chip monospace">#deadface</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <!-- Missing Pieces -->
-          <a href="deadface/Missing Pieces.html" class="card tilt blog-card" data-reveal
-             data-tags="misc deadface" data-title="Missing Pieces" data-date="2024-10-21">
-            <div class="thumb">
-              <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/missingpieces.jpg" alt="Missing Pieces" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">21 October 2024 • Misc</div>
-              <h3 class="title">Missing Pieces</h3>
-              <p class="excerpt">Reconstruct and analyze — find what doesn’t belong.</p>
-              <div class="thm-badges">
-                <span class="chip monospace">#misc</span>
-                <span class="chip monospace">#deadface</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <!-- SkyWave 1: High Tower -->
-          <a href="deadface/skywave1-hightower.html" class="card tilt blog-card" data-reveal
-             data-tags="sql deadface skywave" data-title="SkyWave 1: High Tower" data-date="2024-10-22">
-            <div class="thumb">
-              <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 1: High Tower" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">22 October 2024 • SQL</div>
-              <h3 class="title">SkyWave 1: High Tower</h3>
-              <p class="excerpt">Initial foothold: enumerate endpoints and validate SQLi vector.</p>
-              <div class="thm-badges">
-                <span class="chip monospace">#sql</span>
-                <span class="chip monospace">#skywave</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <!-- SkyWave 2: Trifecta -->
-          <a href="deadface/skywave2-Trifecta.html" class="card tilt blog-card" data-reveal
-             data-tags="sql deadface skywave" data-title="SkyWave 2: Trifecta" data-date="2024-10-22">
-            <div class="thumb">
-              <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 2: Trifecta" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">22 October 2024 • SQL</div>
-              <h3 class="title">SkyWave 2: Trifecta</h3>
-              <p class="excerpt">Refine injection payloads and pivot to extract critical data.</p>
-              <div class="thm-badges">
-                <span class="chip monospace">#sql</span>
-                <span class="chip monospace">#skywave</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <!-- SkyWave 3: Rabbit Ears -->
-          <a href="deadface/skywave3-Rabbit Ears.html" class="card tilt blog-card" data-reveal
-             data-tags="sql deadface skywave" data-title="SkyWave 3: Rabbit Ears" data-date="2024-10-22">
-            <div class="thumb">
-              <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 3: Rabbit Ears" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">22 October 2024 • SQL</div>
-              <h3 class="title">SkyWave 3: Rabbit Ears</h3>
-              <p class="excerpt">Escalate: automate enumeration and piece together the final flag.</p>
-              <div class="thm-badges">
-                <span class="chip monospace">#sql</span>
-                <span class="chip monospace">#skywave</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
+          </div>
+          <h1 data-reveal>DEADFACE CTF 2024</h1>
+          <p class="hero-sub" data-reveal>Misc puzzles and the SkyWave SQL series — clean write-ups and methodology.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Callout -->
-    <section class="callout" data-reveal>
-      <div class="container">
-        <div class="callout-inner">
-          <h2 class="glitch" data-text="MORE CTF WRITEUPS">MORE CTF WRITEUPS</h2>
-          <a class="btn btn-primary" href="../blogs.html">> Explore Blogs</a>
+        <div class="toolbar">
+          <div class="toolbar-in">
+            <input id="search" class="search-input" type="search" placeholder="Search challenges, tags..." aria-label="Search challenges, tags..." />
+            <div class="tag-bar" role="toolbar" aria-label="Filter by tag"><button class="tag-btn" type="button" data-tag="misc">#misc</button><button class="tag-btn" type="button" data-tag="sql">#sql</button><button class="tag-btn" type="button" data-tag="deadface">#deadface</button></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="gcard" href="deadface/Sleeping (Marble) Beauty.html" data-filter-card data-tags="misc deadface" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/sleepingmarblebeauty.jpg" alt="Sleeping (Marble) Beauty" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">21 October 2024 • Misc</span><span class="hud faint">01</span></div>
+              <h3>Sleeping (Marble) Beauty</h3>
+              <p>Image-based riddle — decode the hint and extract the flag.</p>
+              <div class="chips"><span class="chip-sm">#misc</span><span class="chip-sm">#deadface</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="deadface/Winning Factors.html" data-filter-card data-tags="misc deadface" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/winningfactors.jpg" alt="Winning Factors" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">21 October 2024 • Misc</span><span class="hud faint">02</span></div>
+              <h3>Winning Factors</h3>
+              <p>Spot the hidden message, then transform it to the correct format.</p>
+              <div class="chips"><span class="chip-sm">#misc</span><span class="chip-sm">#deadface</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="deadface/Missing Pieces.html" data-filter-card data-tags="misc deadface" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/missingpieces.jpg" alt="Missing Pieces" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">21 October 2024 • Misc</span><span class="hud faint">03</span></div>
+              <h3>Missing Pieces</h3>
+              <p>Reconstruct and analyze — find what doesn’t belong.</p>
+              <div class="chips"><span class="chip-sm">#misc</span><span class="chip-sm">#deadface</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="deadface/skywave1-hightower.html" data-filter-card data-tags="sql deadface skywave" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 1: High Tower" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">22 October 2024 • SQL</span><span class="hud faint">04</span></div>
+              <h3>SkyWave 1: High Tower</h3>
+              <p>Initial foothold: enumerate endpoints and validate SQLi vector.</p>
+              <div class="chips"><span class="chip-sm">#sql</span><span class="chip-sm">#skywave</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="deadface/skywave2-Trifecta.html" data-filter-card data-tags="sql deadface skywave" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 2: Trifecta" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">22 October 2024 • SQL</span><span class="hud faint">05</span></div>
+              <h3>SkyWave 2: Trifecta</h3>
+              <p>Refine injection payloads and pivot to extract critical data.</p>
+              <div class="chips"><span class="chip-sm">#sql</span><span class="chip-sm">#skywave</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="deadface/skywave3-Rabbit Ears.html" data-filter-card data-tags="sql deadface skywave" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 3: Rabbit Ears" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">22 October 2024 • SQL</span><span class="hud faint">06</span></div>
+              <h3>SkyWave 3: Rabbit Ears</h3>
+              <p>Escalate: automate enumeration and piece together the final flag.</p>
+              <div class="chips"><span class="chip-sm">#sql</span><span class="chip-sm">#skywave</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="../blogs.html" aria-current="page">Blogs</a>
-          <a href="../tryhackme.html">THM</a>
-          <a href="../contact us.html">Contact</a>
-          <a href="../about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="../blogs.html">Blogs</a></li>
+            <li><a href="../tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="../contact us.html">Contact Us</a></li>
+            <li><a href="../about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="../Download Center.html">Download Center</a></li>
+            <li><a href="../partners.html">Partners</a></li>
+            <li><a href="../supporters.html">Supporters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
-
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <script defer src="../js/rc-ui.js"></script>
 </body>
 </html>

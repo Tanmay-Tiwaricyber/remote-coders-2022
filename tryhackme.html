@@ -1,310 +1,225 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Tanmay Tiwari" />
-  <meta name="description" content="Remote Coders — TryHackMe Walkthroughs: AOC, CTFs, boot2root rooms." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="author" content="Remote Coders" />
   <title>Remote Coders — THM Walkthroughs</title>
-
-  <!-- Favicon -->
+  <meta name="description" content="Remote Coders — TryHackMe Walkthroughs: AOC, CTFs, boot2root rooms." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
-  <!-- Page CSS -->
-  <link rel="stylesheet" href="CSS/tryhackme.css" />
-
-  <!-- Global JS -->
-  <script defer src="index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link active" aria-current="page" href="tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html" aria-current="page">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <p class="status monospace" data-reveal>
-          <span class="dot"></span> SYS: ONLINE • TRYHACKME WALKTHROUGHS
-        </p>
-        <h1 class="hero-title glitch" data-text="THM WALKTHROUGHS" data-reveal>THM WALKTHROUGHS</h1>
-        <p class="hero-subtitle monospace" data-reveal>
-          Advent of Cyber, CTFs, and boot2root — clean writeups with methodology.
-        </p>
-      </div>
-    </section>
-
-    <!-- Toolbar -->
-    <section class="thm-toolbar">
-      <div class="container">
-        <input id="search" class="search-input monospace" type="search" placeholder="Search rooms, tags, years..." aria-label="Search rooms" />
-        <div class="tags" role="toolbar" aria-label="Filter by tag">
-          <button class="tag monospace" data-tag="aoc" aria-pressed="false">#aoc</button>
-          <button class="tag monospace" data-tag="ctf" aria-pressed="false">#ctf</button>
-          <button class="tag monospace" data-tag="boot2root" aria-pressed="false">#boot2root</button>
-          <button class="tag monospace" data-tag="linux" aria-pressed="false">#linux</button>
-          <button class="tag monospace" data-tag="windows" aria-pressed="false">#windows</button>
-          <button class="tag monospace" data-tag="2022" aria-pressed="false">#2022</button>
-          <button class="tag monospace" data-tag="2023" aria-pressed="false">#2023</button>
-          <button class="tag monospace" data-tag="2024" aria-pressed="false">#2024</button>
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>THM WALKTHROUGHS</p>
+            <p class="hud faint rhs">Remote Coders</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Rooms Grid -->
-    <section class="thm-section">
-      <div class="container">
-        <div id="roomGrid" class="room-grid">
-          <!-- AOC 2022 -->
-          <a href="aoc2022.html" class="card tilt room-card" data-reveal
-             data-tags="aoc 2022 ctf event" data-title="AOC 2022" data-difficulty="easy">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/62c435d1f4d84a005f5df811-1728982657816" alt="AOC 2022" />
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">2022 • Event</div>
-              <h3 class="title">AOC 2022</h3>
-              <p class="excerpt">Advent of Cyber 2022 solutions and notes.</p>
-              <div class="thm-badges">
-                <span class="chip chip--easy monospace">easy</span>
-                <span class="chip monospace">#aoc</span>
-                <span class="chip monospace">#ctf</span>
-              </div>
-              <span class="arrow monospace">></span>
+          </div>
+          <h1 data-reveal>THM WALKTHROUGHS</h1>
+          <p class="hero-sub" data-reveal>Advent of Cyber, CTFs, and boot2root — clean writeups with methodology.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-in">
+            <input id="search" class="search-input" type="search" placeholder="Search rooms, tags, years..." aria-label="Search rooms, tags, years..." />
+            <div class="tag-bar" role="toolbar" aria-label="Filter by tag"><button class="tag-btn" type="button" data-tag="aoc">#aoc</button><button class="tag-btn" type="button" data-tag="ctf">#ctf</button><button class="tag-btn" type="button" data-tag="boot2root">#boot2root</button><button class="tag-btn" type="button" data-tag="linux">#linux</button><button class="tag-btn" type="button" data-tag="windows">#windows</button><button class="tag-btn" type="button" data-tag="2022">#2022</button><button class="tag-btn" type="button" data-tag="2023">#2023</button><button class="tag-btn" type="button" data-tag="2024">#2024</button><button class="tag-btn" type="button" data-tag="2026">#2026</button></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="gcard" href="aoc-2026-day1-writeup.html" data-filter-card data-tags="aoc 2026 ctf event windows" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1794583718136" alt="Advent of Cyber 2026 Day 1" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">2026 • Event</span><span class="hud app-hl">NEW</span></div>
+              <h3>AOC 2026 — Day 1</h3>
+              <p>User Accounts &amp; Event Viewer (4720 / 4624) writeup on ElfOS.</p>
+              <div class="chips"><span class="chip-sm hot">easy</span><span class="chip-sm">#aoc</span><span class="chip-sm">#2026</span><span class="chip-sm">#windows</span></div>
             </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- AOC 2023 -->
-          <a href="aoc2023.html" class="card tilt room-card" data-reveal
-             data-tags="aoc 2023 ctf event" data-title="AOC 2023" data-difficulty="easy">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/62c435d1f4d84a005f5df811-1728982657816" alt="AOC 2023" />
+          <a class="gcard" href="aoc2022.html" data-filter-card data-tags="aoc 2022 ctf event" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/room-icons/62c435d1f4d84a005f5df811-1728982657816" alt="AOC 2022" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">2022 • Event</span><span class="hud faint">01</span></div>
+              <h3>AOC 2022</h3>
+              <p>Advent of Cyber 2022 solutions and notes.</p>
+              <div class="chips"><span class="chip-sm">easy</span><span class="chip-sm">#aoc</span><span class="chip-sm">#ctf</span></div>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">2023 • Event</div>
-              <h3 class="title">AOC 2023</h3>
-              <p class="excerpt">Daily room writeups with reasoning.</p>
-              <div class="thm-badges">
-                <span class="chip chip--easy monospace">easy</span>
-                <span class="chip monospace">#aoc</span>
-                <span class="chip monospace">#ctf</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- AOC '23 Side Quest -->
-          <a href="thm/aocsidequest2023.html" class="card tilt room-card" data-reveal
-             data-tags="aoc 2023 ctf sidequest" data-title="AOC'23 Side Quest" data-difficulty="medium">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/62c435d1f4d84a005f5df811/room-content/9c33c0b93029579bbba5deeb37356ebc.png" alt="AOC 2023 Side Quest" />
+          <a class="gcard" href="aoc2023.html" data-filter-card data-tags="aoc 2023 ctf event" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/room-icons/62c435d1f4d84a005f5df811-1728982657816" alt="AOC 2023" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">2023 • Event</span><span class="hud faint">02</span></div>
+              <h3>AOC 2023</h3>
+              <p>Daily room writeups with reasoning.</p>
+              <div class="chips"><span class="chip-sm">easy</span><span class="chip-sm">#aoc</span><span class="chip-sm">#ctf</span></div>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">2023 • Event</div>
-              <h3 class="title">AOC'23 Side Quest</h3>
-              <p class="excerpt">Extra challenges with deeper dives.</p>
-              <div class="thm-badges">
-                <span class="chip chip--med monospace">medium</span>
-                <span class="chip monospace">#aoc</span>
-                <span class="chip monospace">#ctf</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- Retro -->
-          <a href="thm/retro.html" class="card tilt room-card" data-reveal
-             data-tags="boot2root windows ctf" data-title="Retro" data-difficulty="easy">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/a222ca9fb08b8bdc9e10a0f6ba41ea99.jpeg" alt="Retro room" />
+          <a class="gcard" href="thm/aocsidequest2023.html" data-filter-card data-tags="aoc 2023 ctf sidequest" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/62c435d1f4d84a005f5df811/room-content/9c33c0b93029579bbba5deeb37356ebc.png" alt="AOC 2023 Side Quest" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">2023 • Event</span><span class="hud faint">03</span></div>
+              <h3>AOC&#x27;23 Side Quest</h3>
+              <p>Extra challenges with deeper dives.</p>
+              <div class="chips"><span class="chip-sm">medium</span><span class="chip-sm">#aoc</span><span class="chip-sm">#ctf</span></div>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">Boot2Root • Windows</div>
-              <h3 class="title">Retro</h3>
-              <p class="excerpt">Enumeration to privilege escalation, end-to-end.</p>
-              <div class="thm-badges">
-                <span class="chip chip--easy monospace">easy</span>
-                <span class="chip monospace">#boot2root</span>
-                <span class="chip monospace">#windows</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- Mr Robot CTF -->
-          <a href="thm/mr.robot-ctf.html" class="card tilt room-card" data-reveal
-             data-tags="ctf linux web boot2root" data-title="Mr Robot CTF" data-difficulty="hard">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/7a8797ae59733f2a72f0e8a8748be128.jpeg" alt="Mr Robot CTF" />
+          <a class="gcard" href="thm/retro.html" data-filter-card data-tags="boot2root windows ctf" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/room-icons/a222ca9fb08b8bdc9e10a0f6ba41ea99.jpeg" alt="Retro room" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">Boot2Root • Windows</span><span class="hud faint">04</span></div>
+              <h3>Retro</h3>
+              <p>Enumeration to privilege escalation, end-to-end.</p>
+              <div class="chips"><span class="chip-sm">easy</span><span class="chip-sm">#boot2root</span><span class="chip-sm">#windows</span></div>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">CTF • Linux/Web</div>
-              <h3 class="title">Mr Robot CTF</h3>
-              <p class="excerpt">OSINT, web foothold, and privesc walkthrough.</p>
-              <div class="thm-badges">
-                <span class="chip chip--hard monospace">hard</span>
-                <span class="chip monospace">#ctf</span>
-                <span class="chip monospace">#linux</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- AOC 2024 -->
-          <a href="aoc2024.html" class="card tilt room-card" data-reveal
-             data-tags="aoc 2024 ctf event" data-title="AOC 2024" data-difficulty="easy">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/62c435d1f4d84a005f5df811-1728982657816" alt="AOC 2024" />
+          <a class="gcard" href="thm/mr.robot-ctf.html" data-filter-card data-tags="ctf linux web boot2root" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/room-icons/7a8797ae59733f2a72f0e8a8748be128.jpeg" alt="Mr Robot CTF" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">CTF • Linux/Web</span><span class="hud faint">05</span></div>
+              <h3>Mr Robot CTF</h3>
+              <p>OSINT, web foothold, and privesc walkthrough.</p>
+              <div class="chips"><span class="chip-sm">hard</span><span class="chip-sm">#ctf</span><span class="chip-sm">#linux</span></div>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">2024 • Event</div>
-              <h3 class="title">AOC 2024</h3>
-              <p class="excerpt">Fresh AOC runs with concise answers.</p>
-              <div class="thm-badges">
-                <span class="chip chip--easy monospace">easy</span>
-                <span class="chip monospace">#aoc</span>
-                <span class="chip monospace">#ctf</span>
-              </div>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <a href="aoc2025pretrack.html" class="card tilt room-card" data-reveal
-             data-tags="aoc 2024 ctf event" data-title="AOC 2025 Pre Track" data-difficulty="easy">
-            <div class="thumb">
-              <img src="https://tryhackme-images.s3.amazonaws.com/room-icons/6228f0d4ca8e57005149c3e3-1763126908480" alt="AOC 2025 Pre Track" />
+          <a class="gcard" href="aoc2024.html" data-filter-card data-tags="aoc 2024 ctf event" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/room-icons/62c435d1f4d84a005f5df811-1728982657816" alt="AOC 2024" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">2024 • Event</span><span class="hud faint">06</span></div>
+              <h3>AOC 2024</h3>
+              <p>Fresh AOC runs with concise answers.</p>
+              <div class="chips"><span class="chip-sm">easy</span><span class="chip-sm">#aoc</span><span class="chip-sm">#ctf</span></div>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">2025 • Event</div>
-              <h3 class="title">AOC 2025 Pre Track</h3>
-              <p class="excerpt">Fresh AOC runs with concise answers.</p>
-              <div class="thm-badges">
-                <span class="chip chip--easy monospace">easy</span>
-                <span class="chip monospace">#aoc</span>
-                <span class="chip monospace">#ctf</span>
-              </div>
-              <span class="arrow monospace">></span>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="aoc2025pretrack.html" data-filter-card data-tags="aoc 2024 ctf event" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/room-icons/6228f0d4ca8e57005149c3e3-1763126908480" alt="AOC 2025 Pre Track" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">2025 • Event</span><span class="hud faint">07</span></div>
+              <h3>AOC 2025 Pre Track</h3>
+              <p>Fresh AOC runs with concise answers.</p>
+              <div class="chips"><span class="chip-sm">easy</span><span class="chip-sm">#aoc</span><span class="chip-sm">#ctf</span></div>
             </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html">Blogs</a>
-          <a href="tryhackme.html" aria-current="page">THM</a>
-          <a href="contact us.html">Contact</a>
-          <a href="about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
-
-  <!-- Page filtering script -->
-  <script>
-    document.documentElement.classList.remove('no-js');
-
-    (function thmFilters() {
-      const input = document.getElementById('search');
-      const tags = Array.from(document.querySelectorAll('.thm-toolbar .tag'));
-      const cards = Array.from(document.querySelectorAll('.room-card'));
-      const norm = s => (s || '').toLowerCase().trim();
-
-      let activeTags = new Set();
-
-      function matches(card, q, tagSet) {
-        const hay = [
-          card.dataset.title,
-          card.dataset.tags,
-          card.textContent
-        ].join(' ').toLowerCase();
-
-        const qOk = !q || hay.includes(q);
-        const tOk = !tagSet.size || [...tagSet].every(t => (card.dataset.tags || '').toLowerCase().includes(t));
-        return qOk && tOk;
-      }
-
-      function apply() {
-        const q = norm(input.value);
-        cards.forEach(c => {
-          c.style.display = matches(c, q, activeTags) ? '' : 'none';
-        });
-      }
-
-      input.addEventListener('input', apply);
-
-      tags.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const t = btn.dataset.tag.toLowerCase();
-          const pressed = btn.getAttribute('aria-pressed') === 'true';
-          btn.setAttribute('aria-pressed', String(!pressed));
-          if (pressed) activeTags.delete(t); else activeTags.add(t);
-          apply();
-        });
-      });
-
-      apply();
-    })();
-  </script>
+  <script defer src="js/rc-ui.js"></script>
 </body>
 </html>
-

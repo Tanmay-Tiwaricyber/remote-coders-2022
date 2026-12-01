@@ -1,153 +1,180 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Tanmay Tiwari" />
-  <meta name="description" content="DEADFACE CTF 2024 — SkyWave 1: High Tower challenge write-up. Find tower_id near 220 ft elevation using SQL." />
-  <meta name="theme-color" content="#000000" />
-  <title>Remote Coders — SkyWave 1: High Tower | DEADFACE CTF</title>
-
-  <!-- Favicon -->
-  <link rel="shortcut icon" href="../../res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="../../CSS/style.css" />
-  <!-- Page CSS (reused) -->
-  <link rel="stylesheet" href="../../CSS/challenge.css" />
-
-  <!-- Global JS -->
-  <script defer src="../../index.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Coders — SkyWave 1: High Tower | DEADFACE CTF</title>
+<meta name="description" content="DEADFACE CTF 2024 — SkyWave 1: High Tower challenge write-up. Find tower_id near 220 ft elevation using SQL.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/rc-design.css">
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="../../index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
       </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="../../index.html">Home</a></li>
-          <li><a class="nav-link" href="../../blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="../../tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="../../contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="../../about us.html">About Us</a></li>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink active" href="../../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
         </ul>
       </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="../../blogs/deadfacectf2024.html">DEADFACE Archive</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
+  </div>
+</header>
 
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="../../index.html">> Home</a>
-        <a class="overlay-link" href="../../blogs.html">> Blogs</a>
-        <a class="overlay-link" href="../../tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="../../contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="../../about us.html">> About Us</a>
-      </nav>
-    </div>
-  </header>
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../../index.html">Home</a>
+    <a class="mlink" href="../../blogs.html">Blogs</a>
+    <a class="mlink" href="../../tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="../../blogs/deadfacectf2024.html">DEADFACE Archive</a>
+</div>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <nav class="breadcrumbs monospace" aria-label="Breadcrumb" data-reveal>
-          <a href="../../index.html">Home</a> /
-          <a href="../../blogs.html">Blogs</a> /
-          <a href="../deadfacectf2024.html">DEADFACE CTF 2024</a> /
-          <span aria-current="page">SkyWave 1: High Tower</span>
-        </nav>
-        <h1 class="hero-title glitch" data-text="SKYWAVE 1: HIGH TOWER" data-reveal>SKYWAVE 1: HIGH TOWER</h1>
-        <p class="post-meta monospace" data-reveal>SQL • Enumeration • 5 pts</p>
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>DEADFACE CTF</p>
+          <p class="hud faint rhs">Remote Coders · CTF Writeup</p>
+        </div>
       </div>
-    </section>
 
-    <!-- Challenge -->
-    <section class="challenge-section">
-      <div class="container">
-        <div class="challenge-grid">
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave challenge banner" loading="eager" decoding="async">
+          <div class="app-name-row">
+            <span class="num-pill">CTF</span>
+            <span class="app-wordmark">Remote<span>Coders</span></span>
+          </div>
+        </div>
 
-          <!-- Banner -->
-          <figure class="card banner-card" data-reveal>
-            <div class="thumb">
-              <img loading="lazy"
-                   src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg"
-                   alt="SkyWave challenge banner" />
-            </div>
-          </figure>
+        <h1 data-reveal>SKYWAVE 1: HIGH TOWER</h1>
+        <p class="hero-sub" data-reveal>Step-by-step methodology, evidence, and recovered flags.</p>
 
-          <!-- Overview -->
-          <article class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Overview</div>
-              <p class="excerpt">
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="flag{215}">Copy Flag</button>
+            <a class="btn btn-outline" href="../../blogs/deadfacectf2024.html">DEADFACE Archive</a>
+          </div>
+          <p class="hud faint">DEADFACE CTF · Walkthrough &amp; Flag</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">SKYWAVE 1: HIGH TOWER — Challenge Overview</figcaption>
+          <p class="hud faint">DEADFACE CTF</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="showcase-img">
+            <img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave challenge banner">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">Methodology &amp; Evidence</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Step-by-step <span class="app-hl">walkthrough</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 01</h3>
+          <div>
+              <div>Overview</div>
+              <p>
                 “SkyWave 1: High Tower” by <strong>syyntax</strong> asks for the <code>tower_id</code> of a tower
                 at roughly 220 ft elevation. Use basic SQL exploration and a simple range filter to find it.
               </p>
             </div>
-          </article>
-
-          <!-- Details -->
-          <aside class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Challenge Details</div>
-              <div class="kv">
-                <div class="row"><span class="k">Points</span><span class="v">5</span></div>
-                <div class="row"><span class="k">Creator</span><span class="v">syyntax</span></div>
-                <div class="row"><span class="k">Objective</span><span class="v">Find tower_id near 220 ft elevation</span></div>
-                <div class="row"><span class="k">Submit</span><span class="v">flag{tower_id}</span></div>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Provided -->
-          <article class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Provided Access</div>
-              <div class="provided">
-                <div class="row">
-                  <span class="k">SSH</span>
-                  <span class="v monospace">ssh skywave@skywave.deadface.io</span>
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 02</h3>
+          <div>
+              <div>Provided Access</div>
+              <div>
+                <div>
+                  <span>SSH</span>
+                  <span>ssh skywave@skywave.deadface.io</span>
                 </div>
-                <div class="row">
-                  <span class="k">User</span>
-                  <span class="v monospace">skywave</span>
+                <div>
+                  <span>User</span>
+                  <span>skywave</span>
                 </div>
-                <div class="row">
-                  <span class="k">Pass</span>
-                  <span class="v monospace">d34df4c3</span>
+                <div>
+                  <span>Pass</span>
+                  <span>d34df4c3</span>
                 </div>
               </div>
             </div>
-          </article>
-
-          <!-- Solution steps -->
-          <article class="card code-card" data-reveal>
-            <div class="card-inner">
-              <div class="code-head">
-                <div class="meta monospace">SQL exploration → range filter</div>
-                <button class="copy-btn monospace" type="button" data-copy="#code1">Copy</button>
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 03</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 03</h3>
+          <div>
+              <div>
+                <div>SQL exploration → range filter</div>
+                <button type="button" data-copy="#code1">Copy</button>
               </div>
-<pre id="code1" class="code-pre"><code class="language-sql">-- 1) Connect (per instructions)
+<pre id="code1"><code>-- 1) Connect (per instructions)
 ssh skywave@skywave.deadface.io
 
 -- 2) Show tables
@@ -161,82 +188,87 @@ SELECT tower_id
 FROM Towers
 WHERE elevation BETWEEN 219.5 AND 220.5;</code></pre>
             </div>
-          </article>
-
-          <!-- Result -->
-          <article class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Result</div>
-              <p class="excerpt">
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 04</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 04</h3>
+          <div>
+              <div>Result</div>
+              <p>
                 The query returns <code>tower_id = 215</code> for an elevation near 220 ft.
               </p>
             </div>
-          </article>
-
-          <!-- Flag -->
-          <article class="card flag-card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Flag</div>
-              <div class="flag-wrap">
-                <code id="flagText" class="flag monospace">flag{215}</code>
-                <button class="copy-btn monospace" type="button" data-copy="#flagText">Copy</button>
-              </div>
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 05</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 05</h3>
+          <div>
+              <div>Flag</div>
+              <div class="flag-panel"><code id="flagText">flag{215}</code>
+                <button type="button" data-copy="#flagText">Copy</button></div>
             </div>
-          </article>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        </div>
-
-        <!-- Back -->
-        <div class="post-nav">
-          <a class="btn btn-ghost" href="../deadfacectf2024.html">> Back to DEADFACE</a>
-          <a class="btn btn-primary" href="../../blogs.html">> Explore Blogs</a>
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Writeup Complete</p>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Challenge Complete</p>
+          <h3>SKYWAVE 1: HIGH TOWER <span class="app-hl">solved</span>.</h3>
+          <p>
+            Review the walkthrough steps above and use the verified answers and recovered flag below for reference.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enumeration</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Analysis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="../../blogs.html">Blogs</a>
-          <a href="../../tryhackme.html">THM</a>
-          <a href="../../contact us.html">Contact</a>
-          <a href="../../about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2024 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="flag-box">
+          <p class="hud">Recovered Flag / Key</p>
+          <code class="flag-val">flag{215}</code>
+          <button class="btn" type="button" data-copy-val="flag{215}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Question 01</p>
+            <p class="acard-q">Flag / Key 01</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">flag{215}</span>
+            <button class="copy-btn" type="button" data-copy-val="flag{215}">Copy</button>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <!-- Page: copy buttons -->
-  <script>
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const sel = btn.getAttribute('data-copy');
-        const el = document.querySelector(sel);
-        if (!el) return;
-        const text = el.innerText || el.textContent || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => btn.textContent = 'Copy', 1000);
-        } catch {
-          const prev = btn.textContent;
-          btn.textContent = 'Press Ctrl+C';
-          setTimeout(() => btn.textContent = 'Copy', 1200);
-        }
-      });
-    });
-  </script>
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">&copy; 2026 Remote Coders — DEADFACE CTF Writeup</p>
+      <p class="hud faint"><a href="../../blogs/deadfacectf2024.html">&larr; Back to DEADFACE Archive</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../js/rc-ui.js"></script>
 </body>
 </html>

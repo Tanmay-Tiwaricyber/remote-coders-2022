@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://r3mote-cod3rs.netlify.app/sitemap.xml

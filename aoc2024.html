@@ -1,397 +1,189 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Remote Coders Community" />
-  <meta name="description" content="TryHackMe Advent of Cyber 2024 — selected days walkthrough with Q/A and flags." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="author" content="Remote Coders" />
   <title>Remote Coders — AOC 2024</title>
-
-  <!-- Favicon -->
+  <meta name="description" content="TryHackMe Advent of Cyber 2024 — selected days walkthrough with Q/A and flags." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
-  <!-- Article base CSS (reused) -->
-  <link rel="stylesheet" href="CSS/thm-article.css" />
-  <!-- Page CSS -->
-  <link rel="stylesheet" href="CSS/aoc-2024.css" />
-
-  <!-- Global JS -->
-  <script defer src="index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="tryhackme.html" aria-current="page">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html" aria-current="page">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <nav class="breadcrumbs monospace" aria-label="Breadcrumb" data-reveal>
-          <a href="index.html">Home</a> /
-          <a href="tryhackme.html">THM</a> /
-          <span aria-current="page">AOC 2024</span>
-        </nav>
-        <h1 class="hero-title glitch" data-text="ADVENT OF CYBER 2024" data-reveal>ADVENT OF CYBER 2024</h1>
-        <p class="post-meta monospace" data-reveal>
-          Beginner-friendly festive challenges — selected days and answers
-        </p>
-        <div class="hero-ctas" data-reveal>
-          <a class="btn btn-primary" href="https://tryhackme.com/r/room/adventofcyber2024" target="_blank" rel="noopener">> Room Link</a>
-          <a class="btn btn-ghost" href="tryhackme.html">> Back to THM</a>
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>TryHackMe</p>
+            <p class="hud faint rhs">Remote Coders · Walkthrough</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Cover banner -->
-    <section class="post-section">
-      <div class="container">
-        <article class="card banner-card" data-reveal>
-          <div class="thumb">
-            <img
-              src="https://tryhackme-images.s3.amazonaws.com/user-uploads/62c435d1f4d84a005f5df811/room-content/62c435d1f4d84a005f5df811-1729071862101.png"
-              alt="Advent of Cyber 2024 banner" />
-          </div>
-          <div class="card-inner">
-            <div class="room-meta">
-              <span class="chip monospace">Easy</span>
-              <span class="chip monospace">~1440 min</span>
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
             </div>
           </div>
-        </article>
+          <h1 data-reveal>ADVENT OF CYBER 2024</h1>
+          
+        </div>
 
-        <!-- Day 1 -->
-        <article class="card tilt day-card" data-reveal>
-          <div class="card-inner">
-            <h2 class="section-title">Day 1 — Maybe SOC-mas music, he thought, doesn't come from a store?</h2>
-            <figure class="media task-banner">
-              <img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5fc2847e1bbebc03aa89fbf2/room-content/5fc2847e1bbebc03aa89fbf2-1730193392309.svg" alt="Day 1" />
-            </figure>
-
-            <div class="qa-block">
-              <div class="q monospace">Q1</div>
-              <blockquote class="question">Run "exiftool song.mp3" to find the author. Who is the author?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d1q1" class="flag monospace">Tyler Ramsbey</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d1q1">Copy</button>
-              </div>
+        <div class="grid-3">
+          <div class="gcard" data-filter-card data-tags="" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/62c435d1f4d84a005f5df811/room-content/62c435d1f4d84a005f5df811-1729071862101.png" alt="Advent of Cyber 2024 banner" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">01</span><span class="hud faint">01</span></div>
+              <h3>Item 1</h3>
+              
+              <div class="chips"><span class="chip-sm">Easy</span><span class="chip-sm">~1440 min</span></div>
             </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q2</div>
-              <blockquote class="question">What is the URL of the C2 server?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d1q2" class="flag monospace">http://papash3ll.thm/data</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d1q2">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q3</div>
-              <blockquote class="question">Who is M.M? (Check the GitHub profile.)</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d1q3" class="flag monospace">Mayor Malware</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d1q3">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q4</div>
-              <blockquote class="question">Number of commits on the repo with the issue?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d1q4" class="flag monospace">1</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d1q4">Copy</button>
-              </div>
-            </div>
+            
           </div>
-        </article>
-
-        <!-- Day 2 -->
-        <article class="card tilt day-card" data-reveal>
-          <div class="card-inner">
-            <h2 class="section-title">Day 2 — One man's false positive is another man's potpourri.</h2>
-            <figure class="media task-banner">
-              <img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5dbea226085ab6182a2ee0f7/room-content/5dbea226085ab6182a2ee0f7-1730369227263.png" alt="Day 2" />
-            </figure>
-
-            <div class="qa-block">
-              <div class="q monospace">Q1</div>
-              <blockquote class="question">Name of the account causing all failed login attempts?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d2q1" class="flag monospace"></code>
-                <button class="copy-btn monospace" type="button" data-copy="#d2q1">Copy</button>
-              </div>
+          <div class="gcard" data-filter-card data-tags="" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5fc2847e1bbebc03aa89fbf2/room-content/5fc2847e1bbebc03aa89fbf2-1730193392309.svg" alt="Day 1" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">02</span><span class="hud faint">02</span></div>
+              <h3>Day 1 — Maybe SOC-mas music, he thought, doesn&#x27;t come from a store?</h3>
+              
+              
             </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q2</div>
-              <blockquote class="question">How many failed logon attempts were observed?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d2q2" class="flag monospace"></code>
-                <button class="copy-btn monospace" type="button" data-copy="#d2q2">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q3</div>
-              <blockquote class="question">What is the IP address of Glitch?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d2q3" class="flag monospace"></code>
-                <button class="copy-btn monospace" type="button" data-copy="#d2q3">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q4</div>
-              <blockquote class="question">When did Glitch successfully logon to ADM-01? (MMM D, YYYY HH:MM:SS.SSS)</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d2q4" class="flag monospace"></code>
-                <button class="copy-btn monospace" type="button" data-copy="#d2q4">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q5</div>
-              <blockquote class="question">Decoded command executed by Glitch to fix systems of Wareville?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d2q5" class="flag monospace"></code>
-                <button class="copy-btn monospace" type="button" data-copy="#d2q5">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q6</div>
-              <blockquote class="question">Optional reference room: Investigating with ELK 101 — link or hint.</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d2q6" class="flag monospace"></code>
-                <button class="copy-btn monospace" type="button" data-copy="#d2q6">Copy</button>
-              </div>
-            </div>
+            
           </div>
-        </article>
-
-        <!-- Day 3 -->
-        <article class="card tilt day-card" data-reveal>
-          <div class="card-inner">
-            <h2 class="section-title">Day 3 — Even if I wanted to go, their vulnerabilities wouldn't allow it.</h2>
-            <figure class="media task-banner">
-              <img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5de96d9ca744773ea7ef8c00/room-content/5de96d9ca744773ea7ef8c00-1731420330182.png" alt="Day 3" />
-            </figure>
-
-            <div class="qa-block">
-              <div class="q monospace">BLUE</div>
-              <blockquote class="question">Where was the web shell uploaded to?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d3q1" class="flag monospace">/media/images/rooms/shell.php</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d3q1">Copy</button>
-              </div>
+          <div class="gcard" data-filter-card data-tags="" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5dbea226085ab6182a2ee0f7/room-content/5dbea226085ab6182a2ee0f7-1730369227263.png" alt="Day 2" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">03</span><span class="hud faint">03</span></div>
+              <h3>Day 2 — One man&#x27;s false positive is another man&#x27;s potpourri.</h3>
+              
+              
             </div>
-
-            <div class="qa-block">
-              <div class="q monospace">BLUE</div>
-              <blockquote class="question">What is the IP address that accessed the web shell?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d3q2" class="flag monospace">10.11.83.34</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d3q2">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">RED</div>
-              <blockquote class="question">What is the contents of the flag.txt?</blockquote>
-              <div class="a-title monospace">Flag</div>
-              <div class="flag-wrap">
-                <code id="d3q3" class="flag monospace">THM{Gl1tch_Was_H3r3}</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d3q3">Copy</button>
-              </div>
-            </div>
+            
           </div>
-        </article>
-
-        <!-- Day 4 -->
-        <article class="card tilt day-card" data-reveal>
-          <div class="card-inner">
-            <h2 class="section-title">Day 4 — I’m all atomic inside!</h2>
-            <figure class="media task-banner">
-              <img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5fc2847e1bbebc03aa89fbf2/room-content/5fc2847e1bbebc03aa89fbf2-1730709355879.png" alt="Day 4" />
-            </figure>
-
-            <div class="qa-block">
-              <div class="q monospace">Q1</div>
-              <blockquote class="question">Flag found in the .txt file in same directory as PhishingAttachment.xlsm?</blockquote>
-              <div class="a-title monospace">Flag</div>
-              <div class="flag-wrap">
-                <code id="d4q1" class="flag monospace">THM{GlitchTestingForSpearphishing}</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d4q1">Copy</button>
-              </div>
+          <div class="gcard" data-filter-card data-tags="" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5de96d9ca744773ea7ef8c00/room-content/5de96d9ca744773ea7ef8c00-1731420330182.png" alt="Day 3" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">04</span><span class="hud faint">04</span></div>
+              <h3>Day 3 — Even if I wanted to go, their vulnerabilities wouldn&#x27;t allow it.</h3>
+              
+              
             </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q2</div>
-              <blockquote class="question">ATT&CK technique ID of interest?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d4q2" class="flag monospace">T1059</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d4q2">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q3</div>
-              <blockquote class="question">ATT&CK subtechnique ID for Windows Command Shell?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d4q3" class="flag monospace">T1059.003</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d4q3">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q4</div>
-              <blockquote class="question">Name of the Atomic Test to simulate?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d4q4" class="flag monospace">Simulate BlackByte Ransomware Print Bombing</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d4q4">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q5</div>
-              <blockquote class="question">Name of the file used in the test?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="d4q5" class="flag monospace">Wareville_Ransomware.txt</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d4q5">Copy</button>
-              </div>
-            </div>
-
-            <div class="qa-block">
-              <div class="q monospace">Q6</div>
-              <blockquote class="question">Flag found from this Atomic Test?</blockquote>
-              <div class="a-title monospace">Flag</div>
-              <div class="flag-wrap">
-                <code id="d4q6" class="flag monospace">THM{R2xpdGNoIGlzIG5vdCB0aGUgZW5lbXk=}</code>
-                <button class="copy-btn monospace" type="button" data-copy="#d4q6">Copy</button>
-              </div>
-            </div>
+            
           </div>
-        </article>
-
-        <!-- Nav -->
-        <div class="post-nav">
-          <a class="btn btn-ghost" href="tryhackme.html">> Back to THM</a>
-          <a class="btn btn-primary" href="blogs.html">> Explore Blogs</a>
+          <div class="gcard" data-filter-card data-tags="" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://tryhackme-images.s3.amazonaws.com/user-uploads/5fc2847e1bbebc03aa89fbf2/room-content/5fc2847e1bbebc03aa89fbf2-1730709355879.png" alt="Day 4" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">05</span><span class="hud faint">05</span></div>
+              <h3>Day 4 — I’m all atomic inside!</h3>
+              
+              
+            </div>
+            
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Back to top -->
-  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html">Blogs</a>
-          <a href="tryhackme.html" aria-current="page">THM</a>
-          <a href="contact us.html">Contact</a>
-          <a href="about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2024 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
-
-  <!-- Page: copy buttons + back to top -->
-  <script>
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const sel = btn.getAttribute('data-copy');
-        const el = document.querySelector(sel);
-        if (!el) return;
-        const text = el.innerText || el.textContent || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => btn.textContent = 'Copy', 1000);
-        } catch {
-          const prev = btn.textContent;
-          btn.textContent = 'Press Ctrl+C';
-          setTimeout(() => btn.textContent = 'Copy', 1200);
-        }
-      });
-    });
-
-    const toTop = document.getElementById('toTop');
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  </script>
+  <script defer src="js/rc-ui.js"></script>
 </body>
 </html>

@@ -1,188 +1,563 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Remote Coders" />
-  <meta name="generator" content="Hugo 0.84.0" />
-  <meta name="theme-color" content="#000000" />
-  <title>Remote Coders</title>
-
-  <!-- Google Ads -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3307941732805238" crossorigin="anonymous"></script>
-
-  <!-- Fonts (Roboto + JetBrains Mono for terminal vibes) -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Favicon -->
+  <title>Remote Coders — Security Research, Engineering &amp; CTF Writeups</title>
+  <meta name="description" content="Remote Coders is an independent security research and programming knowledge base featuring technical articles, TryHackMe walkthroughs, and CTF writeups." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#f2f1ee; --bg-raised:#faf9f7; --bg-sunken:#e9e8e4;
+      --ink:#101014; --ink-strong:#000; --muted:#1010149e; --faint:#1010146b;
+      --line:#10101429; --line-strong:#10101466;
+      --accent:#2d81ff; --accent-ink:#1659c4;
+      --invert-bg:#101014; --invert-fg:#f2f1ee;
+      --app:#12a58a; --app-ink:#0a7563;
+      --font-display:"Archivo",system-ui,sans-serif;
+      --font-body:"Inter",system-ui,sans-serif;
+      --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+      color-scheme:light;
+    }
+    :root[data-theme="dark"]{
+      --bg:#0b0b0c; --bg-raised:#111214; --bg-sunken:#060607;
+      --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
+      --line:#f2f1ee26; --line-strong:#f2f1ee66;
+      --accent:#2d81ff; --accent-ink:#74aaff;
+      --invert-bg:#fff; --invert-fg:#0b0b0c;
+      --app:#12a58a; --app-ink:#3fd6b8;
+      color-scheme:dark;
+    }
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        --bg:#0b0b0c; --bg-raised:#111214; --bg-sunken:#060607;
+        --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
+        --line:#f2f1ee26; --line-strong:#f2f1ee66;
+        --accent:#2d81ff; --accent-ink:#74aaff;
+        --invert-bg:#fff; --invert-fg:#0b0b0c;
+        --app:#12a58a; --app-ink:#3fd6b8;
+        color-scheme:dark;
+      }
+    }
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:112px;overflow-x:clip}
+    body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+    img,svg{display:block}a{color:inherit}
+    ::selection{background:var(--accent);color:#fff}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  <!-- JS -->
-  <script defer src="index.js"></script>
+    .hud{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+    .faint{color:var(--faint)}.muted{color:var(--muted)}.app-hl{color:var(--app-ink)}
+    .skip{position:absolute;left:16px;top:-48px;z-index:100;background:var(--invert-bg);color:var(--invert-fg);padding:10px 16px;font-family:var(--font-mono);font-size:12px;transition:top .2s}
+    .skip:focus{top:12px}
+    [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,0,.2,1),transform .65s cubic-bezier(.2,0,.2,1)}
+    [data-reveal].in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+    /* Header */
+    .hdr{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .hdr-in{display:flex;min-height:48px;align-items:stretch;justify-content:space-between}
+    .hdr-left{display:flex;min-width:0;align-items:stretch}
+    .brand-cell{display:flex;align-items:center;gap:10px;border-right:1px solid var(--line);padding:0 16px;text-decoration:none;color:var(--ink-strong)}
+    .brand-cell:hover{opacity:.75}@media(min-width:640px){.brand-cell{padding:0 20px}}
+    .mainnav{display:none;align-items:stretch}@media(min-width:1024px){.mainnav{display:flex}}
+    .mainnav ul{display:flex;height:100%;align-items:stretch;list-style:none}
+    .mainnav li{display:flex;align-items:stretch}
+    .mainnav li.sep{margin-left:6px;border-left:1px solid var(--line);padding-left:6px}
+    .navlink{display:flex;height:100%;align-items:center;padding:0 10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:var(--muted);text-decoration:none}
+    .navlink>span{display:flex;align-items:center;gap:6px;padding:2px 6px}
+    .navlink:hover{color:var(--ink)}.navlink:hover>span,.navlink.active>span{background:var(--invert-bg);color:var(--invert-fg)}
+    .hdr-right{display:flex;flex:none;align-items:stretch}
+    .right-cluster{display:none;align-items:stretch}@media(min-width:768px){.right-cluster{display:flex}}
+    .iconcell{display:flex;width:48px;align-items:center;justify-content:center;border:0;border-left:1px solid var(--line);color:var(--muted);background:none;cursor:pointer;text-decoration:none;transition:background-color .12s,color .12s}
+    .iconcell:hover{background:var(--invert-bg);color:var(--invert-fg)}
+    .iconcell svg{width:16px;height:16px}
+    .cell-mobile{display:flex}@media(min-width:768px){.cell-mobile{display:none}}
+    .cell-burger{display:flex}@media(min-width:1024px){.cell-burger{display:none}}
+    .cell-burger.open{background:var(--invert-bg);color:var(--invert-fg)}
+    .hdr-cta{height:100%;padding:8px 20px;border:0;border-left:1px solid var(--line)}
+
+    /* Buttons */
+    .btn{display:inline-flex;width:fit-content;align-items:center;justify-content:center;gap:8px;border-radius:0;font-family:var(--font-mono);font-size:11px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;transition:opacity .15s,background-color .15s,color .15s,border-color .15s}
+    .btn svg{width:16px;height:16px;flex:none}
+    .btn-primary{height:48px;padding:0 24px;border:1px solid transparent;background:var(--invert-bg);color:var(--invert-fg)}
+    .btn-primary:hover{opacity:.82}
+    .btn-outline{height:48px;padding:0 24px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink)}
+    .btn-outline:hover{background:var(--invert-bg);color:var(--invert-fg);border-color:transparent}
+
+    /* Mobile drawer */
+    .mmenu{position:fixed;left:0;right:0;top:49px;bottom:0;z-index:45;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
+    .mmenu.open{display:flex}
+    .mmenu nav{padding:10px 0}
+    .mmenu a.mlink{display:block;padding:15px 16px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+    .mmenu a.mlink .chip{display:inline-block;background:var(--invert-bg);color:var(--invert-fg);padding:3px 7px}
+    .mmenu-spacer{flex:1}
+    .mmenu-cta{display:flex;height:48px;align-items:center;justify-content:center;background:var(--invert-bg);color:var(--invert-fg);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+
+    /* Frame, ticks, sticky eyebrows */
+    section{position:relative}
+    .section-rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+    .frame{position:relative;margin:0 auto;max-width:1280px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+    .tick{pointer-events:none;width:11px;height:11px;position:absolute;z-index:31}
+    .tick::before,.tick::after{content:"";background:var(--line-strong);position:absolute}
+    .tick::before{width:1px;top:5px;bottom:0;left:5px}
+    .tick::after{height:1px;top:5px;left:0;right:0}
+    .tick-l{top:-5px;left:-6px}.tick-r{top:-5px;right:-5px}
+    .tick-in-tl{top:8px;left:8px;opacity:.6}.tick-in-tr{top:8px;right:8px;opacity:.6}
+    .tick-in-bl{bottom:8px;left:8px;opacity:.6}.tick-in-br{bottom:8px;right:8px;opacity:.6}
+
+    .eyebrow{position:sticky;top:48px;z-index:30;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .eyebrow-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}@media(min-width:768px){.eyebrow-in{padding:12px 40px}}
+    .eyebrow .rhs{display:none}@media(min-width:640px){.eyebrow .rhs{display:block}}
+
+    /* Centered Hero */
+    .hero-center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px}@media(min-width:768px){.hero-center{padding:80px 40px}}
+    .app-badge{display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:24px}
+    .ascii-logo{margin:0;padding:0;border:0;font-family:var(--font-mono);font-size:clamp(10px,1.8vw,14px);font-weight:700;line-height:1.12;letter-spacing:0;text-align:left;white-space:pre;user-select:none;background:linear-gradient(120deg,var(--app-ink),var(--accent-ink),#a855f7,#ec4899,var(--app-ink));background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rcGradientShift 6s ease infinite}
+    @keyframes rcGradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @media (prefers-reduced-motion:reduce){.ascii-logo{animation:none}}
+    .app-name-row{display:flex;align-items:center;gap:12px}
+    .num-pill{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;background:var(--app);color:#000;padding:4px 8px}
+    .app-wordmark{font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.03em;color:var(--ink-strong)}
+    .app-wordmark span{color:var(--app-ink)}
+
+    .hero-center h1{max-width:896px;font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}
+    @media(min-width:640px){.hero-center h1{font-size:48px}}
+    @media(min-width:768px){.hero-center h1{font-size:60px}}
+    @media(min-width:1024px){.hero-center h1{font-size:72px}}
+    .hero-sub{margin-top:24px;max-width:620px;font-size:18px;line-height:1.65;color:var(--muted)}
+
+    .hero-actions{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+    .btnrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+    @media(max-width:639px){.btnrow .btn{width:100%}}
+    .status-line{display:inline-flex;align-items:center;gap:8px}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--app)}
+
+    /* Showcase Frame */
+    .showcase{border-top:1px solid var(--line)}
+    .showcase-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 24px}@media(min-width:768px){.showcase-bar{padding:8px 40px}}
+    .showcase-stage{position:relative;background:var(--bg-sunken);padding:28px 24px}@media(min-width:768px){.showcase-stage{padding:48px 40px}}
+    .pipeline-box{max-width:1024px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:24px}@media(min-width:768px){.pipeline-box{padding:36px}}
+    .pipeline-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+    @media(min-width:768px){.pipeline-grid{grid-template-columns:repeat(4,1fr)}}
+    .pcell{background:var(--bg);padding:20px;text-decoration:none;display:block;transition:background-color .15s}
+    .pcell:hover{background:var(--bg-sunken)}
+    .pcell .v{margin-top:10px;font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:-.02em;color:var(--ink-strong)}
+    .pcell p{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.55}
+
+    /* Section 02: 6-Card Grid */
+    .sec-head{padding:56px 24px}@media(min-width:768px){.sec-head{padding:80px 40px}}
+    .sec-head h2{max-width:768px;font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}
+    @media(min-width:640px){.sec-head h2{font-size:48px}}
+    @media(min-width:768px){.sec-head h2{font-size:60px}}
+    .grid-3{display:grid;gap:1px;border-top:1px solid var(--line);background:var(--line);list-style:none}
+    @media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .gcard{background:var(--bg);padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:background-color .15s}@media(min-width:768px){.gcard{padding:32px}}
+    .gcard:hover{background:var(--bg-sunken)}
+    .gcard-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .gcard-icon{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--app-ink)}
+    .gcard-icon svg{width:20px;height:20px}
+    .gcard h3{margin-top:24px;font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.02em;color:var(--ink-strong)}
+    .gcard p{margin-top:8px;color:var(--muted);line-height:1.65;font-size:15px}
+    .gcard-link{margin-top:20px;display:inline-flex;align-items:center;gap:6px;color:var(--app-ink)}
+
+    /* Section 03: Split Callout (7fr / 4fr) */
+    .split-cta{display:grid;gap:1px;background:var(--line)}
+    @media(min-width:1024px){.split-cta{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+    .split-panel{background:var(--bg);padding:28px 24px;display:flex;flex-direction:column}@media(min-width:768px){.split-panel{padding:48px 40px}}
+    .split-panel h2{margin-top:18px;font-family:var(--font-display);font-weight:500;font-size:32px;line-height:1.05;letter-spacing:-.03em;color:var(--ink-strong)}@media(min-width:640px){.split-panel h2{font-size:40px}}
+    .split-panel p{margin-top:16px;max-width:580px;line-height:1.65;color:var(--muted)}
+    .check-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none}
+    .check-row li{display:flex;align-items:center;gap:6px;color:var(--muted)}
+    .check-row svg{width:14px;height:14px;color:var(--app-ink)}
+    .action-panel{background:var(--invert-bg);color:var(--invert-fg);padding:28px 24px;display:flex;flex-direction:column;justify-content:center}@media(min-width:768px){.action-panel{padding:48px 40px}}
+    .action-panel .hud{color:color-mix(in srgb,var(--invert-fg) 60%,transparent)}
+    .action-panel h3{margin-top:14px;font-family:var(--font-display);font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+    .action-panel .btn{margin-top:24px;width:100%;height:48px;background:var(--app);color:#000;border:0}
+    .action-panel .btn:hover{opacity:.85}
+    .action-sub{margin-top:14px;font-size:13px;color:color-mix(in srgb,var(--invert-fg) 72%,transparent)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--line)}
+    .fgrid{display:grid;gap:1px;background:var(--line)}@media(min-width:768px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
+    .fbrand{background:var(--bg);padding:24px}@media(min-width:768px){.fbrand{padding:40px}}
+    .fbrand p{margin-top:14px;max-width:360px;color:var(--muted);line-height:1.65;font-size:14px}
+    .fnav{background:var(--bg);padding:24px}@media(min-width:768px){.fnav{padding:32px 40px}}
+    .fnav ul{margin-top:14px;display:flex;flex-direction:column;gap:10px;list-style:none}
+    .fnav a{font-size:15px;color:var(--muted);text-decoration:none}.fnav a:hover{color:var(--ink)}
+    .fbottom{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding:18px 24px}@media(min-width:768px){.fbottom{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 40px}}
+  </style>
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Reticle Cursor -->
-  <div id="cursor"></div>
-
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link active" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink active" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html"><span class="chip">Home</span></a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <div class="status" data-reveal>
-          <span class="dot"></span> SYS: ONLINE • SECURE LINK ESTABLISHED
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Remote Coders</p>
+            <p class="hud faint rhs">Security Research · Engineering · CTF Writeups</p>
+          </div>
         </div>
 
-        <h1 class="hero-title glitch" data-text="WELCOME TO REMOTE CODERS" data-reveal>
-          WELCOME TO REMOTE CODERS
-        </h1>
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
+            </div>
+          </div>
 
-        <p class="hero-subtitle monospace" data-reveal>
-          <span id="typed" aria-live="polite">Cybersecurity • Programming • THM Walkthroughs</span><span class="caret" aria-hidden="true"></span>
-        </p>
+          <h1 data-reveal>Practical security, <span class="app-hl">documented</span> clearly.</h1>
+          <p class="hero-sub" data-reveal>
+            An independent knowledge base for offensive and defensive security research, systems programming, and reproducible TryHackMe &amp; CTF walkthroughs.
+          </p>
 
-        <div class="hero-ctas" data-reveal>
-          <a class="btn btn-primary" href="blogs.html">> Explore Blogs</a>
-          <a class="btn btn-ghost" href="about us.html">> About Us</a>
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="blogs.html">Browse Articles</a>
+              <a class="btn btn-outline" href="tryhackme.html">THM Walkthroughs</a>
+              <a class="btn btn-outline" href="about us.html">About Us</a>
+            </div>
+            <p class="hud faint status-line"><span class="status-dot" aria-hidden="true"></span> Editorial Archive · Open Knowledge Base</p>
+          </div>
+        </div>
+
+        <!-- Showcase Frame -->
+        <figure class="showcase">
+          <div class="showcase-bar">
+            <figcaption class="hud faint">Featured Learning Tracks</figcaption>
+            <p class="hud faint">Remote Coders Directory</p>
+          </div>
+          <div class="showcase-stage">
+            <span aria-hidden="true" class="tick tick-in-tl"></span>
+            <span aria-hidden="true" class="tick tick-in-tr"></span>
+            <span aria-hidden="true" class="tick tick-in-bl"></span>
+            <span aria-hidden="true" class="tick tick-in-br"></span>
+            <div class="pipeline-box">
+              <p class="hud app-hl">Directory · Core Tracks</p>
+              <div class="pipeline-grid">
+                <a class="pcell" href="blogs.html">
+                  <p class="hud faint">01 · Articles</p>
+                  <p class="v">Technical Blogs &rarr;</p>
+                  <p>In-depth breakdowns of cybersecurity concepts, programming patterns, and CS fundamentals.</p>
+                </a>
+                <a class="pcell" href="tryhackme.html">
+                  <p class="hud faint">02 · Methodology</p>
+                  <p class="v">TryHackMe &rarr;</p>
+                  <p>Reproducible room walkthroughs focused on enumeration, exploitation, and root-cause analysis.</p>
+                </a>
+                <a class="pcell" href="aoc2025pretrack.html">
+                  <p class="hud faint">03 · Seasonal</p>
+                  <p class="v">Advent of Cyber &rarr;</p>
+                  <p>Structured walkthrough archives spanning AoC 2022 through 2025+ pre-track rooms.</p>
+                </a>
+                <a class="pcell" href="contact us.html">
+                  <p class="hud faint">04 · Network</p>
+                  <p class="v">Community &rarr;</p>
+                  <p>Connect with contributors, share feedback, or collaborate on technical research.</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 CAPABILITIES -->
+    <section id="features">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Knowledge Base</p>
+            <p class="hud faint rhs">Explore Remote Coders</p>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 data-reveal>Built for <span class="app-hl">practitioners</span> &amp; learners.</h2>
+        </div>
+
+        <div class="grid-3">
+          <a class="gcard" href="blogs.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/></svg>
+                </span>
+                <p class="hud faint">01</p>
+              </div>
+              <h3>Technical Blogs</h3>
+              <p>Clear, practical articles covering security engineering, computer science short notes, and GFG problem breakdowns.</p>
+            </div>
+            <span class="hud gcard-link">Read Articles &rarr;</span>
+          </a>
+
+          <a class="gcard" href="tryhackme.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z"/></svg>
+                </span>
+                <p class="hud faint">02</p>
+              </div>
+              <h3>TryHackMe Walkthroughs</h3>
+              <p>Step-by-step lab methodology emphasizing disciplined enumeration, privilege escalation, and defensive takeaways.</p>
+            </div>
+            <span class="hud gcard-link">View Walkthroughs &rarr;</span>
+          </a>
+
+          <a class="gcard" href="aoc2024.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                </span>
+                <p class="hud faint">03</p>
+              </div>
+              <h3>Advent of Cyber</h3>
+              <p>Organized seasonal writeups covering Advent of Cyber 2022, 2023, 2024, and 2025 pre-track challenges.</p>
+            </div>
+            <span class="hud gcard-link">Explore Archive &rarr;</span>
+          </a>
+
+          <a class="gcard" href="Download Center.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                </span>
+                <p class="hud faint">04</p>
+              </div>
+              <h3>Download Center</h3>
+              <p>Curated reference sheets, study notes, and downloadable technical materials for independent practice.</p>
+            </div>
+            <span class="hud gcard-link">Open Downloads &rarr;</span>
+          </a>
+
+          <a class="gcard" href="partners.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <p class="hud faint">05</p>
+              </div>
+              <h3>Partners &amp; Supporters</h3>
+              <p>Communities, creators, and supporters helping keep Remote Coders open and accessible for learners.</p>
+            </div>
+            <span class="hud gcard-link">View Partners &rarr;</span>
+          </a>
+
+          <a class="gcard" href="contact us.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <p class="hud faint">06</p>
+              </div>
+              <h3>Contact &amp; Collaboration</h3>
+              <p>Reach out with technical feedback, topic requests, or collaboration inquiries for upcoming writeups.</p>
+            </div>
+            <span class="hud gcard-link">Get in Touch &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Features -->
-    <section class="features">
-      <div class="container">
-        <div class="features-grid">
-          <a href="blogs.html" class="card tilt" data-reveal>
-            <div class="card-corners"></div>
-            <div class="card-inner">
-              <div class="icon" aria-hidden="true">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                  <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" />
-                </svg>
-              </div>
-              <h3 class="monospace">/ Deep-dive Blogs</h3>
-              <p>Hacking, programming, and tech breakdowns with clarity.</p>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <a href="tryhackme.html" class="card tilt" data-reveal>
-            <div class="card-corners"></div>
-            <div class="card-inner">
-              <div class="icon" aria-hidden="true">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-                  <path d="M12 22s8-3 8-10V5l-8-3-8 3v7c0 7 8 10 8 10z" />
-                </svg>
-              </div>
-              <h3 class="monospace">/ THM Walkthroughs</h3>
-              <p>Step-by-step methodology with real attacker mindset.</p>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
-
-          <a href="contact us.html" class="card tilt" data-reveal>
-            <div class="card-corners"></div>
-            <div class="card-inner">
-              <div class="icon" aria-hidden="true">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M17 11a4 4 0 1 0 0-8" />
-                  <path d="M2 22a7 7 0 0 1 14 0" />
-                  <path d="M14.6 17.5A6 6 0 0 1 22 22" />
-                </svg>
-              </div>
-              <h3 class="monospace">/ Join the Community</h3>
-              <p>Connect, collaborate, and grow your skillset.</p>
-              <span class="arrow monospace">></span>
-            </div>
-          </a>
+    <!-- 03 CALLOUT -->
+    <section id="levelup">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Start Reading</p>
+            <p class="hud faint rhs">Offensive &amp; Defensive Security</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Callout -->
-    <section class="callout" data-reveal>
-      <div class="container">
-        <div class="callout-inner">
-          <h2 class="glitch" data-text="LEVEL UP YOUR OFFENSIVE AND DEFENSIVE SKILLS">
-            LEVEL UP YOUR OFFENSIVE AND DEFENSIVE SKILLS
-          </h2>
-          <a class="btn btn-primary" href="blogs.html">> Start Reading</a>
+        <div class="split-cta">
+          <div class="split-panel">
+            <p class="hud app-hl">Remote Coders</p>
+            <h2>Sharpen your <span class="app-hl">offensive</span> and <span class="app-hl">defensive</span> craft.</h2>
+            <p>
+              Every article and walkthrough is structured for clarity—from initial reconnaissance and log analysis to root-cause remediation and defensive hardening.
+            </p>
+            <ul class="check-row hud">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CTF Writeups</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>THM Rooms</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CS &amp; Engineering</li>
+            </ul>
+          </div>
+          <div class="action-panel">
+            <p class="hud">Featured Section</p>
+            <h3>Explore the complete Remote Coders knowledge base.</h3>
+            <a class="btn" href="blogs.html">Start Reading</a>
+            <p class="action-sub">Or jump directly to <a href="tryhackme.html" style="text-decoration:underline">THM Walkthroughs</a> and <a href="about us.html" style="text-decoration:underline">About Us</a>.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html">Blogs</a>
-          <a href="tryhackme.html">THM</a>
-          <a href="contact us.html">Contact</a>
-          <a href="about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
 
   <script>
-    document.documentElement.classList.remove('no-js');
+    function $(s, c){ return (c||document).querySelector(s); }
+    function $$(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); }
+    function icon(name){
+      var icons = {
+        moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+        sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
+        x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+      };
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
+    }
+
+    var themeBtns = $$('.theme-btn');
+    function effTheme(){
+      var t = document.documentElement.dataset.theme;
+      return t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
+    function paintThemeBtns(){
+      var dark = effTheme() === 'dark';
+      themeBtns.forEach(function(b){ b.innerHTML = icon(dark ? 'sun' : 'moon'); });
+    }
+    themeBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var next = effTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try{ localStorage.setItem('rc-theme', next); }catch(e){}
+        paintThemeBtns();
+      });
+    });
+    paintThemeBtns();
+
+    var menuBtn = $('#menuBtn'), mmenu = $('#mmenu');
+    function setMenu(open){
+      mmenu.classList.toggle('open', open);
+      mmenu.hidden = !open;
+      menuBtn.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.innerHTML = icon(open ? 'x' : 'menu');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    menuBtn.addEventListener('click', function(){ setMenu(!mmenu.classList.contains('open')); });
+    $$('#mmenu a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+    var revealEls = $$('[data-reveal]');
+    if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, {threshold:.08, rootMargin:'0px 0px -5% 0px'});
+      revealEls.forEach(function(el){ io.observe(el); });
+    }else{
+      revealEls.forEach(function(el){ el.classList.add('in'); });
+    }
   </script>
 </body>
 </html>
-

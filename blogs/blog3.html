@@ -1,184 +1,217 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Tanmay Tiwari" />
-  <meta name="description" content="Canva Premium team invite links. Steps to join and notes." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="author" content="Remote Coders" />
   <title>Remote Coders — Canva Premium Links</title>
-
-  <!-- Favicon -->
+  <meta name="description" content="Canva Premium team invite links. Steps to join and notes." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="../res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="../CSS/style.css" />
-  <!-- Blog post CSS -->
-  <link rel="stylesheet" href="../CSS/blog-post.css" />
-
-  <!-- Global JS -->
-  <script defer src="../index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="../index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="../blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="../tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="../contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="../about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="../index.html">> Home</a>
-        <a class="overlay-link" href="../blogs.html">> Blogs</a>
-        <a class="overlay-link" href="../tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="../contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="../about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="../blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="../contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="../about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="../blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="../index.html">Home</a>
+      <a class="mlink" href="../blogs.html">Blogs</a>
+      <a class="mlink" href="../tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="../contact us.html">Contact</a>
+      <a class="mlink" href="../about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="../blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Article</p>
+            <p class="hud faint rhs">Remote Coders · Knowledge Base</p>
+          </div>
+        </div>
 
-      <div class="container hero-inner">
-        <nav class="breadcrumbs monospace" aria-label="Breadcrumb" data-reveal>
-          <a href="../index.html">Home</a> / <a href="../blogs.html">Blogs</a> / <span aria-current="page">Canva Premium</span>
-        </nav>
-        <h1 class="hero-title glitch" data-text="CANVA PREMIUM" data-reveal>CANVA PREMIUM</h1>
-        <p class="post-meta monospace" data-reveal>
-          17 October 2024 • Tools • Design
-        </p>
-      </div>
-    </section>
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>CANVA PREMIUM</h1>
+          
+        </div>
 
-    <!-- Post -->
-    <section class="post-section">
-      <div class="container">
-        <article class="card tilt post-card" data-reveal>
-          <div class="card-inner">
-            <p class="excerpt">
+        <div class="article-wrap">
+          <div class="prose">
+<section>
+      <div>
+        <article data-reveal>
+          <div>
+            <p>
               Team invite links for Canva. If a link shows expired or full, try the alternate. Please comply with Canva’s Terms of Service.
             </p>
 
-            <!-- Links block (uses download layout styles) -->
-            <div class="download card" data-reveal>
-              <div class="card-inner">
-                <div class="download-grid">
-                  <div class="dl-info">
-                    <div class="meta monospace">Links</div>
-                    <h2 class="title">Canva Premium Team Invites</h2>
-                    <p class="excerpt">Use either link to join. Availability may change over time.</p>
+            
+            <div data-reveal>
+              <div>
+                <div>
+                  <div>
+                    <div>Links</div>
+                    <h2>Canva Premium Team Invites</h2>
+                    <p>Use either link to join. Availability may change over time.</p>
                   </div>
-                  <div class="dl-actions">
-                    <a class="btn btn-primary" href="https://www.canva.com/brand/join?token=2xBIEKe6WZkWTXlgJFeBxw&amp;referrer=team-invite" target="_blank" rel="noopener">> Join Link 1</a>
-                    <a class="btn btn-ghost" href="https://www.canva.com/brand/join?token=PvZs8iPm71-wk6s5v6Xc2Q&amp;referrer=team-invite" target="_blank" rel="noopener">> Join Link 2</a>
+                  <div>
+                    <a href="https://www.canva.com/brand/join?token=2xBIEKe6WZkWTXlgJFeBxw&amp;referrer=team-invite" target="_blank" rel="noopener">> Join Link 1</a>
+                    <a href="https://www.canva.com/brand/join?token=PvZs8iPm71-wk6s5v6Xc2Q&amp;referrer=team-invite" target="_blank" rel="noopener">> Join Link 2</a>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Quick steps -->
-            <ol class="steps">
-              <li class="step">
-                <div class="step-head">
-                  <span class="step-index monospace">1</span>
-                  <h3 class="title">Open a link and sign in</h3>
+            
+            <ol>
+              <li>
+                <div>
+                  <span>1</span>
+                  <h3>Open a link and sign in</h3>
                 </div>
-                <div class="step-body">
+                <div>
                   <p>Use your Canva account (or create one). If the team is full or expired, try the other link.</p>
                 </div>
               </li>
 
-              <li class="step">
-                <div class="step-head">
-                  <span class="step-index monospace">2</span>
-                  <h3 class="title">Accept the team invite</h3>
+              <li>
+                <div>
+                  <span>2</span>
+                  <h3>Accept the team invite</h3>
                 </div>
-                <div class="step-body">
+                <div>
                   <p>Confirm joining the team. Your account should reflect the team’s brand/workspace.</p>
                 </div>
               </li>
 
-              <li class="step">
-                <div class="step-head">
-                  <span class="step-index monospace">3</span>
-                  <h3 class="title">Check access</h3>
+              <li>
+                <div>
+                  <span>3</span>
+                  <h3>Check access</h3>
                 </div>
-                <div class="step-body">
+                <div>
                   <p>Go to Brand Hub or try premium elements to ensure the access is active.</p>
                 </div>
               </li>
             </ol>
 
-            <!-- Note -->
-            <div class="note card">
-              <div class="card-inner">
-                <p class="monospace">
+            
+            <div>
+              <div>
+                <p>
                   Reminder: Respect Canva’s Terms of Service and team policies. Access levels can be changed or revoked by the team owner.
                 </p>
               </div>
             </div>
 
-            <!-- Back/Explore -->
-            <div class="post-nav">
-              <a class="btn btn-ghost" href="../blogs.html">> Back to Blogs</a>
-              <a class="btn btn-primary" href="../blogs.html">> Explore More</a>
+            
+            <div>
+              <a href="../blogs.html">> Back to Blogs</a>
+              <a href="../blogs.html">> Explore More</a>
             </div>
           </div>
         </article>
       </div>
     </section>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="../blogs.html">Blogs</a>
-          <a href="../tryhackme.html">THM</a>
-          <a href="../contact us.html">Contact</a>
-          <a href="../about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="../blogs.html">Blogs</a></li>
+            <li><a href="../tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="../contact us.html">Contact Us</a></li>
+            <li><a href="../about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="../Download Center.html">Download Center</a></li>
+            <li><a href="../partners.html">Partners</a></li>
+            <li><a href="../supporters.html">Supporters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
+  <script defer src="../js/rc-ui.js"></script>
 </body>
 </html>

@@ -1,202 +1,267 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Remote Coders" />
-  <meta name="description" content="TryHackMe — Retro (boot2root) quick walkthrough: hidden directory and flags." />
-  <meta name="theme-color" content="#000000" />
-  <title>Remote Coders — Retro (THM)</title>
-
-  <!-- Favicon -->
-  <link rel="shortcut icon" href="../res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global + page styles -->
-  <link rel="stylesheet" href="../CSS/style.css" />
-  <link rel="stylesheet" href="../CSS/thm-article.css" />
-  <link rel="stylesheet" href="../CSS/challenge.css" />
-
-  <!-- JS -->
-  <script defer src="../index.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Coders — Retro (THM)</title>
+<meta name="description" content="TryHackMe — Retro (boot2root) quick walkthrough: hidden directory and flags.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="../index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
       </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="../blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="../tryhackme.html" aria-current="page">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="../contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="../about us.html">About Us</a></li>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink active" href="../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
         </ul>
       </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="../tryhackme.html">THM Walkthroughs</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
+  </div>
+</header>
 
-    <!-- Mobile menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="../index.html">> Home</a>
-        <a class="overlay-link" href="../blogs.html">> Blogs</a>
-        <a class="overlay-link" href="../tryhackme.html" aria-current="page">> THM Walkthroughs</a>
-        <a class="overlay-link" href="../contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="../about us.html">> About Us</a>
-      </nav>
-    </div>
-  </header>
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../blogs.html">Blogs</a>
+    <a class="mlink" href="../tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="../tryhackme.html">THM Walkthroughs</a>
+</div>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <nav class="breadcrumbs monospace" aria-label="Breadcrumb" data-reveal>
-          <a href="../index.html">Home</a> /
-          <a href="../tryhackme.html">THM</a> /
-          <span aria-current="page">Retro</span>
-        </nav>
-        <h1 class="hero-title glitch" data-text="RETRO" data-reveal>RETRO</h1>
-        <p class="post-meta monospace" data-reveal>Boot2Root • Windows • Quick notes</p>
-        <div class="hero-ctas" data-reveal>
-          <a class="btn btn-ghost" href="../tryhackme.html">> Back to THM</a>
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>TryHackMe</p>
+          <p class="hud faint rhs">Remote Coders · CTF Writeup</p>
         </div>
       </div>
-    </section>
 
-    <!-- Room content -->
-    <section class="post-section">
-      <div class="container">
-        <!-- Banner -->
-        <article class="card banner-card" data-reveal>
-          <div class="thumb">
-            <img src="../res/retro-banner.png" alt="Retro room banner" />
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="../res/retro-banner.png" alt="Retro room banner" loading="eager" decoding="async">
+          <div class="app-name-row">
+            <span class="num-pill">THM</span>
+            <span class="app-wordmark">Remote<span>Coders</span></span>
           </div>
-        </article>
+        </div>
 
-        <!-- Overview / Notes -->
-        <article class="card tilt" data-reveal>
-          <div class="card-inner">
-            <div class="meta monospace">Notes</div>
-            <p class="excerpt">
+        <h1 data-reveal>RETRO</h1>
+        <p class="hero-sub" data-reveal>Step-by-step methodology, evidence, and recovered flags.</p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="/retro">Copy Flag</button>
+            <a class="btn btn-outline" href="../tryhackme.html">THM Walkthroughs</a>
+          </div>
+          <p class="hud faint">TryHackMe · Walkthrough &amp; Flag</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">RETRO — Challenge Overview</figcaption>
+          <p class="hud faint">TryHackMe</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="showcase-img">
+            <img src="../res/retro-banner.png" alt="Retro room banner">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">Methodology &amp; Evidence</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Step-by-step <span class="app-hl">walkthrough</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 02</h3>
+          <div>
+            <div>Notes</div>
+            <p>
               This room has two distinct paths. One requires less trial and error; both work. A remixed version exists as
               <em>Blaster</em>. The target may take a few minutes to boot and does not respond to ICMP (ping).
             </p>
           </div>
         </article>
-
-        <!-- Hidden directory -->
-        <article class="card tilt" data-reveal>
-          <div class="card-inner">
-            <div class="meta monospace">Enumeration</div>
-            <h2 class="section-title">Hidden web directory</h2>
-            <div class="qa-block">
-              <div class="q monospace">Question</div>
-              <blockquote class="question">A web server is running. What is the hidden directory where the website lives?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="a-hidden" class="flag monospace">/retro</code>
-                <button class="copy-btn monospace" type="button" data-copy="#a-hidden">Copy</button>
-              </div>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 03</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Hidden web directory</h3>
+          <div>
+            <div>Enumeration</div>
+            <h2>Hidden web directory</h2>
+            <div>
+              <div class="hud app-hl" style="margin:16px 0 6px">Question</div>
+              <blockquote>A web server is running. What is the hidden directory where the website lives?</blockquote>
+              <div class="hud app-hl" style="margin:16px 0 6px">Answer</div>
+              <div class="flag-panel"><code id="a-hidden">/retro</code>
+                <button type="button" data-copy="#a-hidden">Copy</button></div>
             </div>
           </div>
         </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 04</span><span class="hud faint">Walkthrough</span></div>
+          <h3>Section 04</h3>
+          <div>
+            <div>Flags</div>
 
-        <!-- Flags -->
-        <article class="card tilt" data-reveal>
-          <div class="card-inner">
-            <div class="meta monospace">Flags</div>
-
-            <div class="qa-block">
-              <div class="q monospace">user.txt</div>
-              <div class="flag-wrap">
-                <code id="a-user" class="flag monospace">3b99fbdc6d430bfb51c72c651a261927</code>
-                <button class="copy-btn monospace" type="button" data-copy="#a-user">Copy</button>
-              </div>
+            <div>
+              <div>user.txt</div>
+              <div class="flag-panel"><code id="a-user">3b99fbdc6d430bfb51c72c651a261927</code>
+                <button type="button" data-copy="#a-user">Copy</button></div>
             </div>
 
-            <div class="qa-block">
-              <div class="q monospace">root.txt</div>
-              <div class="flag-wrap">
-                <code id="a-root" class="flag monospace">7958b569565d7bd88d10c6f22d1c4063</code>
-                <button class="copy-btn monospace" type="button" data-copy="#a-root">Copy</button>
-              </div>
+            <div>
+              <div>root.txt</div>
+              <div class="flag-panel"><code id="a-root">7958b569565d7bd88d10c6f22d1c4063</code>
+                <button type="button" data-copy="#a-root">Copy</button></div>
             </div>
 
-            <div class="right monospace" style="margin-top:.4rem;">Written by — Silent Programmer</div>
+            <div>Written by — Silent Programmer</div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
 
-        <!-- Nav -->
-        <div class="post-nav">
-          <a class="btn btn-ghost" href="../tryhackme.html">> Back to THM</a>
-          <a class="btn btn-primary" href="../blogs.html">> Explore Blogs</a>
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Writeup Complete</p>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Challenge Complete</p>
+          <h3>RETRO <span class="app-hl">solved</span>.</h3>
+          <p>
+            Review the walkthrough steps above and use the verified answers and recovered flag below for reference.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enumeration</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Analysis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="../blogs.html">Blogs</a>
-          <a href="../tryhackme.html" aria-current="page">THM</a>
-          <a href="../contact us.html">Contact</a>
-          <a href="../about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2024 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="flag-box">
+          <p class="hud">Recovered Flag / Key</p>
+          <code class="flag-val">/retro</code>
+          <button class="btn" type="button" data-copy-val="/retro">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Question 01</p>
+            <p class="acard-q">Flag / Key 01</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">/retro</span>
+            <button class="copy-btn" type="button" data-copy-val="/retro">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Question 02</p>
+            <p class="acard-q">Flag / Key 02</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">3b99fbdc6d430bfb51c72c651a261927</span>
+            <button class="copy-btn" type="button" data-copy-val="3b99fbdc6d430bfb51c72c651a261927">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Question 03</p>
+            <p class="acard-q">Flag / Key 03</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">7958b569565d7bd88d10c6f22d1c4063</span>
+            <button class="copy-btn" type="button" data-copy-val="7958b569565d7bd88d10c6f22d1c4063">Copy</button>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <!-- Page: copy buttons -->
-  <script>
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const sel = btn.getAttribute('data-copy');
-        const el = document.querySelector(sel);
-        if (!el) return;
-        const text = el.innerText || el.textContent || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => btn.textContent = 'Copy', 1000);
-        } catch {
-          const prev = btn.textContent;
-          btn.textContent = 'Press Ctrl+C';
-          setTimeout(() => btn.textContent = 'Copy', 1200);
-        }
-      });
-    });
-  </script>
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">&copy; 2026 Remote Coders — TryHackMe Writeup</p>
+      <p class="hud faint"><a href="../tryhackme.html">&larr; Back to THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
 </body>
 </html>

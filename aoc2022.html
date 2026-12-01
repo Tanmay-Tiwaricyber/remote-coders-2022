@@ -1,195 +1,273 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Remote Coders Team" />
-  <meta name="description" content="TryHackMe Advent of Cyber 2022 — Day 1 walkthrough with images, Q/A, and flag." />
-  <meta name="theme-color" content="#000000" />
-  <title>Remote Coders — AOC 2022</title>
-
-  <!-- Favicon -->
-  <link rel="shortcut icon" href="res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
-  <!-- Page CSS -->
-  <link rel="stylesheet" href="CSS/thm-article.css" />
-
-  <!-- Global JS -->
-  <script defer src="index.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Coders — AOC 2022</title>
+<meta name="description" content="TryHackMe Advent of Cyber 2022 — Day 1 walkthrough with images, Q/A, and flag.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
       </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="about us.html">About Us</a></li>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink active" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
         </ul>
       </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="tryhackme.html">THM Walkthroughs</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
+  </div>
+</header>
 
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="about us.html">> About Us</a>
-      </nav>
-    </div>
-  </header>
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="blogs.html">Blogs</a>
+    <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="tryhackme.html">THM Walkthroughs</a>
+</div>
 
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <nav class="breadcrumbs monospace" aria-label="Breadcrumb" data-reveal>
-          <a href="index.html">Home</a> /
-          <a href="tryhackme.html">THM</a> /
-          <span aria-current="page">AOC 2022</span>
-        </nav>
-        <h1 class="hero-title glitch" data-text="ADVENT OF CYBER 2022" data-reveal>ADVENT OF CYBER 2022</h1>
-        <p class="post-meta monospace" data-reveal>Written by Silent Programmer • Day 1 — Someone’s coming to town!</p>
-        <div class="hero-ctas" data-reveal>
-          <a class="btn btn-ghost" href="tryhackme.html">> Back to THM</a>
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Advent of Cyber</p>
+          <p class="hud faint rhs">Remote Coders · CTF Writeup</p>
         </div>
       </div>
-    </section>
 
-    <!-- Post -->
-    <section class="post-section">
-      <div class="container">
-        <article class="card tilt post-card" data-reveal>
-          <div class="card-inner">
-            <!-- Cover -->
-            <figure class="media">
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="res/aoc2022v2.png" alt="AOC 2022 cover" loading="eager" decoding="async">
+          <div class="app-name-row">
+            <span class="num-pill">AOC</span>
+            <span class="app-wordmark">Remote<span>Coders</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>ADVENT OF CYBER 2022</h1>
+        <p class="hero-sub" data-reveal>Step-by-step methodology, evidence, and recovered flags.</p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{IT&#x27;S A Y3T1 CHR1$TMA$}">Copy Flag</button>
+            <a class="btn btn-outline" href="tryhackme.html">THM Walkthroughs</a>
+          </div>
+          <p class="hud faint">Advent of Cyber · Walkthrough &amp; Flag</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">ADVENT OF CYBER 2022 — Challenge Overview</figcaption>
+          <p class="hud faint">Advent of Cyber</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="showcase-img">
+            <img src="res/aoc2022v2.png" alt="AOC 2022 cover">
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">Methodology &amp; Evidence</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Step-by-step <span class="app-hl">walkthrough</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard full" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">Walkthrough</span></div>
+          <section>
+      <div>
+        <article data-reveal>
+          <div>
+            
+            <figure>
               <img src="res/aoc2022v2.png" alt="AOC 2022 cover" />
             </figure>
 
-            <!-- Day 1 -->
-            <h2 class="section-title">[Day 1] Frameworks: Someone's coming to town!</h2>
-            <figure class="media">
+            
+            <h2>[Day 1] Frameworks: Someone's coming to town!</h2>
+            <figure>
               <img src="res/aoc1.png" alt="Day 1 main screenshot" />
             </figure>
 
-            <!-- Q/A 1 -->
-            <div class="qa-block">
-              <div class="q monospace">Question 1</div>
-              <blockquote class="question">Who is the adversary that attacked Santa's network this year?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <blockquote class="answer">The Bandit Yeti!</blockquote>
+            
+            <div>
+              <div class="hud app-hl" style="margin:16px 0 6px">Question 1</div>
+              <blockquote>Who is the adversary that attacked Santa's network this year?</blockquote>
+              <div class="hud app-hl" style="margin:16px 0 6px">Answer</div>
+              <blockquote>The Bandit Yeti!</blockquote>
             </div>
 
-            <h3 class="section-subtitle">Let’s start solving the puzzles</h3>
+            <h3>Let’s start solving the puzzles</h3>
 
-            <!-- Gallery -->
-            <div class="gallery-grid">
-              <figure class="media">
+            
+            <div>
+              <figure>
                 <img src="res/day1_img1.png" alt="Puzzle 1" />
               </figure>
-              <figure class="media">
+              <figure>
                 <img src="res/day1_img2.png" alt="Puzzle 2" />
               </figure>
-              <figure class="media">
+              <figure>
                 <img src="res/day1_img3.png" alt="Puzzle 3" />
               </figure>
             </div>
 
-            <h3 class="section-subtitle">Here is your flag</h3>
-            <figure class="media">
+            <h3>Here is your flag</h3>
+            <figure>
               <img src="res/day1_img4.png" alt="Flag screenshot" />
             </figure>
 
-            <!-- Q/A 2 + flag -->
-            <div class="qa-block">
-              <div class="q monospace">Question 2</div>
-              <blockquote class="question">What's the flag that they left behind?</blockquote>
-              <div class="a-title monospace">Answer</div>
-              <div class="flag-wrap">
-                <code id="flagValue" class="flag monospace">THM{IT'S A Y3T1 CHR1$TMA$}</code>
-                <button class="copy-btn monospace" type="button" data-copy="#flagValue">Copy</button>
-              </div>
+            
+            <div>
+              <div class="hud app-hl" style="margin:16px 0 6px">Question 2</div>
+              <blockquote>What's the flag that they left behind?</blockquote>
+              <div class="hud app-hl" style="margin:16px 0 6px">Answer</div>
+              <div class="flag-panel"><code id="flagValue">THM{IT'S A Y3T1 CHR1$TMA$}</code>
+                <button type="button" data-copy="#flagValue">Copy</button></div>
             </div>
 
-            <div class="post-nav">
-              <a class="btn btn-ghost" href="tryhackme.html">> Back to THM</a>
-              <a class="btn btn-primary" href="blogs.html">> Explore Blogs</a>
+            <div>
+              <a href="tryhackme.html">> Back to THM</a>
+              <a href="blogs.html">> Explore Blogs</a>
             </div>
           </div>
         </article>
       </div>
     </section>
-  </main>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Writeup Complete</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html">Blogs</a>
-          <a href="tryhackme.html" aria-current="page">THM</a>
-          <a href="contact us.html">Contact</a>
-          <a href="about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Challenge Complete</p>
+          <h3>ADVENT OF CYBER 2022 <span class="app-hl">solved</span>.</h3>
+          <p>
+            Review the walkthrough steps above and use the verified answers and recovered flag below for reference.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enumeration</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Analysis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag / Key</p>
+          <code class="flag-val">THM{IT&#x27;S A Y3T1 CHR1$TMA$}</code>
+          <button class="btn" type="button" data-copy-val="THM{IT&#x27;S A Y3T1 CHR1$TMA$}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Question 01</p>
+            <p class="acard-q">Who is the adversary that attacked Santa&#x27;s network this year?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">The Bandit Yeti!</span>
+            <button class="copy-btn" type="button" data-copy-val="The Bandit Yeti!">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Question 02</p>
+            <p class="acard-q">Flag / Key 01</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{IT&#x27;S A Y3T1 CHR1$TMA$}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{IT&#x27;S A Y3T1 CHR1$TMA$}">Copy</button>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <!-- Page: copy button -->
-  <script>
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const sel = btn.getAttribute('data-copy');
-        const el = document.querySelector(sel);
-        if (!el) return;
-        const text = el.innerText || el.textContent || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(() => btn.textContent = 'Copy', 1000);
-        } catch {
-          const prev = btn.textContent;
-          btn.textContent = 'Press Ctrl+C';
-          setTimeout(() => btn.textContent = 'Copy', 1200);
-        }
-      });
-    });
-  </script>
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">&copy; 2026 Remote Coders — Advent of Cyber Writeup</p>
+      <p class="hud faint"><a href="tryhackme.html">&larr; Back to THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
 </body>
 </html>

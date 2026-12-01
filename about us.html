@@ -1,265 +1,312 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Tanmay Tiwari, Remote Coders" />
-  <meta name="description" content="About Remote Coders — a community for hackers and programmers." />
-  <meta name="theme-color" content="#000000" />
-  <title>Remote Coders — About</title>
-
-  <!-- Favicon -->
+  <title>Remote Coders — About Us</title>
+  <meta name="description" content="About Remote Coders — a community for hackers and programmers founded by Tanmay Tiwari." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
-  <!-- Page CSS -->
-  <link rel="stylesheet" href="CSS/about.css" />
-
-  <!-- Global JS -->
-  <script defer src="index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link active" aria-current="page" href="about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="about us.html" aria-current="page">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink active" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html"><span class="chip">About</span></a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
+    <!-- 01 HERO + WHO WE ARE -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>About Us</p>
+            <p class="hud faint rhs">Remote Coders · Est. 2022</p>
+          </div>
+        </div>
 
-      <div class="container hero-inner">
-        <!-- <p class="status monospace" data-reveal>
-          <span class="dot"></span> SYS: ONLINE • ABOUT
-        </p> -->
-        <h1 class="hero-title glitch" data-text="ABOUT US" data-reveal>ABOUT US</h1>
-        <p class="hero-subtitle monospace" data-reveal>
-          A community for hackers and programmers. Learn, build, secure — together.
-        </p>
-      </div>
-    </section>
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>Learn, build, <span class="app-hl">secure</span> — together.</h1>
+          <p class="hero-sub" data-reveal>
+            A community for hackers and programmers founded by Tanmay Tiwari, focused on practical methodology and open knowledge sharing.
+          </p>
+        </div>
 
-    <!-- About + Stats -->
-    <section class="about-section">
-      <div class="container">
-        <div class="about-grid">
-          <!-- About copy -->
-          <article class="card tilt about-card" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Who we are</div>
-              <h2 class="title">Remote Coders</h2>
-              <p class="excerpt">
-                Remote Coders is a thriving community founded by <strong>Tanmay Tiwari</strong>. We bring
-                hackers and developers together to collaborate, solve challenges, and help secure the digital world.
-              </p>
-              <p class="excerpt">
-                From CTF writeups to programming guides, we focus on clear methodology and knowledge sharing.
-                Our mission is to make the world safer by learning and building together.
-              </p>
-              <div class="about-list monospace">
-                <div class="row"><span class="k">Focus</span><span class="v">Cybersecurity • Programming</span></div>
-                <div class="row"><span class="k">Content</span><span class="v">Blogs • THM Walkthroughs • Notes</span></div>
-                <div class="row"><span class="k">Approach</span><span class="v">Hands-on • Transparent • Practical</span></div>
-              </div>
+        <!-- Who we are + Stats -->
+        <div class="split-cta">
+          <article class="split-panel" data-reveal>
+            <p class="hud app-hl">Who We Are</p>
+            <h2 style="margin-top:12px">Remote Coders</h2>
+            <p>
+              Remote Coders is a thriving community founded by <strong>Tanmay Tiwari</strong>. We bring hackers and developers together to collaborate, solve challenges, and help secure the digital world.
+            </p>
+            <p>
+              From CTF writeups to programming guides, we focus on clear methodology and knowledge sharing. Our mission is to make the world safer by learning and building together.
+            </p>
+            <div class="table-wrap" style="margin-top:24px;border:1px solid var(--line)">
+              <table>
+                <tbody>
+                  <tr><td class="hud faint" style="width:140px">Focus</td><td><strong>Cybersecurity &amp; Programming</strong></td></tr>
+                  <tr><td class="hud faint">Content</td><td><strong>Blogs · THM Walkthroughs · Notes</strong></td></tr>
+                  <tr><td class="hud faint">Approach</td><td><strong>Hands-on · Transparent · Practical</strong></td></tr>
+                </tbody>
+              </table>
             </div>
           </article>
 
-          <!-- Stats -->
-          <aside class="card tilt about-card" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">At a glance</div>
-              <div class="stats-grid">
-                <div class="stat">
-                  <div class="num">150+</div>
-                  <div class="lab">Members</div>
-                </div>
-                <div class="stat">
-                  <div class="num">2022</div>
-                  <div class="lab">Founded</div>
-                </div>
-                <div class="stat">
-                  <div class="num">CTFs</div>
-                  <div class="lab">Writeups</div>
-                </div>
-                <div class="stat">
-                  <div class="num">Guides</div>
-                  <div class="lab">Programming</div>
-                </div>
+          <aside class="split-panel" data-reveal style="background:var(--bg-sunken)">
+            <p class="hud faint">At a Glance</p>
+            <div class="grid-2" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">Community</p>
+                <h3 style="margin-top:8px;font-size:30px">150+</h3>
+                <p style="font-size:13px">Members</p>
               </div>
-              <div class="cta">
-                <a class="btn btn-primary" href="blogs.html">> Explore Blogs</a>
-                <a class="btn btn-ghost" href="tryhackme.html">> THM Walkthroughs</a>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">Since</p>
+                <h3 style="margin-top:8px;font-size:30px">2022</h3>
+                <p style="font-size:13px">Founded</p>
               </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">CTFs</p>
+                <h3 style="margin-top:8px;font-size:24px">Writeups</h3>
+                <p style="font-size:13px">DEADFACE &amp; THM</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">Guides</p>
+                <h3 style="margin-top:8px;font-size:24px">Engineering</h3>
+                <p style="font-size:13px">Programming &amp; CS</p>
+              </div>
+            </div>
+            <div class="btnrow" style="margin-top:20px;justify-content:flex-start">
+              <a class="btn btn-primary" href="blogs.html">Explore Blogs</a>
+              <a class="btn btn-outline" href="tryhackme.html">THM Walkthroughs</a>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Timeline -->
-    <section class="timeline-section">
-      <div class="container">
-        <div class="card" data-reveal>
-          <div class="card-inner">
-            <div class="meta monospace">Story so far</div>
-            <ol class="timeline">
-              <li class="tl-item">
-                <div class="tl-dot"></div>
-                <div class="tl-content">
-                  <h3 class="tl-title">2022 — Remote Coders founded</h3>
-                  <p>Launched the community with a mission to learn and secure the web together.</p>
-                </div>
-              </li>
-              <li class="tl-item">
-                <div class="tl-dot"></div>
-                <div class="tl-content">
-                  <h3 class="tl-title">2023 — First THM series</h3>
-                  <p>Started publishing TryHackMe walkthroughs with step-by-step methodology.</p>
-                </div>
-              </li>
-              <li class="tl-item">
-                <div class="tl-dot"></div>
-                <div class="tl-content">
-                  <h3 class="tl-title">2024 — 150+ members</h3>
-                  <p>Grew into a reliable hub for writeups, tools, and quick study notes.</p>
-                </div>
-              </li>
-              <li class="tl-item">
-                <div class="tl-dot"></div>
-                <div class="tl-content">
-                  <h3 class="tl-title">2025 — Expanding</h3>
-                  <p>More guides, collabs, and structured learning tracks.</p>
-                </div>
-              </li>
-            </ol>
+    <!-- 02 TIMELINE -->
+    <section id="timeline">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Story So Far</p>
+            <p class="hud faint rhs">2022 — Present</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="border-top:0">
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Milestone</span><span class="hud faint">2022</span></div>
+            <h3>Remote Coders founded</h3>
+            <p>Launched the community with a mission to learn and secure the web together.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Milestone</span><span class="hud faint">2023</span></div>
+            <h3>First THM series</h3>
+            <p>Started publishing TryHackMe walkthroughs with step-by-step methodology.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Milestone</span><span class="hud faint">2024</span></div>
+            <h3>150+ members</h3>
+            <p>Grew into a reliable hub for writeups, tools, and quick study notes.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Milestone</span><span class="hud faint">2025–2026</span></div>
+            <h3>Expanding</h3>
+            <p>More guides, collabs, and structured learning tracks across offensive and defensive security.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Values -->
-    <section class="values-section">
-      <div class="container">
-        <div class="values-grid">
-          <div class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Value 01</div>
-              <h3 class="title">Share Openly</h3>
-              <p class="excerpt">Clear writeups and notes so others can learn fast and contribute back.</p>
-            </div>
+    <!-- 03 VALUES -->
+    <section id="values">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Core Values</p>
+            <p class="hud faint rhs">How We Work</p>
           </div>
-          <div class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Value 02</div>
-              <h3 class="title">Stay Ethical</h3>
-              <p class="excerpt">Practice responsibly and respect privacy. Skills build safety, not harm.</p>
-            </div>
+        </div>
+
+        <div class="grid-3" style="border-top:0">
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Value</span><span class="hud faint">01</span></div>
+            <h3>Share Openly</h3>
+            <p>Clear writeups and notes so others can learn fast and contribute back.</p>
           </div>
-          <div class="card tilt" data-reveal>
-            <div class="card-inner">
-              <div class="meta monospace">Value 03</div>
-              <h3 class="title">Think Attacker + Defender</h3>
-              <p class="excerpt">Understand both sides to design better defenses and robust code.</p>
-            </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Value</span><span class="hud faint">02</span></div>
+            <h3>Stay Ethical</h3>
+            <p>Practice responsibly and respect privacy. Skills build safety, not harm.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Value</span><span class="hud faint">03</span></div>
+            <h3>Think Attacker + Defender</h3>
+            <p>Understand both sides to design better defenses and robust code.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Founder -->
-    <section class="founder-section">
-      <div class="container">
-        <div class="card tilt founder-card" data-reveal>
-          <div class="thumb">
-            <img src="logo.png" alt="Remote Coders logo" />
-          </div>
-          <div class="card-inner">
-            <div class="meta monospace">Founder</div>
-            <h3 class="title">Tanmay Tiwari</h3>
-            <p class="excerpt">Owner and founder of Remote Coders. Building a focused, hands-on space for learning and sharing.</p>
-            <div class="cta">
-              <a class="btn btn-ghost" href="contact us.html">> Contact</a>
-            </div>
+    <!-- 04 FOUNDER & CTA -->
+    <section id="founder">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Leadership &amp; Collaboration</p>
+            <p class="hud faint rhs">Build With Us</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Callout -->
-    <section class="callout" data-reveal>
-      <div class="container">
-        <div class="callout-inner">
-          <h2 class="glitch" data-text="BUILD WITH US">BUILD WITH US</h2>
-          <p class="hero-subtitle monospace">Contribute posts, THM writeups, and tools to help the community.</p>
-          <a class="btn btn-primary" href="blogs.html">> Start Reading</a>
+        <div class="split-cta" style="border-top:0">
+          <div class="split-panel" data-reveal>
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+              <pre class="ascii-logo ascii-logo-sm" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+              <div>
+                <p class="hud app-hl">Founder</p>
+                <h2 style="margin-top:4px">Tanmay Tiwari</h2>
+              </div>
+            </div>
+            <p>
+              Owner and founder of Remote Coders. Building a focused, hands-on space for learning, security research, and sharing.
+            </p>
+            <div class="btnrow" style="margin-top:20px;justify-content:flex-start">
+              <a class="btn btn-outline" href="contact us.html">Contact</a>
+            </div>
+          </div>
+
+          <div class="action-panel" data-reveal>
+            <p class="hud">Build With Us</p>
+            <h3>Contribute posts, THM writeups, and tools to help the community.</h3>
+            <a class="btn" href="blogs.html">Start Reading</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html">Blogs</a>
-          <a href="tryhackme.html">THM</a>
-          <a href="contact us.html">Contact</a>
-          <a href="about us.html" aria-current="page">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
-
-  <!-- <script>document.documentElement.classList.remove('no-js');</script> -->
+  <script defer src="js/rc-ui.js"></script>
 </body>
 </html>

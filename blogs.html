@@ -1,292 +1,215 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js h-100">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Tanmay Tiwari" />
-  <meta name="description" content="Remote Coders — Blogs: cybersecurity, programming writeups, THM walkthroughs." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="author" content="Remote Coders" />
   <title>Remote Coders — Blogs</title>
-
-  <!-- Google Ads -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3307941732805238" crossorigin="anonymous"></script>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Favicon -->
+  <meta name="description" content="Remote Coders — Blogs: cybersecurity, programming writeups, THM walkthroughs." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
-
-  <!-- Site CSS -->
-  <link rel="stylesheet" href="CSS/style.css" />
-  <link rel="stylesheet" href="CSS/blog.css" />
-
-
-  <!-- Site JS -->
-  <script defer src="index.js"></script>
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
 </head>
-<body class="h-100">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div id="cursor"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header -->
-  <header class="site-header" role="banner">
-    <div class="container nav-container">
-      <a class="brand" href="index.html" aria-label="Remote Coders Home">
-        <span class="brand-bracket">[</span>
-        <span class="brand-name glitch" data-text="REMOTE CODERS">REMOTE CODERS</span>
-        <span class="brand-bracket">]</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="index.html">Home</a></li>
-          <li><a class="nav-link active" aria-current="page" href="blogs.html">Blogs</a></li>
-          <li><a class="nav-link" href="tryhackme.html">THM Walkthroughs</a></li>
-          <li><a class="nav-link" href="contact us.html">Contact Us</a></li>
-          <li><a class="nav-link" href="about us.html">About Us</a></li>
-        </ul>
-      </nav>
-
-      <button class="hamburger" id="hamburger" aria-label="Open Menu" aria-controls="menuOverlay" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile Fullscreen Menu -->
-    <div id="menuOverlay" class="menu-overlay" hidden>
-      <nav class="overlay-nav" aria-label="Mobile">
-        <a class="overlay-link" href="index.html">> Home</a>
-        <a class="overlay-link" href="blogs.html" aria-current="page">> Blogs</a>
-        <a class="overlay-link" href="tryhackme.html">> THM Walkthroughs</a>
-        <a class="overlay-link" href="contact us.html">> Contact Us</a>
-        <a class="overlay-link" href="about us.html">> About Us</a>
-      </nav>
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="blogs.html">Browse Articles</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="blogs.html">Browse Articles</a>
+  </div>
+
   <main id="main">
-    <!-- Hero -->
-    <section class="hero hero-min">
-      <div class="scanlines" aria-hidden="true"></div>
-      <div class="noise" aria-hidden="true"></div>
-      <div class="grid-floor" aria-hidden="true"></div>
-
-      <div class="container hero-inner">
-        <!-- <p class="status monospace" data-reveal>
-          <span class="dot"></span> SYS: ONLINE • LATEST POSTS
-        </p> -->
-        <h1 class="hero-title glitch" data-text="BLOGS" data-reveal>BLOGS</h1>
-        <p class="hero-subtitle monospace" data-reveal>Writeups, guides, notes, and more.</p>
-      </div>
-    </section>
-
-    <!-- Toolbar -->
-    <section class="blog-toolbar">
-      <div class="container">
-        <input id="search" class="search-input monospace" type="search" placeholder="Search posts, topics, tags..." aria-label="Search posts" />
-        <div class="tags" role="toolbar" aria-label="Filter by tag">
-          <button class="tag monospace" data-tag="windows" aria-pressed="false">#windows</button>
-          <button class="tag monospace" data-tag="python" aria-pressed="false">#python</button>
-          <button class="tag monospace" data-tag="ctf" aria-pressed="false">#ctf</button>
-          <button class="tag monospace" data-tag="tools" aria-pressed="false">#tools</button>
-          <button class="tag monospace" data-tag="notes" aria-pressed="false">#notes</button>
-          <button class="tag monospace" data-tag="classes" aria-pressed="false">#classes</button>
-          <button class="tag monospace" data-tag="cs" aria-pressed="false">#cs</button>
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>BLOGS</p>
+            <p class="hud faint rhs">Remote Coders</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Blog Grid -->
-    <section class="blog-section">
-      <div class="container">
-        <div id="blogGrid" class="blog-grid">
-          <!-- 1 -->
-          <a href="blogs/blog1.html" class="card tilt blog-card" data-reveal
-             data-tags="windows tips how-to" data-title="Hide Folder" data-date="2022-12-26">
-            <div class="thumb">
-              <img src="https://cdn1.iconfinder.com/data/icons/folder-outline-cracked/32/folder_Blind_eye_off_invisible_Hidden_document-512.png" alt="Hidden folder icon" />
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">26 December 2022 • Windows</div>
-              <h3 class="title">Hide Folder</h3>
-              <p class="excerpt">How to hide folders and files on Windows securely.</p>
-              <span class="arrow monospace">></span>
+          </div>
+          <h1 data-reveal>BLOGS</h1>
+          <p class="hero-sub" data-reveal>Writeups, guides, notes, and more.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-in">
+            <input id="search" class="search-input" type="search" placeholder="Search posts, topics, tags..." aria-label="Search posts, topics, tags..." />
+            <div class="tag-bar" role="toolbar" aria-label="Filter by tag"><button class="tag-btn" type="button" data-tag="windows">#windows</button><button class="tag-btn" type="button" data-tag="python">#python</button><button class="tag-btn" type="button" data-tag="ctf">#ctf</button><button class="tag-btn" type="button" data-tag="tools">#tools</button><button class="tag-btn" type="button" data-tag="notes">#notes</button><button class="tag-btn" type="button" data-tag="classes">#classes</button><button class="tag-btn" type="button" data-tag="cs">#cs</button></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="gcard" href="blogs/blog1.html" data-filter-card data-tags="windows tips how-to" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://cdn1.iconfinder.com/data/icons/folder-outline-cracked/32/folder_Blind_eye_off_invisible_Hidden_document-512.png" alt="Hidden folder icon" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">26 December 2022 • Windows</span><span class="hud faint">01</span></div>
+              <h3>Hide Folder</h3>
+              <p>How to hide folders and files on Windows securely.</p>
+              
             </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- 2 -->
-          <!-- <a href="blogs/blog2.html" class="card tilt blog-card" data-reveal
-             data-tags="python setup troubleshooting" data-title="Python was not found" data-date="2022-12-28">
-            <div class="thumb">
-              <img src="https://cdn3.iconfinder.com/data/icons/logos-and-brands-adobe/512/267_Python-1024.png" alt="Python logo" />
+          <a class="gcard" href="blogs/blog3.html" data-filter-card data-tags="tools design" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://img.icons8.com/?size=100&amp;id=tScMUnfxVE7Q&amp;format=png&amp;color=000000" alt="Canva icon" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">17 October 2024 • Tools</span><span class="hud faint">02</span></div>
+              <h3>Canva Premium</h3>
+              <p>Quick notes and tips for design workflows.</p>
+              
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">28 December 2022 • Python</div>
-              <h3 class="title">Python was not found</h3>
-              <p class="excerpt">Fix: “python was not found; run without arguments to install...”</p>
-              <span class="arrow monospace">></span>
-            </div>
-          </a> -->
-
-          <!-- 3 -->
-          <a href="blogs/blog3.html" class="card tilt blog-card" data-reveal
-             data-tags="tools design" data-title="Canva Premium" data-date="2024-10-17">
-            <div class="thumb">
-              <img src="https://img.icons8.com/?size=100&id=tScMUnfxVE7Q&format=png&color=000000" alt="Canva icon" />
-            </div>
-            <div class="card-inner">
-              <div class="meta monospace">17 October 2024 • Tools</div>
-              <h3 class="title">Canva Premium</h3>
-              <p class="excerpt">Quick notes and tips for design workflows.</p>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- 4 -->
-          <a href="blogs/gfg.html" class="card tilt blog-card" data-reveal
-             data-tags="cs practice dsa" data-title="GfG Problem of the day" data-date="2024-10-17">
-            <div class="thumb">
-              <img src="https://img.icons8.com/?size=100&id=AbQBhN9v62Ob&format=png&color=000000" alt="GfG icon" />
+          <a class="gcard" href="blogs/gfg.html" data-filter-card data-tags="cs practice dsa" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://img.icons8.com/?size=100&amp;id=AbQBhN9v62Ob&amp;format=png&amp;color=000000" alt="GfG icon" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">17 October 2024 • CS</span><span class="hud faint">03</span></div>
+              <h3>GfG Problem of the day</h3>
+              <p>Daily practice and explanations for GfG POTD.</p>
+              
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">17 October 2024 • CS</div>
-              <h3 class="title">GfG Problem of the day</h3>
-              <p class="excerpt">Daily practice and explanations for GfG POTD.</p>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- 5 -->
-          <a href="blogs/deadfacectf2024.html" class="card tilt blog-card" data-reveal
-             data-tags="ctf writeup forensics" data-title="DEADFACE CTF 2024" data-date="2024-10-20">
-            <div class="thumb">
-              <img src="res/logo_deadface_ctf_2024.png" alt="DEADFACE CTF 2024" />
+          <a class="gcard" href="blogs/deadfacectf2024.html" data-filter-card data-tags="ctf writeup forensics" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="res/logo_deadface_ctf_2024.png" alt="DEADFACE CTF 2024" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">20 October 2024 • CTF</span><span class="hud faint">04</span></div>
+              <h3>DEADFACE CTF 2024</h3>
+              <p>Write-up of solved challenges and methodology.</p>
+              
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">20 October 2024 • CTF</div>
-              <h3 class="title">DEADFACE CTF 2024</h3>
-              <p class="excerpt">Write-up of solved challenges and methodology.</p>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- 6 -->
-          <a href="blogs/liveclass.html" class="card tilt blog-card" data-reveal
-             data-tags="classes updates" data-title="Live Class" data-date="2024-12-15">
-            <div class="thumb">
-              <img src="https://www.jnvmic.in/front_assets/images/logo-img.png" alt="Live Class" />
+          <a class="gcard" href="blogs/liveclass.html" data-filter-card data-tags="classes updates" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="https://www.jnvmic.in/front_assets/images/logo-img.png" alt="Live Class" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">15 December 2024 • Classes</span><span class="hud faint">05</span></div>
+              <h3>Live Class</h3>
+              <p>Schedule and resources for sessions.</p>
+              
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">15 December 2024 • Classes</div>
-              <h3 class="title">Live Class</h3>
-              <p class="excerpt">Schedule and resources for sessions.</p>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- 7 -->
-          <a href="blogs/cs_shortnotes.html" class="card tilt blog-card" data-reveal
-             data-tags="cs notes study" data-title="Short Notes CS" data-date="2024-12-19">
-            <div class="thumb">
-              <img src="rc-blog.png" alt="Short Notes CS" />
+          <a class="gcard" href="blogs/cs_shortnotes.html" data-filter-card data-tags="cs notes study" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="rc-blog.png" alt="Short Notes CS" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">19 December 2024 • Notes</span><span class="hud faint">06</span></div>
+              <h3>Short Notes CS</h3>
+              <p>Concise topic summaries for quick revision.</p>
+              
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">19 December 2024 • Notes</div>
-              <h3 class="title">Short Notes CS</h3>
-              <p class="excerpt">Concise topic summaries for quick revision.</p>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
-
-          <!-- 8 -->
-          <a href="blogs/imp_diff_cs.html" class="card tilt blog-card" data-reveal
-             data-tags="cs notes differences" data-title="IMP Differences CS 12" data-date="2025-03-19">
-            <div class="thumb">
-              <img src="rc-blog.png" alt="Important Differences CS 12" />
+          <a class="gcard" href="blogs/imp_diff_cs.html" data-filter-card data-tags="cs notes differences" data-reveal>
+            <div>
+              <div class="gcard-thumb contain"><img src="rc-blog.png" alt="Important Differences CS 12" loading="lazy" /></div>
+              <div class="gcard-top"><span class="hud faint">19 March 2025 • CS</span><span class="hud faint">07</span></div>
+              <h3>IMP Differences CS 12</h3>
+              <p>High-yield comparisons for exams.</p>
+              
             </div>
-            <div class="card-inner">
-              <div class="meta monospace">19 March 2025 • CS</div>
-              <h3 class="title">IMP Differences CS 12</h3>
-              <p class="excerpt">High-yield comparisons for exams.</p>
-              <span class="arrow monospace">></span>
-            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="foot-brand">
-          <span class="brand-bracket">[</span>
-          <span class="monospace">RC</span>
-          <span class="brand-bracket">]</span>
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="blogs.html" aria-current="page">Blogs</a>
-          <a href="tryhackme.html">THM</a>
-          <a href="contact us.html">Contact</a>
-          <a href="about us.html">About</a>
-        </nav>
-        <div class="foot-copy monospace">
-          © 2022 Remote Coders — A Community for Hackers and Programmers<br />
-          Developed by Silent Programmer
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
         </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
       </div>
     </div>
   </footer>
-
-  <!-- Page filtering script -->
-  <script>
-    document.documentElement.classList.remove('no-js');
-
-    (function blogFilters() {
-      const input = document.getElementById('search');
-      const tags = Array.from(document.querySelectorAll('.tag'));
-      const cards = Array.from(document.querySelectorAll('.blog-card'));
-
-      let activeTags = new Set();
-
-      const norm = s => (s || '').toLowerCase().trim();
-      const matches = (card, q, tagSet) => {
-        const hay = [
-          card.dataset.title,
-          card.dataset.tags,
-          card.textContent
-        ].join(' ').toLowerCase();
-
-        const qOk = !q || hay.includes(q);
-        const tagsOk = !tagSet.size || [...tagSet].every(t => (card.dataset.tags || '').toLowerCase().includes(t));
-        return qOk && tagsOk;
-      };
-
-      const apply = () => {
-        const q = norm(input.value);
-        cards.forEach(c => {
-          c.style.display = matches(c, q, activeTags) ? '' : 'none';
-        });
-      };
-
-      // Search
-      input.addEventListener('input', apply);
-
-      // Tag toggles
-      tags.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const t = btn.dataset.tag.toLowerCase();
-          const pressed = btn.getAttribute('aria-pressed') === 'true';
-          btn.setAttribute('aria-pressed', String(!pressed));
-          if (pressed) activeTags.delete(t); else activeTags.add(t);
-          apply();
-        });
-      });
-
-      // Init
-      apply();
-    })();
-  </script>
+  <script defer src="js/rc-ui.js"></script>
 </body>
 </html>
