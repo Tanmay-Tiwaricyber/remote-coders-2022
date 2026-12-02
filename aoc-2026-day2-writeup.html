@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Mat — THM AoC 2026 Day 2 Writeup</title>
+<meta name="description" content="Save Wareville from weak passwords on the elves’ accounts. Complete TryHackMe Advent of Cyber 2026 Day 2 writeup: Task 1–5, PassSec missions, and all 7 answers.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="#story"><span>Story &amp; Attacks</span></a></li>
+          <li><a class="navlink" href="#defense"><span>Strong Passwords</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>PassSec</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flags &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="#story">Story &amp; Attacks</a>
+    <a class="mlink" href="#defense">Strong Passwords</a>
+    <a class="mlink" href="#walkthrough">PassSec</a>
+    <a class="mlink" href="#answers"><span class="chip">Flags &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Password Security</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 2 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795195008048" alt="Under the Mat — TryHackMe AoC 2026 Day 2 Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">02</span>
+            <span class="app-wordmark">Under the <span>Mat</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Under the <span class="app-hl">Mat</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Save Wareville from weak passwords on the elves’ accounts.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{MFA_St0ps_Br34ch3s}">Copy Final Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/passwordsecurity-aoc2026-vo0cxhha12" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–5 · Brute Force · Credential Stuffing · MFA · 3 Flags Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">SleighTrack Incident &amp; Defense Summary</figcaption>
+          <p class="hud faint">AoC 2026 · Day 2</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Three-Step Password Defense</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Best Practice</p>
+                <h3 style="margin-top:8px;font-size:22px">Length</h3>
+                <p style="font-size:13px">Use long, unrelated random words rather than short words or predictable swaps.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Uniqueness</p>
+                <h3 style="margin-top:8px;font-size:22px">Password Manager</h3>
+                <p style="font-size:13px">Generate unique passwords per site and guard the vault with one Master password.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Second Lock</p>
+                <h3 style="margin-top:8px;font-size:22px">MFA</h3>
+                <p style="font-size:13px">Pair what you know with what you have or are so leaked passwords alone fail.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 STORY & WEAK PASSWORDS (Tasks 1 & 2) -->
+  <section id="story">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 1 &amp; 2</p>
+          <p class="hud faint rhs">SleighTrack Incident &amp; Attack Methods</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Why weak passwords <span class="app-hl">fail</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 01</span><span class="hud faint">The Story</span></div>
+          <h3>SleighTrack Compromised</h3>
+          <p>
+            McSkidy's SOC dashboard alerted on unauthorised access to <strong>SleighTrack</strong>, Wareville's gift-tracking system, where shipment routes for three regions were tampered with.
+          </p>
+          <p>
+            Every compromised elf account shared the same root cause—weak, guessable passwords:
+          </p>
+          <ul>
+            <li><strong>Elf Frosty:</strong> <code>snowflake123</code></li>
+            <li><strong>Elf Jingle:</strong> <code>santa</code></li>
+            <li><strong>Elf Tinsel:</strong> <code>wareville1</code></li>
+          </ul>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 02</span><span class="hud faint">Common Errors</span></div>
+          <h3>Five Password Mistakes</h3>
+          <p>
+            A weak password is one an attacker can guess, crack, or find with minimal effort. Most weak passwords stem from five predictable habits:
+          </p>
+          <ul>
+            <li><strong>Keyboard patterns</strong> (e.g. <code>qwerty</code>, <code>tyuiop</code> — a <em>Keyboard walk pattern</em>)</li>
+            <li><strong>Personal data</strong> (names, birth years, pets like <code>sarah1990</code> or <code>Fluffy99</code>)</li>
+            <li><strong>Dictionary words &amp; common phrases</strong> (<code>password</code>, <code>iloveyou</code>)</li>
+            <li><strong>Password reuse</strong> across multiple accounts and services</li>
+            <li><strong>Poor storage</strong> of credentials</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="border-top:1px solid var(--line)">
+        <table>
+          <thead>
+            <tr>
+              <th>Example</th>
+              <th>Why It Fails</th>
+              <th>Attack Type</th>
+              <th>What It Exploits</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>123456</code></td>
+              <td>Simple numeric pattern; #1 most common password globally.</td>
+              <td><strong>Brute Force</strong></td>
+              <td>Short passwords with limited character variety (cracked in under a second).</td>
+            </tr>
+            <tr>
+              <td><code>password</code> / <code>iloveyou</code></td>
+              <td>Literal dictionary word / top-20 leaked phrase.</td>
+              <td><strong>Dictionary Attack</strong></td>
+              <td>Dictionary words, common substitutions, and predictable patterns.</td>
+            </tr>
+            <tr>
+              <td><code>qwerty</code></td>
+              <td><strong>Keyboard walk pattern</strong>; well-known and instantly crackable.</td>
+              <td><strong>Dictionary Attack</strong></td>
+              <td>Pre-built attacker wordlists &amp; keyboard sequences.</td>
+            </tr>
+            <tr>
+              <td><code>sarah1990</code> / <code>Fluffy99</code></td>
+              <td>First name + birth year or pet name + number from social media.</td>
+              <td><strong>Targeted / Dictionary</strong></td>
+              <td>Personal OSINT details combined with short length.</td>
+            </tr>
+            <tr>
+              <td><code>snowflake123</code> (reused)</td>
+              <td>Reused across SleighTrack and personal email.</td>
+              <td><strong>Credential Stuffing</strong></td>
+              <td>Reuses stolen username/password pairs across multiple services.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 STRONG PASSWORDS, MANAGERS & MFA (Tasks 3 & 4) -->
+  <section id="defense">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Tasks 3 &amp; 4</p>
+          <p class="hud faint rhs">Strong Passwords · Managers · MFA</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Building &amp; <span class="app-hl">protecting</span> passwords.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 03</span><span class="hud faint">Password Construction</span></div>
+          <h3>From Weak to Uncrackable</h3>
+          <p>
+            A strong password rests on three ideas: it is <strong>long</strong>, <strong>hard to predict</strong>, and <strong>used in only one place</strong>. <strong>Length</strong> is the single most important best practice:
+          </p>
+          <ul>
+            <li><strong>Start (Weak):</strong> <code>dragon</code> — single dictionary word.</li>
+            <li><strong>Step 1 (Longer):</strong> <code>dragoncastlefirekingdom</code> — longer, but the words are thematically related.</li>
+            <li><strong>Step 2 (Unpredictable):</strong> <code>marbletrumpetcactusrailway</code> — four random, unrelated words.</li>
+            <li><strong>Step 3 (Complexity):</strong> <code>m4rbl3-Trump3t-c4ctu5-r4i1W4y@#!</code> — separators, numbers, and symbols as a finishing touch (never rely on <code>P@ssw0rd!</code> swaps alone).</li>
+          </ul>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 04</span><span class="hud faint">Vaults &amp; 2FA</span></div>
+          <h3>Password Managers &amp; MFA</h3>
+          <p>
+            Password reuse is the #1 real-world mistake. A <strong>password manager</strong> (cloud like <strong>1Password</strong> or local like <strong>KeePass</strong>) generates and stores unique, random passwords for every site—you only remember one <strong>Master password</strong>.
+          </p>
+          <p>
+            Because phishing can still steal a password, <strong>Multi-Factor Authentication (MFA)</strong> requires 2+ factors from different categories:
+          </p>
+          <ul>
+            <li><strong>Something you know:</strong> password or PIN</li>
+            <li><strong>Something you have:</strong> phone, authenticator app, or hardware key</li>
+            <li><strong>Something you are:</strong> fingerprint or face</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PASSSEC WALKTHROUGH (Task 5) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Task 5 · PassSec</p>
+          <p class="hud faint rhs">Interactive Challenges</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Three <span class="app-hl">PassSec</span> missions.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Mission 01</span><span class="hud faint">Weak Passwords</span></div>
+          <h3>The Break-In</h3>
+          <p>
+            Demonstrates how common passwords, keyboard walk patterns (<code>qwerty</code>, <code>tyuiop</code>), and short dictionary words fall almost instantly to automated guessing.
+          </p>
+          <div class="flag-panel">
+            <code id="flag1">THM{Ch3ckl1st_B34ts_H4ck3rs}</code>
+            <button type="button" data-copy="#flag1">Copy Flag</button>
+          </div>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Mission 02</span><span class="hud faint">Targeted OSINT</span></div>
+          <h3>The Stalker's Notebook</h3>
+          <p>
+            Public posts leak password clues: Elf Maya (<code>C0co1994</code>), Elf Jake T. (<code>Bessie2015</code>), and Elf Priya K. (<code>Milo2019</code>). Only unrelated random words like <code>kettle-harbor-violet-spoon</code> resist a targeted guess list.
+          </p>
+          <div class="flag-panel">
+            <code id="flag2">THM{Y0ur_P0st5_4r3_Clu35}</code>
+            <button type="button" data-copy="#flag2">Copy Flag</button>
+          </div>
+        </article>
+
+        <article class="wcard full" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Mission 03</span><span class="hud faint">Credential Stuffing &amp; MFA</span></div>
+          <h3>The Spare Key</h3>
+          <p>
+            Elf Sam's leaked PizzaGo credentials (<code>sam.rivera@example.com / Sunshine2015</code>) unlocked <strong>MailBox</strong> and <strong>Snapgram</strong> via credential stuffing (2/4), while <strong>NorthBank</strong> and <strong>ShopMart</strong> survived with different passwords. <strong>CloudDrive</strong> shared the password but blocked the attacker with an MFA SMS code (<code>482913</code>). Securing all reused accounts in a password manager vault dropped breaches to <code>0/4</code>.
+          </p>
+          <div class="flag-panel">
+            <code id="flag3">THM{MFA_St0ps_Br34ch3s}</code>
+            <button type="button" data-copy="#flag3">Copy Flag</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ANSWERS & FLAGS -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flags</p>
+          <p class="hud faint rhs">Verified · Day 2 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 7 / 7 Questions Solved</p>
+          <h3>Wareville passwords <span class="app-hl">secured</span>.</h3>
+          <p>
+            Length, randomness, unique passwords per site via a password manager (one Master password), and Multi-Factor Authentication close the exact gaps exploited in SleighTrack.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Length &amp; Randomness</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Password Manager</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>MFA Enabled</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Final Challenge Flag</p>
+          <code class="flag-val">THM{MFA_St0ps_Br34ch3s}</code>
+          <button class="btn" type="button" data-copy-val="THM{MFA_St0ps_Br34ch3s}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">Which attacker technique reuses the same leaked password across multiple services?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Credential Stuffing</span>
+            <button class="copy-btn" type="button" data-copy-val="Credential Stuffing">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 02</p>
+            <p class="acard-q">What is the name of the error users make when they create passwords such as: qwerty, tyuiop?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Keyboard walk pattern</span>
+            <button class="copy-btn" type="button" data-copy-val="Keyboard walk pattern">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 03</p>
+            <p class="acard-q">What is the most important best practice you should use in a password?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Length</span>
+            <button class="copy-btn" type="button" data-copy-val="Length">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 4 · Question 04</p>
+            <p class="acard-q">What is the name of the password you can't forget when you are using a password manager?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Master password</span>
+            <button class="copy-btn" type="button" data-copy-val="Master password">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 5 · The Break-In</p>
+            <p class="acard-q">What is the flag for The Break-In challenge?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{Ch3ckl1st_B34ts_H4ck3rs}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{Ch3ckl1st_B34ts_H4ck3rs}">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 5 · The Stalker's Notebook</p>
+            <p class="acard-q">What is the flag for The Stalker's Notebook challenge?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{Y0ur_P0st5_4r3_Clu35}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{Y0ur_P0st5_4r3_Clu35}">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 5 · The Spare Key</p>
+            <p class="acard-q">What is the flag for The Spare Key challenge?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{MFA_St0ps_Br34ch3s}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{MFA_St0ps_Br34ch3s}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 2 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>
