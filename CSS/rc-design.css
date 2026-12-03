@@ -101,7 +101,13 @@ section{position:relative}
 .eyebrow .rhs{display:none}@media(min-width:640px){.eyebrow .rhs{display:block}}
 
 /* Centered Hero */
-.hero-center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 24px}@media(min-width:768px){.hero-center{padding:72px 40px}}
+.hero-center{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 24px}@media(min-width:768px){.hero-center{padding:72px 40px}}
+.hero-center>*:not(.hero-banner){position:relative;z-index:1}
+.hero-banner{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:.32;filter:saturate(1.08) contrast(1.04);transform:scale(1.02)}
+:root[data-theme="dark"] .hero-banner img{opacity:.42}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-banner img{opacity:.42}}
+.hero-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 68% 52% at 50% 24%,color-mix(in srgb,var(--bg) 18%,transparent) 0%,color-mix(in srgb,var(--bg) 68%,transparent) 62%,var(--bg) 100%),linear-gradient(to bottom,color-mix(in srgb,var(--bg) 32%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 52%,var(--bg) 96%)}
 .app-badge{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:20px}
 .num-pill{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;background:var(--app);color:#000;padding:4px 8px}
 .app-name-row{display:flex;align-items:center;gap:12px}
@@ -211,7 +217,7 @@ footer{border-top:1px solid var(--line)}
 .fbottom{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding:18px 24px}@media(min-width:768px){.fbottom{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 40px}}
 
 /* AoC 2026 Day 1 CTF & Writeup Layout */
-.app-icon{width:96px;height:96px;border-radius:0;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.22));border:0}@media(min-width:768px){.app-icon{width:112px;height:112px}}
+.app-icon{width:96px;height:96px;border-radius:0;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38)) drop-shadow(0 0 24px color-mix(in srgb,var(--app) 28%,transparent));border:0}@media(min-width:768px){.app-icon{width:112px;height:112px}}
 .share{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
 @media(min-width:640px){.share{display:flex;width:fit-content}}
 .share-label{display:flex;height:36px;align-items:center;justify-content:center;background:var(--bg);padding:0 12px;color:var(--faint)}

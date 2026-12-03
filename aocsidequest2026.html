@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Advent of Cyber Sidequests 2026 — TryHackMe Writeups | Remote Coders</title>
+  <meta name="description" content="TryHackMe Advent of Cyber Sidequests 2026 challenge hub: SQ1 The Unwinnable Game writeup, exploit chain, and recovered flags." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="tryhackme.html">All Walkthroughs</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="tryhackme.html"><span class="chip">THM Walkthroughs</span></a>
+      <a class="mlink" href="aoc2026.html">AoC 2026</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="tryhackme.html">All Walkthroughs</a>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Sidequests 2026</p>
+            <p class="hud faint rhs">TryHackMe · Offensive CTF Challenges</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">SQ 2026</span>
+              <span class="app-wordmark">AoC <span>Sidequests</span></span>
+            </div>
+          </div>
+
+          <h1 data-reveal>Advent of Cyber <span class="app-hl">Sidequests</span> 2026.</h1>
+          <p class="hero-sub" data-reveal>
+            Deep-dive offensive security challenges from TryHackMe's Advent of Cyber 2026 Sidequest track—full exploit chains, payloads, and captured flags.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="#sidequests">Explore Challenges</a>
+              <a class="btn btn-outline" href="aoc2026.html">AoC 2026 Main Track</a>
+              <a class="btn btn-outline" href="tryhackme.html">&larr; THM Walkthroughs</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 SIDEQUEST CHALLENGES -->
+        <div id="sidequests" class="grid-2">
+          <!-- SQ1 -->
+          <article class="gcard" data-reveal>
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px">
+                <img class="app-icon" style="width:72px;height:72px" src="https://cdn-images.tryhackme.com/room-icons/6093e17fa004d20049b6933e-1796019603930" alt="SQ1: The Unwinnable Game Room Icon" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="num-pill">SQ1</span>
+              </div>
+              <div class="gcard-top"><span class="hud app-hl">Web &amp; Linux Privesc</span><span class="hud faint">5 Flags · Root</span></div>
+              <h3>The Unwinnable Game</h3>
+              <p>
+                Forge a client-side HMAC score in <code>game.js</code>, exploit OS command injection in <code>/api/recover</code>, derive a deterministic operator password from <code>keygen.py</code>, and abuse an insecure root maintenance runner to get SUID root.
+              </p>
+              <div class="chips">
+                <span class="chip-sm hot">Flag 5: THM{the_yeti_trusted_too_soon}</span>
+                <span class="chip-sm">#hmac</span>
+                <span class="chip-sm">#rce</span>
+                <span class="chip-sm">#privesc</span>
+              </div>
+            </div>
+            <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
+              <a class="btn btn-primary" href="aoc-2026-sq1-writeup.html">Read SQ1 Writeup &rarr;</a>
+              <a class="btn btn-outline" href="https://tryhackme.com/room/sq1-the-unwinnable-game-se4d" target="_blank" rel="noopener">THM Room ↗</a>
+            </div>
+          </article>
+
+          <!-- Upcoming Sidequests Placeholder -->
+          <article class="gcard" data-reveal style="background:var(--bg-sunken)">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px">
+                <span class="hud faint">Sidequest Track</span>
+                <span class="hud faint">More Coming Soon</span>
+              </div>
+              <div class="gcard-top"><span class="hud faint">SQ2+</span><span class="hud faint">2026</span></div>
+              <h3>Next Sidequests</h3>
+              <p>
+                Additional Advent of Cyber 2026 Sidequest rooms will be attached here as they are released and solved.
+              </p>
+              <div class="chips">
+                <span class="chip-sm">Stay Tuned</span>
+              </div>
+            </div>
+            <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
+              <a class="btn btn-outline" href="thm/aocsidequest2023.html">View AoC '23 Side Quest &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Sidequests 2026</h3>
+          <ul>
+            <li><a href="aoc-2026-sq1-writeup.html">SQ1 — The Unwinnable Game</a></li>
+            <li><a href="aoc2026.html">AoC 2026 Main Track</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive</h3>
+          <ul>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="thm/aocsidequest2023.html">AoC 2023 Side Quest</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+  <script defer src="js/rc-ui.js"></script>
+</body>
+</html>
