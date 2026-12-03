@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gone Phishing — THM AoC 2026 Day 3 Writeup</title>
+<meta name="description" content="Everyone in Wareville got the same email. Except McSkidy. Learn to spot phishing before it gets you.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="#story"><span>Persuasion</span></a></li>
+          <li><a class="navlink" href="#redflags"><span>Red Flags</span></a></li>
+          <li><a class="navlink" href="#inbox"><span>Wareville Mail</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/phishing-aoc2026-o2380uhfet" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="#story">Persuasion</a>
+    <a class="mlink" href="#redflags">Red Flags</a>
+    <a class="mlink" href="#inbox">Wareville Mail</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/phishing-aoc2026-o2380uhfet" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Phishing &amp; Social Engineering</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 3 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1795516329746" alt="TryHackMe AoC 2026 Day 3 Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">03</span>
+            <span class="app-wordmark">Gone <span>Phishing</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Gone <span class="app-hl">Phishing</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Everyone in Wareville got the same email. Except McSkidy. Learn to spot phishing before it gets you.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#inbox">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{wareville_mcskidy_last_line_of_defense}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/phishing-aoc2026-o2380uhfet" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–4 · Social Engineering · Lookalike Domains · Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Three-Step Verification Habit</figcaption>
+          <p class="hud faint">AoC 2026 · Day 3</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Verify in Order · Before You Click</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Source</p>
+                <h3 style="margin-top:8px;font-size:22px">Expand Sender</h3>
+                <p style="font-size:13px">Read the real email address behind the display name—genuine TBFC mail ends in <code>wareville.thm</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Destination</p>
+                <h3 style="margin-top:8px;font-size:22px">Hover Links</h3>
+                <p style="font-size:13px">Hover on desktop (long-press on mobile) to inspect the true URL before clicking.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Request</p>
+                <h3 style="margin-top:8px;font-size:22px">Second Channel</h3>
+                <p style="font-size:13px">Verify unexpected urgent requests through a separate, known-good route.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 STORY & WHY PHISHING WORKS (Tasks 1 & 2) -->
+  <section id="story">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 1 &amp; 2</p>
+          <p class="hud faint rhs">Why Phishing Works</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Persuasion, not <span class="app-hl">hacking</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 01</span><span class="hud faint">The Story</span></div>
+          <h3>One Email, One Empty Town</h3>
+          <p>
+            On December 1st, McSkidy woke to a deserted Wareville. No firewall was smashed and no password was cracked—every resident had received a personalized phishing email offering a <strong>fully paid December off</strong> and left town.
+          </p>
+          <p>
+            McSkidy was the only one left in the SOC on <code>wareville.thm</code> because she spotted the red flags before clicking.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 02</span><span class="hud faint">Social Engineering</span></div>
+          <h3>Three Persuasion Levers</h3>
+          <p>
+            Phishing is a form of <strong>social engineering</strong>—it targets <strong>humans</strong> rather than machines. The Wareville lure stacked three psychological levers:
+          </p>
+          <ul>
+            <li><strong>Authority:</strong> Claimed to come from the reader's own employer.</li>
+            <li><strong>Tempting offer:</strong> A fully paid December off lowers our guard.</li>
+            <li><strong>Urgency:</strong> Time pressure pushes readers to act before pausing to check.</li>
+          </ul>
+          <p>
+            With AI generating flawless, personalized variants at scale, bad grammar is no longer a reliable giveaway—the reader is the last line of defense.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 READING THE RED FLAGS (Task 3) -->
+  <section id="redflags">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 3</p>
+          <p class="hud faint rhs">Five Red Flags &amp; Link Checks</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Reading the <span class="app-hl">red flags</span>.</h2>
+      </div>
+
+      <div class="grid-3" style="border-top:1px solid var(--line)">
+        <div class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">Flag 01</span><span class="hud faint">Sender</span></div>
+          <h3>Display Name vs. Address</h3>
+          <p>Anyone can set a display name to <code>TBFC HR</code>. Always expand the sender to inspect the true address behind it.</p>
+        </div>
+        <div class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">Flag 02</span><span class="hud faint">Domain</span></div>
+          <h3>Lookalike Domains</h3>
+          <p>Watch for character swaps like <code>wareviIle.thm</code> (capital <code>I</code> for <code>l</code>) or dropped letters like <code>warevile.thm</code>.</p>
+        </div>
+        <div class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">Flag 03</span><span class="hud faint">Links</span></div>
+          <h3>Masked Links</h3>
+          <p>Button text can say anything. <strong>Hover</strong> on desktop (or long-press on mobile) to preview the real destination URL.</p>
+        </div>
+        <div class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">Flag 04</span><span class="hud faint">Pressure</span></div>
+          <h3>Urgency &amp; Threats</h3>
+          <p>Demands to act within 24–48 hours or lose access/rewards are engineered to stop you from pausing to verify.</p>
+        </div>
+        <div class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">Flag 05</span><span class="hud faint">Greeting</span></div>
+          <h3>Generic Greetings</h3>
+          <p>Greetings like <code>Dear Customer</code> or <code>Hi,</code> often indicate bulk phishing rather than targeted legitimate mail.</p>
+        </div>
+        <div class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">Habit</span><span class="hud faint">Verification</span></div>
+          <h3>Second Channel</h3>
+          <p>Confirm unexpected urgent requests via a separate, known-good route—never using contact details inside the message.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 WAREVILLE MAIL TRIAGE (Task 4) -->
+  <section id="inbox">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Task 4 · The Verdict</p>
+          <p class="hud faint rhs">Wareville Mail · 11-Email Triage</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Wareville Mail <span class="app-hl">verdicts</span>.</h2>
+      </div>
+
+      <div class="table-wrap" style="border-top:1px solid var(--line)">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Sender &amp; Subject</th>
+              <th>Observed Indicators</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hud faint">01</td>
+              <td><strong>TBFC Comms Team</strong> — Monthly Update</td>
+              <td>Routine monthly roundup (`Dear Team`); verify expanded sender &amp; link end in <code>wareville.thm</code>.</td>
+              <td><strong>Check Domain</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">02</td>
+              <td><strong>TBFC Rewards</strong> — Claim Seasonal Bundle</td>
+              <td>Unexpected `$250` prize, 48-hour urgency, generic `"Congratulations!"` greeting.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">03</td>
+              <td><strong>Diane Okafor, CFO</strong> — Quick Favor</td>
+              <td>Executive gift-card scam with urgency and secrecy (*"keep this between us"*).</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">04</td>
+              <td><strong>Marcus Reyes</strong> — Business Development</td>
+              <td>External <code>@gmail.thm</code> sender, generic `"Hello,"`, unsolicited remote job lure asking for resume.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">05</td>
+              <td><strong>TBFC IT Helpdesk</strong> — Scheduled Maintenance</td>
+              <td><code>helpdesk@wareville.thm</code>, personal greeting (`Hi McSkidy`), no action/login required.</td>
+              <td><strong>Legitimate</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">06</td>
+              <td><strong>TBFC Cloud Drive</strong> — Upgrade to 250GB</td>
+              <td>External <code>cloud-storage-upgrade.web.id</code> sender &amp; checkout link, `"Dear Customer"`.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">07</td>
+              <td><strong>TBFC Cloud Drive</strong> — Account Blocked</td>
+              <td>Lookalike <code>alerts@wareviIle.thm</code> (capital <code>I</code>), fake <code>.net</code> restore link, 24h deletion threat.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">08</td>
+              <td><strong>TBFC IT Security</strong> — Unusual Sign-In</td>
+              <td>External <code>wareville-secure-alerts.net</code> sender &amp; review link, urgent tone.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">09</td>
+              <td><strong>Priya Nadar</strong> — Re: Invoice Follow-Up</td>
+              <td>External <code>wareville-finance-team.net</code> sender &amp; link, urgent payment approval request.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">10</td>
+              <td><strong>TBFC Human Resources</strong> — 2027 Benefits</td>
+              <td><code>hr@wareville.thm</code>, valid <code>wareville.thm/hr/benefits</code> link, personal greeting, no pressure.</td>
+              <td><strong>Legitimate</strong></td>
+            </tr>
+            <tr>
+              <td class="hud faint">11</td>
+              <td><strong>Wareville Townhall</strong> — Paid December Off</td>
+              <td>Lookalike <code>townhall@warevile.thm</code> (missing <code>l</code>), fake <code>tbfc-holiday-2026.thm</code> link, urgency + reward.</td>
+              <td><strong>Phishing</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 3 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 7 / 7 Questions Solved</p>
+          <h3>You held the <span class="app-hl">line</span>.</h3>
+          <p>
+            Verify the source, verify the destination, then verify the request via a second channel—every message in Wareville Mail classified cleanly.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Social Engineering</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Red Flag Triage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 4</p>
+          <code class="flag-val">THM{wareville_mcskidy_last_line_of_defense}</code>
+          <button class="btn" type="button" data-copy-val="THM{wareville_mcskidy_last_line_of_defense}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">Phishing tricks a person into acting rather than breaking into software. What is the general category of attack this makes it?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Social engineering</span>
+            <button class="copy-btn" type="button" data-copy-val="Social engineering">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 02</p>
+            <p class="acard-q">The Wareville email pushes readers to act before the offer disappears. Which persuasion lever does that time pressure create?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Urgency</span>
+            <button class="copy-btn" type="button" data-copy-val="Urgency">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 03</p>
+            <p class="acard-q">The Google and Facebook fraud reached the staff who paid the invoices, never the security teams. Phishing therefore targets ______ rather than machines?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">humans</span>
+            <button class="copy-btn" type="button" data-copy-val="humans">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 04</p>
+            <p class="acard-q">On a desktop, what action lets you preview a link's true destination without clicking it?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Hover</span>
+            <button class="copy-btn" type="button" data-copy-val="Hover">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 05</p>
+            <p class="acard-q">The real address ends in @wareviIle.thm with a capital I where lowercase l should be used. What kind of deceptive domain is this?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Lookalike domain</span>
+            <button class="copy-btn" type="button" data-copy-val="Lookalike domain">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 06</p>
+            <p class="acard-q">Confirm an unexpected, urgent request through a separate, known-good route. What is this route called?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Second channel</span>
+            <button class="copy-btn" type="button" data-copy-val="Second channel">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 4 · Question 07</p>
+            <p class="acard-q">What is the flag the Wareville inbox reveals once you clear the pass threshold?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{wareville_mcskidy_last_line_of_defense}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{wareville_mcskidy_last_line_of_defense}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 3 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>
