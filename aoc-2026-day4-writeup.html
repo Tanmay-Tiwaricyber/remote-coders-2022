@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/home Alone — THM AoC 2026 Day 4 Writeup</title>
+<meta name="description" content="Discover the secret of Christmas past by learning the basics of the Linux CLI.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="#story"><span>Inventory</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Old Ghosts</span></a></li>
+          <li><a class="navlink" href="#commands"><span>Commands</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="#story">Inventory</a>
+    <a class="mlink" href="#walkthrough">Old Ghosts</a>
+    <a class="mlink" href="#commands">Commands</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Linux CLI Fundamentals</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 4 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/68baea2454c82afe90fd7020-1795185791712" alt="TryHackMe AoC 2026 Day 4 Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">04</span>
+            <span class="app-wordmark">/home <span>Alone</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>/home <span class="app-hl">Alone</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Discover the secret of Christmas past by learning the basics of the Linux CLI.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{m3rry_chr1stm4s_mcsk1dy}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/linuxcli-aoc2026-h0bct7wopg" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–2 · Linux Filesystem · System Health · Apache &amp; Bash · Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">ECTO1-WEB · Linux CLI Triage Workflow</figcaption>
+          <p class="hud faint">AoC 2026 · Day 4</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Audit Order · Forgotten Server Checklist</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Orient</p>
+                <h3 style="margin-top:8px;font-size:22px">User &amp; Host</h3>
+                <p style="font-size:13px">Confirm identity, location, and uptime with <code>pwd</code>, <code>ls</code>, <code>whoami</code>, <code>hostname</code>, and <code>uptime -p</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Health</p>
+                <h3 style="margin-top:8px;font-size:22px">System &amp; Services</h3>
+                <p style="font-size:13px">Check OS, memory, disk, and active daemons using <code>lsb_release -a</code>, <code>free -h</code>, <code>df -h</code>, and <code>systemctl status</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Inspect</p>
+                <h3 style="margin-top:8px;font-size:22px">Web Root &amp; Scripts</h3>
+                <p style="font-size:13px">Move into <code>/var/www/ecto1</code> with <code>cd</code> and read <code>call-ecto1.sh</code> using <code>cat</code>, pipes <code>|</code>, and <code>less</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 TASK 1: INVENTORY & ACCESS -->
+  <section id="story">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Task 1 · Introduction</p>
+          <p class="hud faint rhs">Wareville Data Centre</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>A forgotten machine in the <span class="app-hl">corner</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Scenario</span><span class="hud faint">SOC Inventory</span></div>
+          <h3>Walking the Data Centre</h3>
+          <p>
+            With Wareville deserted, McSkidy is cataloguing every plugged-in device into her SOC inventory. Tucked in the back corner sits an old, dusty test machine that hasn't been touched in over a year—yet her legacy SSH credentials still work.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Target Access</span><span class="hud faint">SSH Over VPN / Split-Screen</span></div>
+          <h3>Connecting to ECTO1-WEB</h3>
+          <p>
+            Connect via the TryHackMe split-screen terminal or over VPN using SSH:
+            <code class="inline-code">ssh mcskidy@MACHINE_IP</code> with username <code class="inline-code">mcskidy</code> and password <code class="inline-code">gh05t3d@out</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TASK 2: OLD GHOSTS WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 2 · Old Ghosts</p>
+          <p class="hud faint rhs">Step-by-Step Enumeration</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Tracing <span class="app-hl">ECTO1-WEB</span> from home to web root.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">pwd · ls · whoami · hostname</span></div>
+          <h3>Orienting in the Shell</h3>
+          <p>
+            Running <code class="inline-code">pwd</code> confirms we are in <code class="inline-code">/home/mcskidy</code>, and <code class="inline-code">ls</code> reveals a single file: <code class="inline-code">notes.txt</code>. Checking <code class="inline-code">whoami</code> returns <code class="inline-code">mcskidy</code>, <code class="inline-code">hostname</code> prints <code class="inline-code">ECTO1-WEB</code>, and <code class="inline-code">uptime -p</code> shows the server has been running unattended for <strong>397 days</strong>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">cat notes.txt</span></div>
+          <h3>Reading the Old Note</h3>
+          <p>
+            Using <code class="inline-code">cat notes.txt</code> prints McSkidy's 2025 development log: she had started building a regex-based chatbot project named <strong>ECTO1</strong>, left it running before the holidays with a reminder to add guardrails, and forgot about it after last year's incident.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 03</span><span class="hud faint">lsb_release · free · df · systemctl</span></div>
+          <h3>Quick System Health Check</h3>
+          <p>
+            <code class="inline-code">lsb_release -a</code> identifies <strong>Ubuntu 24.04.4 LTS (noble)</strong>. <code class="inline-code">free -h</code> shows 435Mi RAM (no swap), <code class="inline-code">df -h</code> flags <code class="inline-code">/dev/root</code> at <strong>88% full</strong>, and <code class="inline-code">systemctl status apache2</code> confirms the Apache HTTP Server has been <code class="inline-code">active (running)</code> since boot.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 04</span><span class="hud faint">cd /var/www/ecto1 · call-ecto1.sh</span></div>
+          <h3>Uncovering the Script Secret</h3>
+          <p>
+            Moving to <code class="inline-code">/var/www/ecto1</code> with <code class="inline-code">cd</code> lists <code class="inline-code">call-ecto1.sh</code>, <code class="inline-code">index.html</code>, and <code class="inline-code">quotes.txt</code>. Inspecting <code class="inline-code">call-ecto1.sh</code> (via <code class="inline-code">cat call-ecto1.sh | less</code> or <code class="inline-code">grep</code>) reveals the hardcoded flag trigger: <code class="inline-code">THM{m3rry_chr1stm4s_mcsk1dy}</code>.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Terminal · /var/www/ecto1/call-ecto1.sh</span>
+          <button class="copy-btn" type="button" data-copy-val="grep -iE &quot;thm|secret|flag|pass|key&quot; /var/www/ecto1/call-ecto1.sh">Copy Command</button>
+        </div>
+        <pre><span class="prompt">mcskidy@ECTO1-WEB:~$</span> grep -iE "thm|secret|flag|pass|key" /var/www/ecto1/call-ecto1.sh
+    <span class="cmt"># Prio 1. Flag trigger</span>
+    if [[ "$input_lc" =~ (secret|code|password|christmas|xmas|santa|holiday|winter) ]]; then
+        echo "Glad you asked, I have something for you: THM{m3rry_chr1stm4s_mcsk1dy}"</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COMMAND REFERENCE -->
+  <section id="commands">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Linux CLI Cheat Sheet</p>
+          <p class="hud faint rhs">11 Essential Commands</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Commands used on <span class="app-hl">ECTO1-WEB</span>.</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>Purpose</th>
+              <th>Example Used</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>pwd</code></td>
+              <td>Print working directory — shows your current path in the filesystem.</td>
+              <td><code>pwd</code> &rarr; <code>/home/mcskidy</code></td>
+            </tr>
+            <tr>
+              <td><code>ls</code></td>
+              <td>List directory contents (<code>-l</code> for details, <code>-a</code> for hidden files).</td>
+              <td><code>ls</code> &rarr; <code>notes.txt</code></td>
+            </tr>
+            <tr>
+              <td><code>whoami</code> / <code>hostname</code></td>
+              <td>Display the current logged-in user and the machine's network name.</td>
+              <td><code>mcskidy</code> / <code>ECTO1-WEB</code></td>
+            </tr>
+            <tr>
+              <td><code>uptime -p</code></td>
+              <td>Show how long the system has been running in plain English.</td>
+              <td><code>up 397 days, 16 hours, 51 minutes</code></td>
+            </tr>
+            <tr>
+              <td><code>cat</code> / <code>less</code></td>
+              <td>Print a file directly to stdout (<code>cat</code>) or page through long output (<code>less</code>).</td>
+              <td><code>cat call-ecto1.sh | less</code></td>
+            </tr>
+            <tr>
+              <td><code>lsb_release -a</code></td>
+              <td>Print Linux distribution release and codename details.</td>
+              <td><code>Ubuntu 24.04.4 LTS (noble)</code></td>
+            </tr>
+            <tr>
+              <td><code>free -h</code> / <code>df -h</code></td>
+              <td>Check RAM and disk usage in human-readable units (MB/GB).</td>
+              <td><code>/dev/root 88%</code> used</td>
+            </tr>
+            <tr>
+              <td><code>systemctl status</code></td>
+              <td>Inspect overall systemd state or a specific service like <code>apache2</code>.</td>
+              <td><code>systemctl status apache2</code></td>
+            </tr>
+            <tr>
+              <td><code>cd</code></td>
+              <td>Change directory to navigate the filesystem.</td>
+              <td><code>cd /var/www/ecto1</code></td>
+            </tr>
+            <tr>
+              <td><code>|</code> (Pipe)</td>
+              <td>Send the stdout of one command directly as the stdin of the next.</td>
+              <td><code>cat call-ecto1.sh | less</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 4 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · Task 1 &amp; 2 Solved</p>
+          <h3>Secret of Christmas <span class="app-hl">past</span>.</h3>
+          <p>
+            By orienting with basic Linux CLI commands, auditing system health and Apache services, and reading the forgotten <code>call-ecto1.sh</code> script, McSkidy recovered her old holiday flag.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Filesystem Navigation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Service Audit</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 2</p>
+          <code class="flag-val">THM{m3rry_chr1stm4s_mcsk1dy}</code>
+          <button class="btn" type="button" data-copy-val="THM{m3rry_chr1stm4s_mcsk1dy}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">What is the secret revealed in the script file?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{m3rry_chr1stm4s_mcsk1dy}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{m3rry_chr1stm4s_mcsk1dy}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 4 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>
