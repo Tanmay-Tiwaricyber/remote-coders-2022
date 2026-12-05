@@ -32,6 +32,7 @@
             <li><a class="navlink" href="index.html"><span>Home</span></a></li>
             <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
             <li><a class="navlink active" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
             <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
             <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
           </ul>
@@ -54,6 +55,7 @@
       <a class="mlink" href="index.html">Home</a>
       <a class="mlink" href="blogs.html">Blogs</a>
       <a class="mlink" href="tryhackme.html"><span class="chip">THM Walkthroughs</span></a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
       <a class="mlink" href="aoc2026.html">AoC 2026</a>
       <a class="mlink" href="about us.html">About</a>
     </nav>
@@ -136,24 +138,28 @@
             </div>
           </article>
 
-          <!-- Upcoming Sidequests Placeholder -->
-          <article class="gcard" data-reveal style="background:var(--bg-sunken)">
+          <!-- SQ2 -->
+          <article class="gcard" data-reveal>
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px">
-                <span class="hud faint">Sidequest Track</span>
-                <span class="hud faint">More Coming Soon</span>
+                <img class="app-icon" style="width:72px;height:72px" src="https://cdn-images.tryhackme.com/room-icons/6093e17fa004d20049b6933e-1796019603930" alt="SQ2: Box Office Room Icon" loading="lazy" referrerpolicy="no-referrer" />
+                <span class="num-pill">SQ2</span>
               </div>
-              <div class="gcard-top"><span class="hud faint">SQ2+</span><span class="hud faint">2026</span></div>
-              <h3>Next Sidequests</h3>
+              <div class="gcard-top"><span class="hud app-hl">MP4 · ELF64 · Sokoban</span><span class="hud faint">Code: BCA-BGHCD</span></div>
+              <h3>Box Office</h3>
               <p>
-                Additional Advent of Cyber 2026 Sidequest rooms will be attached here as they are released and solved.
+                Inspect a trailing 7,487-byte MP4 <code>free</code> atom, overwrite the first 64 bytes with the decoded ELF64 header to wake the binary, and solve the Sokoban TUI via BFS.
               </p>
               <div class="chips">
-                <span class="chip-sm">Stay Tuned</span>
+                <span class="chip-sm hot">Code: BCA-BGHCD</span>
+                <span class="chip-sm">#mp4</span>
+                <span class="chip-sm">#elf64</span>
+                <span class="chip-sm">#sokoban</span>
               </div>
             </div>
             <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
-              <a class="btn btn-outline" href="thm/aocsidequest2023.html">View AoC '23 Side Quest &rarr;</a>
+              <a class="btn btn-primary" href="aoc-2026-sq2-writeup.html">Read SQ2 Writeup &rarr;</a>
+              <a class="btn btn-outline" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">THM Room ↗</a>
             </div>
           </article>
         </div>
@@ -172,6 +178,7 @@
           <h3 class="hud faint">Sidequests 2026</h3>
           <ul>
             <li><a href="aoc-2026-sq1-writeup.html">SQ1 — The Unwinnable Game</a></li>
+            <li><a href="aoc-2026-sq2-writeup.html">SQ2 — Box Office</a></li>
             <li><a href="aoc2026.html">AoC 2026 Main Track</a></li>
           </ul>
         </div>

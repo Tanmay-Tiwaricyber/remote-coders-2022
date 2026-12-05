@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open House — THM AoC 2026 Day 5 Writeup</title>
+<meta name="description" content="Every personalised phishing email started with information somebody left out in the open. Learn to find it the way an attacker would.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#osint"><span>OSINT</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="CTFs.html">CTFs</a>
+    <a class="mlink" href="#osint">OSINT</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Open Source Intelligence (OSINT)</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 5 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191642499" alt="TryHackMe AoC 2026 Day 5 Open House Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">05</span>
+            <span class="app-wordmark">Open<span>House</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Open <span class="app-hl">House</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Every personalised phishing email started with information somebody left out in the open. Learn to find it the way an attacker would.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <a class="btn btn-outline" href="#answers">View Answers</a>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/osint-aoc2026-ux3m6ejgdy" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">OSINT &middot; robots.txt &middot; PDF Metadata (exiftool) &middot; Username Pivoting</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">The Wareville Gazette · Four-Source OSINT Chain</figcaption>
+          <p class="hud faint">AoC 2026 · Day 5</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Passive Recon · Nothing Was Stolen</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Public Site</p>
+                <h3 style="margin-top:8px;font-size:22px">Staff &amp; Email Format</h3>
+                <p style="font-size:13px">The <strong>Our Team</strong> page exposes names, job titles, and the <code>firstname.lastname@gazette.thm</code> pattern.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Unlinked Path</p>
+                <h3 style="margin-top:8px;font-size:22px">robots.txt &rarr; /archive/</h3>
+                <p style="font-size:13px"><code>Disallow: /archive/</code> points directly to the unlinked Contributor Archive and 2025 Annual Report PDF.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Metadata Pivot</p>
+                <h3 style="margin-top:8px;font-size:22px">exiftool &amp; Bio Match</h3>
+                <p style="font-size:13px">PDF metadata leaks username <code>jfrostwood</code>, matching <strong>Jamie Frostwood</strong>'s bio on the archive page.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 OSINT CONCEPTS -->
+  <section id="osint">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Why OSINT Works</p>
+          <p class="hud faint rhs">Public Information</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Sitting in plain <span class="app-hl">sight</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 01</span><span class="hud faint">Zero Alerts</span></div>
+          <h3>Open Source Intelligence</h3>
+          <p>
+            <strong>OSINT</strong> relies strictly on publicly accessible information—staff directories, search-engine directives, published PDFs, and public bios. Because no exploits or credentials are used, targets rarely know anyone was looking.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 02</span><span class="hud faint">Thread Pulling</span></div>
+          <h3>Username Reuse &amp; Metadata</h3>
+          <p>
+            Documents quietly embed author account names in metadata. Once a single handle is recovered, pivoting across public pages (or automating with tools like <strong>Sherlock</strong> and <strong>WhatsMyName</strong>) connects it to a real identity and personal details.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TASK 2 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 2 · Looking Up Wareville</p>
+          <p class="hud faint rhs">Step-by-Step OSINT</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Profiling the <span class="app-hl">Wareville Gazette</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">Our Team Page</span></div>
+          <h3>Map the Email Format</h3>
+          <p>
+            Browsing the Wareville Gazette site and opening <strong>Our Team</strong> reveals employee names, roles, and the corporate email convention: <code class="inline-code">firstname.lastname@gazette.thm</code>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">/robots.txt</span></div>
+          <h3>Find the Unlinked Page</h3>
+          <p>
+            Requesting <code class="inline-code">/robots.txt</code> returns <code class="inline-code">Disallow: /archive/</code>. Because <code class="inline-code">robots.txt</code> only asks crawlers not to index a path (it does not enforce access control), <code class="inline-code">/archive/</code> loads directly.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 03</span><span class="hud faint">exiftool</span></div>
+          <h3>Extract PDF Author Metadata</h3>
+          <p>
+            Downloading <code class="inline-code">WarevilleGazetteAnnualReport2025.pdf</code> from <code class="inline-code">/archive/</code> and running <code class="inline-code">exiftool</code> reveals <code class="inline-code">Author : jfrostwood</code>—a login username embedded automatically by Microsoft Word.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 04</span><span class="hud faint">Username Pivot</span></div>
+          <h3>Match Handle to Staff Bio</h3>
+          <p>
+            Searching <code class="inline-code">jfrostwood</code> on the <code class="inline-code">/archive/</code> Contributor Archive links the handle directly to <strong>Jamie Frostwood</strong> (features desk since 2023, covers town council, harbour redevelopment, winter markets, keen sea swimmer).
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Terminal · robots.txt &amp; exiftool Commands</span>
+          <button class="copy-btn" type="button" data-copy-val="curl -s http://10.49.191.165/robots.txt &amp;&amp; curl -sO http://10.49.191.165/archive/WarevilleGazetteAnnualReport2025.pdf &amp;&amp; exiftool WarevilleGazetteAnnualReport2025.pdf | grep -i author">Copy Commands</button>
+        </div>
+        <pre><span class="prompt">$</span> curl -s http://10.49.191.165/robots.txt
+User-agent: *
+Allow: /
+Disallow: /archive/
+
+<span class="prompt">$</span> curl -sO http://10.49.191.165/archive/WarevilleGazetteAnnualReport2025.pdf
+<span class="prompt">$</span> exiftool WarevilleGazetteAnnualReport2025.pdf | grep -i author
+Author                          : jfrostwood</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers</p>
+          <p class="hud faint rhs">Verified · Day 5 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · Task 2 Solved</p>
+          <h3>Four clues, zero <span class="app-hl">hacks</span>.</h3>
+          <p>
+            Combining the public staff directory, <code>robots.txt</code>, PDF <code>exiftool</code> metadata, and the Contributor Archive bio builds a complete spear-phishing profile without touching a single password.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>robots.txt Recon</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PDF Metadata</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Username Pivot</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Identified Target · Task 2</p>
+          <code class="flag-val">Jamie Frostwood (jfrostwood)</code>
+          <button class="btn" type="button" data-copy-val="Jamie Frostwood">Copy Name</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">What is the name of the file that tells search engines which pages to skip?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">robots.txt</span>
+            <button class="copy-btn" type="button" data-copy-val="robots.txt">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 02</p>
+            <p class="acard-q">Which username is stored in the report's metadata?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">jfrostwood</span>
+            <button class="copy-btn" type="button" data-copy-val="jfrostwood">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 03</p>
+            <p class="acard-q">Which member of Gazette staff does that username belong to?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Jamie Frostwood</span>
+            <button class="copy-btn" type="button" data-copy-val="Jamie Frostwood">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 5 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>

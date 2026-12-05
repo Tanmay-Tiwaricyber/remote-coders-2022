@@ -3,208 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cereal Killer 01 — DEADFACE CTF Writeup | Remote Coders</title>
-<meta name="description" content="DEADFACE CTF Cereal Killer 01 reverse-engineering writeup: recover the password, decode the custom Base64 payload, decrypt it with RC4, and retrieve the flag from the hidden image.">
-<link rel="canonical" href="https://r3mote-cod3rs.netlify.app/cereal-killer-01-deadface-writeup.html">
+<title>Remote Coders — Cereal Killer 01 | DEADFACE CTF</title>
+<meta name="description" content="DEADFACE CTF 2026 (19 Oct 2026) — Cereal Killer 01 reverse-engineering writeup: recover the password, decode custom Base64, decrypt with RC4, and extract the flag.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2f1ee'/%3E%3Cpath d='M7 10l7 6-7 6' stroke='%23101014' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='17' y1='22' x2='25' y2='22' stroke='%23101014' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../../res/web_icon.png">
 <script>
-(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t) document.documentElement.dataset.theme=t; }catch(e){} })();
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f2f1ee; --bg-raised:#faf9f7; --bg-sunken:#e9e8e4;
-  --ink:#101014; --ink-strong:#000; --muted:#1010149e; --faint:#1010146b;
-  --line:#10101429; --line-strong:#10101466;
-  --accent:#2d81ff; --accent-ink:#1659c4;
-  --invert-bg:#101014; --invert-fg:#f2f1ee;
-  --app:#12a58a; --app-ink:#0a7563;
-  --font-display:"Archivo",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,sans-serif;
-  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  color-scheme:light;
-}
-:root[data-theme="dark"]{
-  --bg:#121316; --bg-raised:#101014; --bg-sunken:#060607;
-  --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
-  --line:#f2f1ee26; --line-strong:#f2f1ee66;
-  --accent:#2d81ff; --accent-ink:#74aaff;
-  --invert-bg:#fff; --invert-fg:#0b0b0c;
-  --app:#12a58a; --app-ink:#3fd6b8;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#121316; --bg-raised:#101014; --bg-sunken:#060607;
-    --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
-    --line:#f2f1ee26; --line-strong:#f2f1ee66;
-    --accent:#2d81ff; --accent-ink:#74aaff;
-    --invert-bg:#fff; --invert-fg:#0b0b0c;
-    --app:#12a58a; --app-ink:#3fd6b8;
-    color-scheme:dark;
-  }
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:112px;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,svg{display:block}a{color:inherit}
-::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hud{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
-.faint{color:var(--faint)}.muted{color:var(--muted)}.hot{color:var(--app-ink)}
-.ic12{width:12px;height:12px}.ic14{width:14px;height:14px}.ic16{width:16px;height:16px}.ic20{width:20px;height:20px}
-.skip{position:absolute;left:16px;top:-48px;z-index:100;background:var(--invert-bg);color:var(--invert-fg);padding:10px 16px;font-family:var(--font-mono);font-size:12px;transition:top .2s}
-.skip:focus{top:12px}
-[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,0,.2,1),transform .7s cubic-bezier(.2,0,.2,1)}
-[data-reveal].in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
-
-/* Header */
-.hdr{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.hdr-in{display:flex;height:48px;align-items:stretch;justify-content:space-between}
-.hdr-left{display:flex;min-width:0;align-items:stretch}
-.logo{display:flex;align-items:center;border-right:1px solid var(--line);padding:0 16px;color:var(--ink-strong);text-decoration:none}
-.logo:hover{opacity:.7}@media(min-width:640px){.logo{padding:0 20px}}
-.mainnav{display:none;min-width:0;align-items:stretch}@media(min-width:1024px){.mainnav{display:flex}}
-.mainnav ul{display:flex;height:100%;align-items:stretch;list-style:none}.mainnav li{display:flex;align-items:stretch}
-.mainnav li.sep{margin-left:6px;border-left:1px solid var(--line);padding-left:6px}
-.navlink{display:flex;height:100%;align-items:center;padding:0 10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer}
-.navlink>span{display:flex;align-items:center;gap:6px;padding:2px 6px}.navlink:hover{color:var(--ink)}.navlink:hover>span,.navlink.active>span{background:var(--invert-bg);color:var(--invert-fg)}.navlink.active{color:var(--ink)}
-.dd{position:relative;display:flex;align-items:stretch}.dd .navlink svg{transition:transform .15s}.dd.open .navlink svg{transform:rotate(180deg)}.dd.open .navlink>span{background:var(--invert-bg);color:var(--invert-fg)}
-.dd-menu{position:absolute;top:100%;left:0;z-index:60;min-width:210px;border:1px solid var(--line);background:var(--bg);display:none;flex-direction:column;padding:4px}.dd.open .dd-menu{display:flex}
-.dd-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:var(--muted);text-decoration:none}.dd-menu a:hover{background:var(--invert-bg);color:var(--invert-fg)}
-.hdr-right{display:flex;flex:none;align-items:stretch}.right-cluster{display:none;align-items:stretch}@media(min-width:768px){.right-cluster{display:flex}}
-.iconcell{display:flex;width:48px;align-items:center;justify-content:center;border:0;border-left:1px solid var(--line);color:var(--muted);background:none;cursor:pointer;text-decoration:none;transition:background-color .12s linear,color .12s linear}.iconcell:hover{background:var(--invert-bg);color:var(--invert-fg)}.iconcell svg{width:16px;height:16px}
-.cell-mobile{display:flex}@media(min-width:768px){.cell-mobile{display:none}}.cell-burger{display:flex}.cell-burger svg{width:20px;height:20px}@media(min-width:1024px){.cell-burger{display:none}}.cell-burger.open{background:var(--invert-bg);color:var(--invert-fg)}
-.btn{display:inline-flex;width:fit-content;align-items:center;justify-content:center;gap:8px;border-radius:0;font-family:var(--font-mono);font-size:11px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;transition:opacity .15s,background-color .15s,color .15s,border-color .15s}
-.btn svg{width:16px;height:16px;flex:none}.btn-primary{height:48px;padding:0 24px;border:1px solid transparent;background:var(--invert-bg);color:var(--invert-fg)}.btn-primary:hover{opacity:.8}
-.btn-outline{height:48px;padding:0 24px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink)}.btn-outline:hover{background:var(--invert-bg);color:var(--invert-fg);border-color:transparent}
-.btn-small{height:auto;padding:9px 16px}.hdr-cta{height:100%;padding:8px 20px;border:0;border-left:1px solid var(--line)}
-.mmenu{position:fixed;left:0;right:0;top:49px;bottom:0;z-index:45;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}.mmenu.open{display:flex}.mmenu nav{padding:10px 0}
-.mmenu a.mlink{display:block;padding:15px 16px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);text-decoration:none}.mmenu a.mlink.sub{padding-left:40px;color:var(--muted)}
-.mmenu .mlabel{display:block;padding:15px 16px 3px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
-.mmenu a.mlink .chip{display:inline-block;background:var(--invert-bg);color:var(--invert-fg);padding:3px 7px}.mmenu-spacer{flex:1}
-.mmenu-cta{display:flex;height:48px;align-items:center;justify-content:center;background:var(--invert-bg);color:var(--invert-fg);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
-.mmenu-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.mmenu-row a{display:flex;height:48px;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-decoration:none}.mmenu-row a:first-child{border-right:1px solid var(--line)}
-
-/* Frame/sections */
-section{position:relative}.section-rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
-.frame{position:relative;margin:0 auto;max-width:1280px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.tick{pointer-events:none;width:11px;height:11px;position:absolute;z-index:31}.tick::before,.tick::after{content:"";background:var(--line-strong);position:absolute}.tick::before{width:1px;top:5px;bottom:0;left:5px}.tick::after{height:1px;top:5px;left:0;right:0}.tick-l{top:-5px;left:-6px}.tick-r{top:-5px;right:-5px}
-.eyebrow{position:sticky;top:48px;z-index:30;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.eyebrow-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}@media(min-width:768px){.eyebrow-in{padding:12px 40px}}.eyebrow .rhs{display:none}@media(min-width:640px){.eyebrow .rhs{display:block}}
-
-/* Hero */
-.hero{padding:56px 24px}@media(min-width:768px){.hero{padding:80px 40px}}@media(min-width:1280px){.hero{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:48px;align-items:start}}
-.backlink{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;margin-bottom:28px}.backlink:hover{color:var(--ink)}.backlink svg{width:14px;height:14px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--bg-sunken);padding:2px 7px;font-family:var(--font-mono);font-size:10px;font-weight:500;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.badge.hot{color:var(--app-ink)}
-.hero h1{max-width:760px;font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:42px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}@media(min-width:640px){.hero h1{font-size:56px}}@media(min-width:768px){.hero h1{font-size:64px}}.hero h1 .t2{color:var(--app-ink)}
-.hero-sub{margin-top:20px;max-width:620px;font-size:18px;line-height:1.625;color:var(--muted)}
-.byline{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;color:var(--faint)}
-.btnrow{margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
-.share{margin-top:24px;display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:1px;border:1px solid var(--line);background:var(--line)}
-.share-label{display:flex;height:36px;align-items:center;background:var(--bg);padding:0 12px;color:var(--faint)}.btn-share{height:36px;padding:8px 12px;border:0;background:var(--bg);color:var(--muted)}.btn-share:hover{background:var(--invert-bg);color:var(--invert-fg)}.btn-share svg{width:14px;height:14px}
-.dossier{margin-top:48px;border:1px solid var(--line);background:var(--bg)}@media(min-width:1280px){.dossier{margin-top:0}}
-.dossier-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:12px 24px}.num{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;background:var(--app);color:#000;padding:4px 8px}
-.hero-art{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-sunken)}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center}
-.dossier-body{padding:0 24px 24px}.tile{width:72px;height:72px;margin-top:-36px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:22%;background:linear-gradient(155deg,color-mix(in srgb,var(--app) 82%,#fff),var(--app) 55%,color-mix(in srgb,var(--app) 76%,#000));color:rgba(10,10,12,.82);filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}.tile svg{width:58%;height:58%}
-.dossier h2{margin-top:16px;font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:30px;line-height:1;letter-spacing:-.03em;color:var(--ink-strong)}.dossier h2 span{color:var(--app-ink)}
-.factlist{margin-top:22px;border-top:1px solid var(--line)}.fact{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.fact dt{color:var(--faint)}.fact dd{color:var(--ink);font-weight:500;min-width:0;overflow-wrap:anywhere}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}.chain span{border:1px solid var(--line);background:var(--bg-sunken);padding:5px 8px;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.chain b{color:var(--app-ink);font-weight:400}.chain .secret{color:var(--app-ink)}
-.facts{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}@media(min-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.facts{grid-template-columns:repeat(4,1fr)}}
-.factcell{background:var(--bg);padding:24px}.factcell .v{font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:30px;line-height:1;color:var(--ink-strong);margin-top:12px}.factcell p{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.55}
-
-/* Article */
-.article-layout{display:grid}@media(min-width:1024px){.article-layout{grid-template-columns:280px minmax(0,1fr)}}
-.toc{padding:28px 24px;border-bottom:1px solid var(--line)}@media(min-width:1024px){.toc{position:sticky;top:91px;align-self:start;padding:36px 32px;border-bottom:0;border-right:1px solid var(--line);max-height:calc(100vh - 91px);overflow:auto}}
-.toc h2{margin-bottom:18px}.toc ol{list-style:none;display:flex;flex-direction:column;gap:4px}.toc a{display:flex;gap:12px;align-items:baseline;padding:8px 9px;color:var(--muted);text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;line-height:1.45}.toc a:hover,.toc a.active{background:var(--invert-bg);color:var(--invert-fg)}.toc a b{color:var(--app-ink);font-weight:700}.toc a:hover b,.toc a.active b{color:inherit}
-.toc-note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.6}
-.article{min-width:0;padding:12px 24px 40px}@media(min-width:768px){.article{padding:20px 40px 56px}}@media(min-width:1024px){.article{padding:20px 56px 64px}}
-.step{padding:42px 0;border-top:1px solid var(--line)}.step:first-child{border-top:0}.step-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}.step-no{flex:none;background:var(--app);color:#000;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;padding:5px 8px;margin-top:7px}
-.step h2{font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:34px;line-height:1.08;letter-spacing:-.03em;color:var(--ink-strong)}@media(min-width:768px){.step h2{font-size:42px}}
-.step h3{font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--ink-strong);margin:28px 0 10px}
-.prose{max-width:780px}.prose p{font-size:17px;line-height:1.75;color:var(--muted);margin-top:16px}.prose p:first-child{margin-top:0}.prose strong{color:var(--ink);font-weight:600}.prose a{color:var(--accent-ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px;overflow-wrap:anywhere}.prose a:hover{text-decoration-color:currentColor}
-.prose ul{margin:18px 0 0;list-style:none}.prose li{position:relative;padding-left:22px;margin-top:10px;font-size:16px;line-height:1.65;color:var(--muted)}.prose li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:8px;background:var(--app)}
-.inline-code{font-family:var(--font-mono);font-size:.9em;background:var(--bg-sunken);border:1px solid var(--line);padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
-.component-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}@media(min-width:768px){.component-grid{grid-template-columns:repeat(3,1fr)}}.component{background:var(--bg);padding:22px}.component .hud{color:var(--app-ink)}.component h3{font-size:22px;margin:14px 0 8px}.component p{font-size:14px;line-height:1.65}
-.codeblock{margin-top:22px;border:1px solid var(--line);background:var(--bg-sunken);max-width:860px}.codebar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 10px 8px 14px;color:var(--faint)}
-.copy-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;cursor:pointer}.copy-btn:hover{background:var(--invert-bg);color:var(--invert-fg)}
-.codeblock pre{overflow-x:auto;padding:20px;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:var(--ink);white-space:pre}.codeblock pre.wrap{white-space:pre-wrap;word-break:break-all}.codeblock .prompt{color:var(--app-ink);user-select:none}
-.callout{margin-top:26px;max-width:860px;border:1px solid var(--line);border-left:2px solid var(--app);background:color-mix(in srgb,var(--app) 7%,var(--bg));padding:22px}.callout .hud{color:var(--app-ink)}.callout h3{margin-top:10px}.callout p{font-size:15px;line-height:1.7}
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:24px}.flow .node{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg);padding:10px 12px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}.flow .arrow{display:flex;align-items:center;color:var(--app-ink);font-size:18px}.flow .node.hot{background:var(--app);color:#000;border-color:transparent}
-.url-card{margin-top:22px;border:1px solid var(--line);background:var(--bg);padding:22px;max-width:860px}.url-card code{display:block;margin-top:12px;font-family:var(--font-mono);font-size:14px;line-height:1.6;color:var(--accent-ink);overflow-wrap:anywhere}.url-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
-.flag-panel{margin-top:24px;background:var(--invert-bg);color:var(--invert-fg);padding:28px;max-width:900px}.flag-panel .hud{color:color-mix(in srgb,var(--invert-fg) 55%,transparent)}.flag-value{display:block;margin-top:18px;font-family:var(--font-mono);font-size:clamp(17px,3.2vw,30px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}.flag-panel .btn{margin-top:24px;height:48px;padding:0 24px;border:1px solid transparent;background:var(--app);color:#000}.flag-panel .btn:hover{opacity:.82}
-.repro{border-left-color:var(--accent)}
-.lessons{padding:56px 24px}@media(min-width:768px){.lessons{padding:80px 40px}}.lessons h2{max-width:768px;font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:36px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}@media(min-width:768px){.lessons h2{font-size:60px}}.lessons .lead{margin-top:20px;max-width:620px;font-size:18px;line-height:1.625;color:var(--muted)}
-.lesson-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:42px}@media(min-width:768px){.lesson-grid{grid-template-columns:repeat(3,1fr)}}.lesson{background:var(--bg);padding:24px}@media(min-width:768px){.lesson{padding:32px}}.lesson-top{display:flex;align-items:center;justify-content:space-between}.lesson-icon{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--app-ink)}.lesson-icon svg{width:20px;height:20px}.lesson h3{margin-top:24px;font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--ink-strong)}.lesson p{margin-top:9px;color:var(--muted);line-height:1.65}
-.cta{display:flex;flex-direction:column;align-items:center;padding:80px 24px;text-align:center}@media(min-width:768px){.cta{padding:112px 24px}}.cta h2{margin-top:24px;max-width:896px;font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:48px;line-height:.98;letter-spacing:-.04em;color:var(--ink-strong)}@media(min-width:640px){.cta h2{font-size:60px}}@media(min-width:768px){.cta h2{font-size:72px}}.cta h2 span{color:var(--accent-ink)}.cta p{margin-top:24px;max-width:600px;font-size:18px;line-height:1.625;color:var(--muted)}.cta .btnrow{justify-content:center;margin-top:40px}
-
-/* Footer */
-footer{border-top:1px solid var(--line)}.fgrid{display:grid;gap:1px;background:var(--line)}@media(min-width:768px){.fgrid{grid-template-columns:repeat(4,1fr)}}@media(min-width:1024px){.fgrid{grid-template-columns:2fr 1fr 1fr 1fr 1fr}}
-.fbrand{background:var(--bg);padding:24px;color:var(--ink-strong)}@media(min-width:768px){.fbrand{padding:40px;grid-column:span 4}}@media(min-width:1024px){.fbrand{grid-column:span 1}}.fbrand p{margin-top:16px;max-width:320px;line-height:1.65;color:var(--muted)}.fbrand .hud-link{margin-top:24px;display:inline-block;color:var(--faint);text-decoration:none}.fbrand .hud-link:hover{color:var(--ink)}
-.fnav{background:var(--bg);padding:24px}@media(min-width:768px){.fnav{padding:32px}}.fnav ul{margin-top:16px;display:flex;flex-direction:column;gap:10px;list-style:none}.fnav a{font-size:16px;line-height:24px;color:var(--muted);text-decoration:none}.fnav a:hover{color:var(--ink)}
-.fbottom{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding:16px 24px}@media(min-width:768px){.fbottom{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 40px}}
-
-/* Margin HUD + right side scale */
-.mhud{position:fixed;top:78px;right:76px;z-index:40;text-align:right;pointer-events:none;display:none}.mhud-next{position:fixed;bottom:22px;right:76px;z-index:40;text-align:right;pointer-events:none;display:none}
-.mhud .prev div,.mhud-next div{font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:17px;line-height:1.2;text-transform:uppercase;color:var(--faint)}
-.mhud-cur{margin-top:8px;font-family:var(--font-display);font-weight:620;font-stretch:118%;font-size:35px;line-height:1.05;text-transform:uppercase;color:var(--ink-strong)}
-.ruler{position:fixed;top:0;right:0;bottom:0;width:60px;z-index:40;overflow:hidden;display:none;cursor:crosshair}.ruler-bg{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent)}
-.ruler-track{position:absolute;left:0;right:0;top:0;will-change:transform}.rtick{position:absolute;left:0;right:0;height:0}.rtick i{position:absolute;right:0;top:0;display:block;height:1px;width:10px;background:var(--ink);opacity:.4}.rtick.major i{width:20px;opacity:.8}
-.rtick .rnum{position:absolute;right:24px;top:0;transform:translateY(-50%);font:400 9px/13.5px var(--font-mono);color:var(--ink);opacity:.5}
-.ruler-view{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .25s linear;will-change:transform}.ruler:hover .ruler-view,.ruler.scrubbing .ruler-view{opacity:1}.ruler-view .rv-fill{position:absolute;inset:0;background:var(--ink);opacity:.1}.ruler-view .rv-line{position:absolute;left:0;right:0;height:1px;background:var(--ink);opacity:.5}.ruler-view .rv-line.top{top:0}.ruler-view .rv-line.bot{bottom:0}
-.ruler-read{position:absolute;left:0;right:0;top:0;will-change:transform}.ruler-read .rr-line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--accent)}
-.ruler-digits{position:absolute;right:2px;top:4px;display:flex;height:9px;overflow:hidden;font:400 9px/9px var(--font-mono);color:var(--accent-ink);white-space:nowrap}.rcol{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,0,.2,1)}.rcol span{display:block;height:9px}
-@media(min-width:1024px){.ruler{display:block}}@media(min-width:1400px){.mhud,.mhud-next{display:block}}@media (prefers-reduced-motion:reduce){.mhud,.mhud-next{display:none!important}.rcol{transition:none}}
-</style>
-<noscript><style>[data-reveal]{opacity:1;transform:none}.ruler{display:none!important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/rc-design.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to writeup</a>
 
-<header class="hdr">
+<header class="hdr" role="banner">
   <div class="hdr-in">
     <div class="hdr-left">
-      <a class="logo" href="index.html" aria-label="Remote Coders — home">
-        <svg viewBox="0 0 34 24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+      <a class="brand-cell" href="../../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
       </a>
-      <nav class="mainnav" aria-label="Main">
+      <nav class="mainnav" aria-label="Primary">
         <ul>
-          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
-          <li><a class="navlink" href="https://r3mote-cod3rs.netlify.app/blogs" target="_blank" rel="noopener"><span>Blogs</span></a></li>
-          <li><a class="navlink" href="https://r3mote-cod3rs.netlify.app/tryhackme" target="_blank" rel="noopener"><span>Walkthroughs</span></a></li>
-          <li>
-            <div class="dd" id="resDD">
-              <button class="navlink" id="resBtn" aria-haspopup="true" aria-expanded="false"><span>Resources <svg class="ic12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
-              <div class="dd-menu" role="menu">
-                <a href="index.html#post-07">Short Notes <span aria-hidden="true">↗</span></a>
-                <a href="index.html#post-06">Live Classes <span aria-hidden="true">↗</span></a>
-                <a href="index.html#post-05">CTF Writeups <span aria-hidden="true">↗</span></a>
-                <a href="index.html#post-14">AOC 2025 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-          <li><a class="navlink" href="https://r3mote-cod3rs.netlify.app/about%20us.html" target="_blank" rel="noopener"><span>About</span></a></li>
-          <li><a class="navlink" href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener"><span>Contact</span></a></li>
-          <li class="sep"><a class="navlink active" href="index.html#lineup" aria-current="true"><span>The Lineup</span></a></li>
+          <li><a class="navlink" href="../../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink" href="../../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink active" href="../../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
         </ul>
       </nav>
     </div>
     <div class="hdr-right">
       <div class="right-cluster">
-        <a class="navlink" href="https://t.me/remote_coders" target="_blank" rel="noopener"><span>Telegram</span></a>
-        <a class="iconcell" href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener" aria-label="Remote Coders on WhatsApp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        </a>
-        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
-        <a class="btn btn-primary hdr-cta" href="index.html#join">Join Community</a>
+        <a class="btn btn-primary hdr-cta" href="../../CTFs.html">All CTFs</a>
       </div>
-      <button class="iconcell cell-mobile theme-btn" aria-label="Toggle color theme"></button>
-      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false">
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
       </button>
     </div>
@@ -213,364 +51,199 @@ footer{border-top:1px solid var(--line)}.fgrid{display:grid;gap:1px;background:v
 
 <div class="mmenu" id="mmenu" hidden>
   <nav aria-label="Mobile">
-    <a class="mlink" href="index.html">Home</a>
-    <a class="mlink" href="https://r3mote-cod3rs.netlify.app/blogs" target="_blank" rel="noopener">Blogs</a>
-    <a class="mlink" href="https://r3mote-cod3rs.netlify.app/tryhackme" target="_blank" rel="noopener">Walkthroughs</a>
-    <span class="mlabel">Resources</span>
-    <a class="mlink sub" href="index.html#post-07">Short Notes</a>
-    <a class="mlink sub" href="index.html#post-06">Live Classes</a>
-    <a class="mlink sub" href="index.html#post-05">CTF Writeups</a>
-    <a class="mlink sub" href="index.html#post-14">AOC 2025</a>
-    <a class="mlink" href="https://r3mote-cod3rs.netlify.app/about%20us.html" target="_blank" rel="noopener">About</a>
-    <a class="mlink" href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener">Contact</a>
-    <a class="mlink" href="index.html#lineup"><span class="chip">The Lineup</span></a>
+    <a class="mlink" href="../../index.html">Home</a>
+    <a class="mlink" href="../../blogs.html">Blogs</a>
+    <a class="mlink" href="../../tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="../../CTFs.html">CTFs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
   </nav>
   <div class="mmenu-spacer"></div>
-  <a class="mmenu-cta" href="index.html#join">Join Community</a>
-  <div class="mmenu-row">
-    <a href="https://t.me/remote_coders" target="_blank" rel="noopener">Telegram</a>
-    <a href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
-</div>
-
-<div class="mhud" aria-hidden="true"><div class="prev" id="mhudPrev"></div><div class="mhud-cur" id="mhudCur">Writeup</div></div>
-<div class="mhud-next" id="mhudNext" aria-hidden="true"></div>
-<div class="ruler" id="ruler" aria-hidden="true">
-  <div class="ruler-bg"></div>
-  <div class="ruler-track" id="rulerTrack"></div>
-  <div class="ruler-view" id="rulerView"><span class="rv-fill"></span><span class="rv-line top"></span><span class="rv-line bot"></span></div>
-  <div class="ruler-read" id="rulerRead"><span class="rr-line"></span><span class="ruler-digits" id="rulerDigits"></span></div>
+  <a class="mmenu-cta" href="../../CTFs.html">All CTFs</a>
 </div>
 
 <main id="main">
   <!-- 01 HERO -->
-  <section id="top" data-label="Writeup">
+  <section id="top">
     <span class="section-rule" aria-hidden="true"></span>
     <div class="frame">
       <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
       <div class="eyebrow">
         <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>DEADFACE CTF Writeup</p>
-          <p class="hud faint rhs">Reverse Engineering · Linux x86 · Flag recovered</p>
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>DEADFACE CTF · Reverse Engineering</p>
+          <p class="hud faint rhs">19 Oct 2026 · Author: TheZeal0t</p>
         </div>
       </div>
 
-      <div class="hero">
-        <div style="min-width:0">
-          <a class="hud backlink" href="index.html#lineup">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-            Back to the lineup
-          </a>
-          <div class="badges" aria-label="Challenge tags">
-            <span class="badge hot">Flag recovered</span>
-            <span class="badge">Reverse Engineering</span>
-            <span class="badge">Linux x86</span>
-            <span class="badge">SHA-1</span>
-            <span class="badge">Custom Base64</span>
-            <span class="badge">RC4</span>
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://deadface.sfo3.cdn.digitaloceanspaces.com/2026/img/wayfinder/cerealkiller01.jpg" alt="Cereal Killer 01 challenge banner" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">CTF</span>
+            <span class="app-wordmark">Remote<span>Coders</span></span>
           </div>
-          <h1 data-reveal>Cereal<span class="t2">Killer</span> 01</h1>
-          <p class="hero-sub" data-reveal>Reverse-engineer the supplied binary to recover its password, reproduce the custom Base64 and RC4 transformations, decrypt the embedded URL, and retrieve the flag hidden in an image.</p>
-          <div class="hud byline" data-reveal>
-            <span>DEADFACE CTF 2026</span>
-            <span>Challenge author: TheZeal0t</span>
-            <span>Remote Coders · 19 Oct 2026</span>
-          </div>
-          <div class="btnrow" data-reveal>
+        </div>
+
+        <h1 data-reveal>CEREAL KILLER 01</h1>
+        <p class="hero-sub" data-reveal>Reverse-engineer the Linux x86 binary to recover its password, reproduce custom Base64 + RC4 decryption, and retrieve the flag from the second-stage image.</p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
             <a class="btn btn-primary" href="#walkthrough">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
-              Start Walkthrough
+              Read Walkthrough
             </a>
-            <button class="btn btn-outline copy-flag" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <span>Copy Flag</span>
-            </button>
-            <a class="btn btn-outline" href="#overview">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-              Challenge Brief
-            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}">Copy Flag</button>
+            <a class="btn btn-outline" href="../../CTFs.html">&larr; All CTFs</a>
           </div>
-          <div class="share" data-reveal>
-            <span class="hud share-label">Share</span>
-            <button class="btn btn-share" id="copyPageBtn" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <span id="copyPageLabel" aria-live="polite">Copy link</span>
-            </button>
-            <a class="btn btn-share" href="https://x.com/intent/post?text=Cereal%20Killer%2001%20%E2%80%94%20DEADFACE%20CTF%20reverse-engineering%20writeup&url=https%3A%2F%2Fr3mote-cod3rs.netlify.app%2Fcereal-killer-01-deadface-writeup.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
-            <a class="btn btn-share" href="https://www.reddit.com/submit?url=https%3A%2F%2Fr3mote-cod3rs.netlify.app%2Fcereal-killer-01-deadface-writeup.html&title=Cereal%20Killer%2001%20%E2%80%94%20DEADFACE%20CTF%20Writeup" target="_blank" rel="noopener" aria-label="Share on Reddit">Reddit</a>
-            <a class="btn btn-share" href="https://bsky.app/intent/compose?text=Cereal%20Killer%2001%20%E2%80%94%20DEADFACE%20CTF%20reverse-engineering%20writeup%20https%3A%2F%2Fr3mote-cod3rs.netlify.app%2Fcereal-killer-01-deadface-writeup.html" target="_blank" rel="noopener" aria-label="Share on Bluesky">Bluesky</a>
-            <a class="btn btn-share" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fr3mote-cod3rs.netlify.app%2Fcereal-killer-01-deadface-writeup.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn">LinkedIn</a>
+          <p class="hud faint">19 Oct 2026 · Linux x86 · SHA-1 · Custom Base64 · RC4</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">CEREAL KILLER 01 — Challenge Overview</figcaption>
+          <p class="hud faint">DEADFACE CTF</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="showcase-img">
+            <img src="https://deadface.sfo3.cdn.digitaloceanspaces.com/2026/img/wayfinder/cerealkiller01.jpg" alt="Cereal Killer 01 challenge banner" referrerpolicy="no-referrer">
           </div>
         </div>
-
-        <aside class="dossier" data-reveal aria-label="Challenge dossier">
-          <div class="dossier-strip">
-            <span class="num">05</span>
-            <p class="hud faint">CTF writeup</p>
-          </div>
-          <div class="hero-art">
-            <img src="https://deadface.sfo3.cdn.digitaloceanspaces.com/2026/img/wayfinder/cerealkiller01.jpg" alt="Cereal Killer 01 challenge banner" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-          </div>
-          <div class="dossier-body">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 0 1 4 4c0 2-1 3-1 5H9c0-2-1-3-1-5a4 4 0 0 1 4-4Z"/><path d="M9 21h6"/><path d="M8 7 5 4M16 7l3-3M7 13H3M21 13h-4M8 18l-3 2M16 18l3 2"/></svg>
-            </span>
-            <h2>DEAD<span>FACE</span></h2>
-            <dl class="factlist">
-              <div class="fact"><dt class="hud">Challenge</dt><dd>Cereal Killer 01</dd></div>
-              <div class="fact"><dt class="hud">Author</dt><dd>TheZeal0t</dd></div>
-              <div class="fact"><dt class="hud">Category</dt><dd>Reverse Engineering</dd></div>
-              <div class="fact"><dt class="hud">Artifact</dt><dd>Linux x86 binary</dd></div>
-              <div class="fact"><dt class="hud">Password</dt><dd><code class="inline-code">cookiecrisp</code></dd></div>
-              <div class="fact"><dt class="hud">Result</dt><dd class="hot">Flag recovered</dd></div>
-            </dl>
-            <div class="chain" aria-label="Solution chain">
-              <span>Binary</span><b>→</b><span>SHA-1 check</span><b>→</b><span class="secret">cookiecrisp</span><b>→</b><span>Custom B64</span><b>→</b><span>RC4</span><b>→</b><span>Image</span><b>→</b><span>Flag</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="facts" aria-label="Writeup at a glance">
-        <div class="factcell" data-reveal><p class="hud faint">01 · Verify</p><div class="v">SHA-256</div><p>Confirm the Linux artifact before analysis begins.</p></div>
-        <div class="factcell" data-reveal><p class="hud faint">02 · Recover</p><div class="v">SHA-1</div><p>Locate the digest comparison and identify the password.</p></div>
-        <div class="factcell" data-reveal><p class="hud faint">03 · Transform</p><div class="v">B64 + RC4</div><p>Reproduce the binary’s custom decoding and decryption chain.</p></div>
-        <div class="factcell" data-reveal><p class="hud faint">04 · Retrieve</p><div class="v">PNG</div><p>Follow the decrypted URL to the second-stage image.</p></div>
-      </div>
+      </figure>
     </div>
   </section>
 
   <!-- 02 WALKTHROUGH -->
-  <section id="walkthrough" data-label="Walkthrough">
+  <section id="walkthrough">
     <span class="section-rule" aria-hidden="true"></span>
     <div class="frame">
       <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
       <div class="eyebrow">
         <div class="eyebrow-in">
           <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
-          <p class="hud faint rhs">From binary to buried flag</p>
+          <p class="hud faint rhs">Binary &rarr; SHA-1 &rarr; Base64 + RC4 &rarr; Flag</p>
         </div>
       </div>
 
-      <div class="article-layout">
-        <aside class="toc" aria-label="Writeup contents">
-          <h2 class="hud faint">On this page</h2>
-          <ol>
-            <li><a href="#overview"><b>01</b><span>Challenge overview</span></a></li>
-            <li><a href="#binary"><b>02</b><span>Download &amp; verify</span></a></li>
-            <li><a href="#password"><b>03</b><span>Password check</span></a></li>
-            <li><a href="#payload"><b>04</b><span>Decode &amp; decrypt</span></a></li>
-            <li><a href="#image"><b>05</b><span>Retrieve the image</span></a></li>
-            <li><a href="#answer"><b>06</b><span>Final answer</span></a></li>
-            <li><a href="#lessons"><b>07</b><span>What it teaches</span></a></li>
-          </ol>
-          <div class="toc-note">
-            <p class="hud faint" style="margin-bottom:10px">Recovered password</p>
-            <code class="inline-code">cookiecrisp</code>
-            <p style="margin-top:14px">The earlier candidate <code class="inline-code">booberry</code> belongs to a different version and does not fit this binary.</p>
-          </div>
-        </aside>
+      <div class="sec-head">
+        <h2 data-reveal>Reversing the <span class="app-hl">Cereal</span> binary.</h2>
+      </div>
 
-        <article class="article">
-          <section class="step" id="overview" data-reveal>
-            <div class="step-head"><span class="step-no">01</span><h2>Challenge overview</h2></div>
-            <div class="prose">
-              <p>The challenge provides a compiled executable that checks a password. Once the correct password is supplied, the program reveals information about the Insectoids’ favorite cereal.</p>
-              <p>Instead of guessing passwords repeatedly, the solution is to analyze the binary’s password-validation and decryption routines.</p>
-              <p>The successful analysis identified three important components:</p>
-            </div>
-            <div class="component-grid">
-              <div class="component"><p class="hud">Component A</p><h3>SHA-1 hashing</h3><p>Used for password verification, allowing the binary to compare a digest instead of storing the password in plaintext.</p></div>
-              <div class="component"><p class="hud">Component B</p><h3>Custom Base64</h3><p>A modified alphabet decodes the embedded data, so an ordinary Base64 decoder is not enough on its own.</p></div>
-              <div class="component"><p class="hud">Component C</p><h3>RC4 decryption</h3><p>The decoded bytes are decrypted with RC4 to recover the hidden image URL.</p></div>
-            </div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Recovered password</span><button class="copy-btn" type="button" data-copy-target="passwordValue">Copy</button></div>
-              <pre><code id="passwordValue">cookiecrisp</code></pre>
-            </div>
-          </section>
-
-          <section class="step" id="binary" data-reveal>
-            <div class="step-head"><span class="step-no">02</span><h2>Download and verify the binary</h2></div>
-            <div class="prose">
-              <p>The challenge offered Windows x86 and Linux x86 versions. We analyzed the <strong>Linux x86</strong> binary.</p>
-              <h3>Download URL</h3>
-            </div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Challenge artifact</span><button class="copy-btn" type="button" data-copy-target="artifactUrl">Copy URL</button></div>
-              <pre class="wrap"><code id="artifactUrl">https://tinyurl.com/3vsh7stb</code></pre>
-            </div>
-            <div class="prose"><h3>Recorded SHA-256</h3></div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Expected SHA-256</span><button class="copy-btn" type="button" data-copy-target="binaryHash">Copy hash</button></div>
-              <pre class="wrap"><code id="binaryHash">dd407021703d9e0a5592ff1d92bee5a03a4f4b6e489b055cc896949fcbb380e5</code></pre>
-            </div>
-            <div class="prose"><p>Verify the downloaded file:</p></div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Terminal · Verify</span><button class="copy-btn" type="button" data-copy-target="verifyCmd">Copy</button></div>
-              <pre><code id="verifyCmd"><span class="prompt">$ </span>sha256sum re01-lin-x86.bin</code></pre>
-            </div>
-            <div class="prose">
-              <p>Compare the result with the hash above to ensure you’re analyzing the expected artifact.</p>
-              <h3>Inspect the file</h3>
-            </div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Terminal · Triage</span><button class="copy-btn" type="button" data-copy-target="inspectCmds">Copy</button></div>
-              <pre><code id="inspectCmds"><span class="prompt">$ </span>file re01-lin-x86.bin
-<span class="prompt">$ </span>strings re01-lin-x86.bin</code></pre>
-            </div>
-            <div class="prose">
-              <p><code class="inline-code">file</code> identifies the executable format, while <code class="inline-code">strings</code> can reveal readable text — although encrypted or encoded strings may not be visible in plaintext.</p>
-            </div>
-            <div class="callout">
-              <p class="hud">Safe handling</p>
-              <h3>Treat challenge binaries as untrusted</h3>
-              <p>Verify the hash first and perform execution or dynamic analysis only in an isolated VM or sandbox. The recovery path documented here centers on inspecting the validation and payload routines.</p>
-            </div>
-          </section>
-
-          <section class="step" id="password" data-reveal>
-            <div class="step-head"><span class="step-no">03</span><h2>Reverse-engineer the password check</h2></div>
-            <div class="prose">
-              <p>The binary’s password-validation logic uses a <strong>SHA-1 digest comparison</strong>. The supplied password is hashed, and the resulting digest is compared with a value embedded in the executable.</p>
-              <p>The important observation is that the binary does not need to store the password itself in plaintext. It can store only its hash.</p>
-            </div>
-            <div class="flow" aria-label="Password validation flow">
-              <span class="node">Candidate password</span><span class="arrow">→</span><span class="node">SHA-1</span><span class="arrow">→</span><span class="node">160-bit digest</span><span class="arrow">→</span><span class="node">Embedded value</span><span class="arrow">→</span><span class="node hot">Accept / reject</span>
-            </div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Correct password for this binary</span><button class="copy-btn" type="button" data-copy-target="passwordValue2">Copy</button></div>
-              <pre><code id="passwordValue2">cookiecrisp</code></pre>
-            </div>
-            <div class="prose">
-              <p>The earlier candidate <code class="inline-code">booberry</code> was from a different version of the challenge and was not the correct password for this binary.</p>
-            </div>
-            <div class="callout">
-              <p class="hud">Why this works</p>
-              <h3>Find the comparison, then satisfy it</h3>
-              <p>SHA-1 produces a 160-bit digest and is not meant to be “decrypted.” By locating the hash comparison in the program and testing candidate inputs against it, the expected password can be identified. In other words, the work is to understand the check — then find an input whose digest matches.</p>
-            </div>
-          </section>
-
-          <section class="step" id="payload" data-reveal>
-            <div class="step-head"><span class="step-no">04</span><h2>Decode and decrypt the embedded data</h2></div>
-            <div class="prose">
-              <p>After recovering the password, the next step was to analyze the program’s embedded payload.</p>
-              <p>The binary used two transformations:</p>
-              <ul>
-                <li><strong>Custom Base64 decoding:</strong> the program used a modified alphabet, so ordinary Base64 decoding alone was insufficient.</li>
-                <li><strong>RC4 decryption:</strong> the decoded data was then decrypted using RC4.</li>
-              </ul>
-              <p>The correct approach was to inspect the alphabet mapping and the RC4 key-handling logic, reproduce those transformations, and examine the resulting plaintext.</p>
-            </div>
-            <div class="flow" aria-label="Payload transformation flow">
-              <span class="node">Embedded data</span><span class="arrow">→</span><span class="node">Custom alphabet</span><span class="arrow">→</span><span class="node">Base64 decode</span><span class="arrow">→</span><span class="node">RC4 decrypt</span><span class="arrow">→</span><span class="node hot">Image URL</span>
-            </div>
-            <div class="callout">
-              <p class="hud">Analyst note</p>
-              <h3>Reproduce the binary’s exact transforms</h3>
-              <p>When a payload will not decode cleanly, compare the implementation character-for-character. A shuffled Base64 alphabet changes every lookup, and the RC4 stage will only produce meaningful plaintext when the decoded bytes and key handling are both reproduced correctly.</p>
-            </div>
-            <div class="url-card">
-              <p class="hud hot">Decrypted payload</p>
-              <code id="imageUrl">https://cerealkiller.lyttonlabs.org/unwanted-guests/ick.png</code>
-              <div class="url-actions">
-                <button class="copy-btn" type="button" data-copy-target="imageUrl">Copy URL</button>
-                <a class="btn btn-outline btn-small" href="https://cerealkiller.lyttonlabs.org/unwanted-guests/ick.png" target="_blank" rel="noopener">Open Image ↗</a>
-              </div>
-            </div>
-          </section>
-
-          <section class="step" id="image" data-reveal>
-            <div class="step-head"><span class="step-no">05</span><h2>Retrieve the image and find the flag</h2></div>
-            <div class="prose">
-              <p>Open the recovered URL in a browser or retrieve the image for local inspection.</p>
-              <p>The image contained the challenge’s final flag. The flag recovered during our analysis was:</p>
-            </div>
-            <div class="codeblock">
-              <div class="codebar"><span class="hud">Flag found in image</span><button class="copy-btn copy-flag" type="button"><span>Copy flag</span></button></div>
-              <pre class="wrap"><code class="flag-text">deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}</code></pre>
-            </div>
-          </section>
-
-          <section class="step" id="answer" data-reveal>
-            <div class="step-head"><span class="step-no">06</span><h2>Final answer</h2></div>
-            <div class="prose"><p><strong>Cereal Killer 01 — Flag</strong></p></div>
-            <div class="flag-panel">
-              <p class="hud">Submit this flag</p>
-              <code class="flag-value flag-text">deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}</code>
-              <button class="btn copy-flag" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span>Copy Flag</span>
-              </button>
-            </div>
-            <div class="callout repro">
-              <p class="hud">Reproducibility note</p>
-              <h3>What was retained — and what was not</h3>
-              <p>The password, Linux binary hash, decryption techniques, image URL, and recovered flag are preserved in the source notes. The exact hash constant, custom alphabet, RC4 key derivation, and original terminal commands were not retained, so this writeup does not fabricate a full executable decryption script.</p>
-            </div>
-          </section>
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">Artifact &amp; Integrity</span></div>
+          <h3>Verify the Linux x86 Binary</h3>
+          <p>
+            The challenge provides Windows x86 and Linux x86 builds. Working with the Linux x86 binary (<code class="inline-code">re01-lin-x86.bin</code> from <code class="inline-code">https://tinyurl.com/3vsh7stb</code>), verify its SHA-256 hash (<code class="inline-code">dd407021703d9e0a5592ff1d92bee5a03a4f4b6e489b055cc896949fcbb380e5</code>) and triage it with <code class="inline-code">file</code> and <code class="inline-code">strings</code> inside an isolated VM.
+          </p>
         </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">SHA-1 Digest Check</span></div>
+          <h3>Recover the Password</h3>
+          <p>
+            Instead of storing the password in plaintext, the executable hashes user input with <strong>SHA-1</strong> and compares the 160-bit digest against an embedded constant. Locating the comparison and testing candidates identifies <code class="inline-code">cookiecrisp</code> as the valid password for this build (note: <code class="inline-code">booberry</code> belongs to a different version).
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 03</span><span class="hud faint">Custom Base64 + RC4</span></div>
+          <h3>Decode &amp; Decrypt the Payload</h3>
+          <p>
+            Once authenticated, the binary transforms an embedded payload in two stages: first decoding with a <strong>custom Base64 alphabet</strong> (defeating standard Base64 decoders), then decrypting the resulting bytes with <strong>RC4</strong> to reveal the hidden second-stage image URL.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 04</span><span class="hud faint">Second-Stage Image</span></div>
+          <h3>Retrieve the Buried Flag</h3>
+          <p>
+            Reproducing the custom Base64 + RC4 routine outputs <code class="inline-code">https://cerealkiller.lyttonlabs.org/unwanted-guests/ick.png</code>. Fetching and inspecting <code class="inline-code">ick.png</code> reveals the final flag: <code class="inline-code">deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}</code>.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Terminal · Verify &amp; Triage Artifact</span>
+          <button class="copy-btn" type="button" data-copy-val="sha256sum re01-lin-x86.bin &amp;&amp; file re01-lin-x86.bin &amp;&amp; strings re01-lin-x86.bin">Copy</button>
+        </div>
+        <pre><span class="prompt">$</span> sha256sum re01-lin-x86.bin
+<span class="cmt"># Expected: dd407021703d9e0a5592ff1d92bee5a03a4f4b6e489b055cc896949fcbb380e5</span>
+<span class="prompt">$</span> file re01-lin-x86.bin
+<span class="prompt">$</span> strings re01-lin-x86.bin</pre>
       </div>
     </div>
   </section>
 
-  <!-- 03 TAKEAWAYS -->
-  <section id="lessons" data-label="Takeaways">
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
     <span class="section-rule" aria-hidden="true"></span>
     <div class="frame">
       <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
       <div class="eyebrow">
         <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Takeaways</p>
-          <p class="hud faint rhs">Skills used in this solve</p>
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · 19 Oct 2026</p>
         </div>
       </div>
-      <div class="lessons">
-        <h2 data-reveal>What this challenge <span style="color:var(--accent-ink)">teaches</span>.</h2>
-        <p class="lead" data-reveal>A compact reverse-engineering chain: verify the artifact, understand the password check, mirror the payload transforms, then follow the second-stage clue.</p>
-        <div class="lesson-grid">
-          <div class="lesson" data-reveal>
-            <div class="lesson-top"><span class="lesson-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><p class="hud faint">01</p></div>
-            <h3>Analyze password checks</h3><p>How to analyze password checks in compiled binaries instead of relying on blind guessing.</p>
-          </div>
-          <div class="lesson" data-reveal>
-            <div class="lesson-top"><span class="lesson-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span><p class="hud faint">02</p></div>
-            <h3>Work around hash comparisons</h3><p>How SHA-1 comparisons can be reverse-engineered by locating the check and testing candidates against it.</p>
-          </div>
-          <div class="lesson" data-reveal>
-            <div class="lesson-top"><span class="lesson-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><p class="hud faint">03</p></div>
-            <h3>Respect custom alphabets</h3><p>Why custom Base64 alphabets can defeat standard decoders until the exact mapping is recovered.</p>
-          </div>
-          <div class="lesson" data-reveal>
-            <div class="lesson-top"><span class="lesson-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><p class="hud faint">04</p></div>
-            <h3>Unwrap encrypted payloads</h3><p>How RC4-based payload encryption can conceal something as simple — and valuable — as a URL.</p>
-          </div>
-          <div class="lesson" data-reveal>
-            <div class="lesson-top"><span class="lesson-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span><p class="hud faint">05</p></div>
-            <h3>Follow second stages</h3><p>How reverse engineering can lead to a second-stage artifact containing the final flag.</p>
-          </div>
-          <div class="lesson" data-reveal>
-            <div class="lesson-top"><span class="lesson-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><p class="hud faint">06</p></div>
-            <h3>Document honestly</h3><p>Preserve hashes, passwords, constants, and commands during the solve so the result remains reproducible.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- CTA -->
-  <section id="more" data-label="More writeups">
-    <span class="section-rule" aria-hidden="true"></span>
-    <div class="frame">
-      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
-      <div class="cta">
-        <p class="hud faint" data-reveal>Flag recovered · Methodology first</p>
-        <h2 data-reveal>Keep <span>reversing</span>.</h2>
-        <p data-reveal>More CTF writeups, TryHackMe walkthroughs, and practical guides are waiting in the Remote Coders lineup.</p>
-        <div class="btnrow" data-reveal>
-          <a class="btn btn-primary" href="index.html#lineup">Back to the Lineup</a>
-          <a class="btn btn-outline" href="https://r3mote-cod3rs.netlify.app/blogs" target="_blank" rel="noopener">Explore Blogs</a>
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">DEADFACE CTF · Reverse Engineering</p>
+          <h3>Challenge <span class="app-hl">solved</span>.</h3>
+          <p>
+            Verified the Linux x86 binary, bypassed the SHA-1 password check with <code>cookiecrisp</code>, mirrored the custom Base64 + RC4 decryption, and retrieved the flag from <code>ick.png</code>.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>SHA-1 Check</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Custom B64 + RC4</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Cereal Killer 01</p>
+          <code class="flag-val">deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}</code>
+          <button class="btn" type="button" data-copy-val="deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Artifact · Recovered Password</p>
+            <p class="acard-q">Valid password for the Linux x86 build (SHA-1 comparison).</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">cookiecrisp</span>
+            <button class="copy-btn" type="button" data-copy-val="cookiecrisp">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Stage 02 · Decrypted Image URL</p>
+            <p class="acard-q">URL revealed after custom Base64 decoding and RC4 decryption.</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">https://cerealkiller.lyttonlabs.org/unwanted-guests/ick.png</span>
+            <button class="copy-btn" type="button" data-copy-val="https://cerealkiller.lyttonlabs.org/unwanted-guests/ick.png">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Final · Challenge Flag</p>
+            <p class="acard-q">Flag recovered from the second-stage PNG image.</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}</span>
+            <button class="copy-btn" type="button" data-copy-val="deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}">Copy</button>
+          </div>
         </div>
       </div>
     </div>
@@ -579,287 +252,13 @@ footer{border-top:1px solid var(--line)}.fgrid{display:grid;gap:1px;background:v
 
 <footer>
   <div class="frame">
-    <div class="fgrid">
-      <div class="fbrand">
-        <svg viewBox="0 0 34 24" height="32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
-        <p>Writeups, walkthroughs and guides for hackers and programmers.</p>
-        <a class="hud hud-link" href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener">Developed by Silent Programmer</a>
-      </div>
-      <nav class="fnav" aria-label="Site">
-        <p class="hud faint">Site</p>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="https://r3mote-cod3rs.netlify.app/blogs" target="_blank" rel="noopener">Blogs</a></li>
-          <li><a href="https://r3mote-cod3rs.netlify.app/tryhackme" target="_blank" rel="noopener">THM Walkthroughs</a></li>
-        </ul>
-      </nav>
-      <nav class="fnav" aria-label="Writeups">
-        <p class="hud faint">Writeups</p>
-        <ul>
-          <li><a href="index.html#lineup">All Writeups</a></li>
-          <li><a href="#top" aria-current="page">Cereal Killer 01</a></li>
-          <li><a href="index.html#post-12">Mr Robot</a></li>
-          <li><a href="index.html#post-11">Retro</a></li>
-          <li><a href="index.html#post-14">AOC 2025</a></li>
-        </ul>
-      </nav>
-      <nav class="fnav" aria-label="Resources">
-        <p class="hud faint">Resources</p>
-        <ul>
-          <li><a href="https://r3mote-cod3rs.netlify.app/about%20us.html" target="_blank" rel="noopener">About Us</a></li>
-          <li><a href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener">Contact Us</a></li>
-          <li><a href="index.html#post-06">Live Classes</a></li>
-          <li><a href="index.html#post-07">Short Notes CS</a></li>
-        </ul>
-      </nav>
-      <nav class="fnav" aria-label="Community">
-        <p class="hud faint">Community</p>
-        <ul>
-          <li><a href="https://r3mote-cod3rs.netlify.app/contact%20us.html" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="https://t.me/remote_coders" target="_blank" rel="noopener">Telegram</a></li>
-          <li><a href="index.html#principles">Principles</a></li>
-          <li><a href="index.html#join">Join Community</a></li>
-        </ul>
-      </nav>
-    </div>
     <div class="fbottom">
-      <p class="hud faint">© 2022–<span id="yr">2026</span> Remote Coders</p>
-      <p class="hud faint">Made by hackers, for hackers</p>
+      <p class="hud faint">DEADFACE CTF — Cereal Killer 01 Writeup · 19 Oct 2026</p>
+      <p class="hud faint"><a href="../../CTFs.html">&larr; All CTFs</a> · <a href="../../blogs/deadfacectf2024.html">DEADFACE Archive</a></p>
     </div>
   </div>
 </footer>
 
-<script>
-var FLAG = 'deadface{You-Vill-Eat-Ze-Bugz-Und-You-Vill-Be-Happy!!!}';
-var PAGE_URL = 'https://r3mote-cod3rs.netlify.app/cereal-killer-01-deadface-writeup.html';
-
-function $(s, c){ return (c||document).querySelector(s); }
-function $$(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); }
-function icon(name){
-  var icons = {
-    moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
-    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
-    menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
-    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
-  };
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
-}
-$('#yr').textContent = new Date().getFullYear();
-
-/* Theme */
-var themeBtns = $$('.theme-btn');
-function effTheme(){
-  var t = document.documentElement.dataset.theme;
-  return t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-}
-function paintThemeBtns(){
-  var dark = effTheme() === 'dark';
-  themeBtns.forEach(function(b){ b.innerHTML = icon(dark ? 'sun' : 'moon'); });
-}
-themeBtns.forEach(function(b){
-  b.addEventListener('click', function(){
-    var next = effTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try{ localStorage.setItem('rc-theme', next); }catch(e){}
-    paintThemeBtns();
-  });
-});
-paintThemeBtns();
-try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeBtns); }catch(e){}
-
-/* Resources dropdown */
-(function(){
-  var wrap = $('#resDD'), btn = $('#resBtn');
-  if(!wrap || !btn) return;
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    btn.setAttribute('aria-expanded', wrap.classList.toggle('open'));
-  });
-  document.addEventListener('click', function(e){
-    if(!wrap.contains(e.target)){ wrap.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ wrap.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
-  });
-})();
-
-/* Mobile menu */
-var menuBtn = $('#menuBtn'), mmenu = $('#mmenu');
-function setMenu(open){
-  mmenu.classList.toggle('open', open);
-  mmenu.hidden = !open;
-  menuBtn.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.setAttribute('aria-label', open ? 'Close main menu' : 'Open main menu');
-  menuBtn.innerHTML = icon(open ? 'x' : 'menu');
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-menuBtn.addEventListener('click', function(){ setMenu(!mmenu.classList.contains('open')); });
-$$('#mmenu a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
-
-/* Copy helpers */
-function copyText(text, done){
-  function fallback(){
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); }catch(e){}
-    document.body.removeChild(ta); done();
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-  else fallback();
-}
-function flashButton(btn, label){
-  var span = btn.querySelector('span');
-  var target = span || btn;
-  var old = target.textContent;
-  target.textContent = label || 'Copied';
-  window.setTimeout(function(){ target.textContent = old; }, 1800);
-}
-$$('[data-copy-target]').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var el = document.getElementById(btn.getAttribute('data-copy-target'));
-    if(el) copyText(el.innerText.replace(/\$\s/g, '').trim(), function(){ flashButton(btn); });
-  });
-});
-$$('.copy-flag').forEach(function(btn){
-  btn.addEventListener('click', function(){ copyText(FLAG, function(){ flashButton(btn, 'Flag Copied'); }); });
-});
-var copyPageBtn = $('#copyPageBtn'), copyPageLabel = $('#copyPageLabel');
-if(copyPageBtn){
-  copyPageBtn.addEventListener('click', function(){
-    var url = window.location.protocol.indexOf('http') === 0 ? window.location.href.split('#')[0] : PAGE_URL;
-    copyText(url, function(){
-      copyPageLabel.textContent = 'Copied';
-      window.setTimeout(function(){ copyPageLabel.textContent = 'Copy link'; }, 1800);
-    });
-  });
-}
-
-/* Reveal + TOC active state */
-var revealEls = $$('[data-reveal]');
-if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
-  revealEls.forEach(function(el){ io.observe(el); });
-}else{
-  revealEls.forEach(function(el){ el.classList.add('in'); });
-}
-var tocLinks = $$('.toc a');
-var tocTargets = tocLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-function paintTOC(){
-  var mark = window.innerHeight * .38, current = tocTargets[0];
-  tocTargets.forEach(function(el){ if(el.getBoundingClientRect().top <= mark) current = el; });
-  tocLinks.forEach(function(a){ a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id); });
-}
-
-/* Right side scale — same behavior as the homepage */
-var R_TOP = 60, R_BOT = 12;
-var ruler = $('#ruler'), rTrack = $('#rulerTrack'), rView = $('#rulerView'),
-    rRead = $('#rulerRead'), rDigits = $('#rulerDigits'), rCols = [], rDocH = 0, lastPct = -1;
-function buildDigits(){
-  if(!rDigits) return;
-  var html = '', c, d;
-  for(c=0; c<3; c++){ html += '<span class="rcol">'; for(d=0; d<10; d++) html += '<span>'+d+'</span>'; html += '</span>'; }
-  rDigits.innerHTML = html + '<span>%</span>';
-  rCols = $$('.rcol', rDigits);
-}
-function buildRuler(){
-  if(!rTrack) return;
-  rDocH = document.documentElement.scrollHeight;
-  var html = '', v, y;
-  for(v=0; v<=100; v++){
-    y = (v * rDocH / 100).toFixed(1);
-    html += (v % 5 === 0)
-      ? '<div class="rtick major" style="top:'+y+'px"><span class="rnum">'+v+'</span><i></i></div>'
-      : '<div class="rtick" style="top:'+y+'px"><i></i></div>';
-  }
-  rTrack.style.height = rDocH + 'px';
-  rTrack.innerHTML = html;
-}
-function layoutRuler(p){
-  if(!rTrack || !rDocH) return;
-  var H = window.innerHeight, T = H - R_TOP - R_BOT;
-  rTrack.style.transform = 'translate3d(0,' + (R_TOP - p * (rDocH - T)) + 'px,0)';
-  rRead.style.transform = 'translate3d(0,' + (R_TOP + p * T) + 'px,0)';
-  var bh = H / rDocH * T;
-  rView.style.height = bh + 'px';
-  rView.style.transform = 'translate3d(0,' + (R_TOP + p * (T - bh)) + 'px,0)';
-  var val = Math.round(p * 100);
-  if(val !== lastPct && rCols.length){
-    lastPct = val;
-    var s = ('00' + val).slice(-3);
-    for(var i=0; i<3; i++) rCols[i].style.transform = 'translateY(' + (-9 * (+s[i])) + 'px)';
-  }
-}
-buildDigits();
-buildRuler();
-if(ruler){
-  var scrubbing = false, scrubOff = 0;
-  function bracketGeom(){
-    var H = window.innerHeight, T = H - R_TOP - R_BOT;
-    var max = document.documentElement.scrollHeight - H;
-    var bh = rDocH ? H / rDocH * T : T;
-    return {T:T, max:max, bh:bh};
-  }
-  function scrubTo(clientY){
-    var g = bracketGeom(), range = g.T - g.bh;
-    var p = range > 0 ? (clientY - scrubOff - R_TOP) / range : 0;
-    p = Math.max(0, Math.min(1, p));
-    window.scrollTo(0, p * g.max);
-  }
-  ruler.addEventListener('pointerdown', function(e){
-    var g = bracketGeom();
-    var pNow = g.max > 0 ? window.scrollY / g.max : 0;
-    var viewTop = R_TOP + pNow * (g.T - g.bh);
-    scrubOff = (e.clientY >= viewTop && e.clientY <= viewTop + g.bh) ? (e.clientY - viewTop) : g.bh / 2;
-    scrubbing = true;
-    ruler.classList.add('scrubbing');
-    document.documentElement.style.scrollBehavior = 'auto';
-    if(ruler.setPointerCapture){ try{ ruler.setPointerCapture(e.pointerId); }catch(err){} }
-    scrubTo(e.clientY);
-    e.preventDefault();
-  });
-  ruler.addEventListener('pointermove', function(e){ if(scrubbing) scrubTo(e.clientY); });
-  ['pointerup','pointercancel'].forEach(function(t){
-    ruler.addEventListener(t, function(){
-      scrubbing = false;
-      ruler.classList.remove('scrubbing');
-      document.documentElement.style.scrollBehavior = '';
-    });
-  });
-}
-
-/* Margin HUD + scroll loop */
-var hudSections = $$('main section[data-label]');
-var mhudPrev = $('#mhudPrev'), mhudCur = $('#mhudCur'), mhudNext = $('#mhudNext'), lastIdx = -1;
-function onScroll(){
-  var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-  var prog = max > 0 ? Math.min(1, y/max) : 0;
-  layoutRuler(prog);
-  paintTOC();
-  var idx = 0;
-  hudSections.forEach(function(s, i){ if(s.getBoundingClientRect().top <= window.innerHeight*.45) idx = i; });
-  if(idx !== lastIdx && mhudCur){
-    lastIdx = idx;
-    mhudCur.textContent = hudSections[idx].dataset.label;
-    mhudPrev.innerHTML = hudSections.slice(0, idx).map(function(s){ return '<div>'+s.dataset.label+'</div>'; }).join('');
-    mhudNext.innerHTML = hudSections.slice(idx+1).map(function(s){ return '<div>'+s.dataset.label+'</div>'; }).join('');
-  }
-}
-var ticking = false;
-window.addEventListener('scroll', function(){
-  if(!ticking){ ticking = true; requestAnimationFrame(function(){ onScroll(); ticking = false; }); }
-}, {passive:true});
-var rzT = null;
-window.addEventListener('resize', function(){
-  clearTimeout(rzT);
-  rzT = setTimeout(function(){ buildRuler(); onScroll(); }, 150);
-});
-if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ buildRuler(); onScroll(); }); }
-window.addEventListener('load', function(){ buildRuler(); onScroll(); });
-onScroll();
-</script>
+<script defer src="../../js/rc-ui.js"></script>
 </body>
 </html>

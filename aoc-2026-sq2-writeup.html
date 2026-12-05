@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQ2: Box Office — THM Sidequests 2026 Writeup</title>
+<meta name="description" content="TryHackMe Sidequests 2026 writeup: inspect a trailing MP4 free atom, patch 64 bytes to wake an embedded ELF64 binary, and solve the Yeti's Sokoban puzzle to recover BCA-BGHCD.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://cdn-images.tryhackme.com/room-icons/6093e17fa004d20049b6933e-1796019603930">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f1ee; --bg-raised:#faf9f7; --bg-sunken:#e9e8e4;
+  --ink:#101014; --ink-strong:#000; --muted:#1010149e; --faint:#1010146b;
+  --line:#10101429; --line-strong:#10101466;
+  --accent:#2d81ff; --accent-ink:#1659c4;
+  --invert-bg:#101014; --invert-fg:#f2f1ee;
+  --app:#12a58a; --app-ink:#0a7563;
+  --font-display:"Archivo",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0b0c; --bg-raised:#111214; --bg-sunken:#060607;
+  --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
+  --line:#f2f1ee26; --line-strong:#f2f1ee66;
+  --accent:#2d81ff; --accent-ink:#74aaff;
+  --invert-bg:#fff; --invert-fg:#0b0b0c;
+  --app:#12a58a; --app-ink:#3fd6b8;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0b0c; --bg-raised:#111214; --bg-sunken:#060607;
+    --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
+    --line:#f2f1ee26; --line-strong:#f2f1ee66;
+    --accent:#2d81ff; --accent-ink:#74aaff;
+    --invert-bg:#fff; --invert-fg:#0b0b0c;
+    --app:#12a58a; --app-ink:#3fd6b8;
+    color-scheme:dark;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.hud{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+.faint{color:var(--faint)}.muted{color:var(--muted)}.app-hl{color:var(--app-ink)}
+.skip{position:absolute;left:16px;top:-48px;z-index:100;background:var(--invert-bg);color:var(--invert-fg);padding:10px 16px;font-family:var(--font-mono);font-size:12px;transition:top .2s}
+.skip:focus{top:12px}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,0,.2,1),transform .65s cubic-bezier(.2,0,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.hdr{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hdr-in{display:flex;min-height:48px;align-items:stretch;justify-content:space-between}
+.hdr-left{display:flex;min-width:0;align-items:stretch}
+.brand-cell{display:flex;align-items:center;gap:10px;border-right:1px solid var(--line);padding:0 16px;text-decoration:none;color:var(--ink-strong)}
+.brand-cell:hover{opacity:.75}@media(min-width:640px){.brand-cell{padding:0 20px}}
+.brand-cell img{width:24px;height:24px;border-radius:6px;object-fit:cover}
+.mainnav{display:none;align-items:stretch}@media(min-width:1024px){.mainnav{display:flex}}
+.mainnav ul{display:flex;height:100%;align-items:stretch;list-style:none}
+.mainnav li{display:flex;align-items:stretch}
+.mainnav li.sep{margin-left:6px;border-left:1px solid var(--line);padding-left:6px}
+.navlink{display:flex;height:100%;align-items:center;padding:0 10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:var(--muted);text-decoration:none}
+.navlink>span{display:flex;align-items:center;gap:6px;padding:2px 6px}
+.navlink:hover{color:var(--ink)}.navlink:hover>span,.navlink.active>span{background:var(--invert-bg);color:var(--invert-fg)}
+.hdr-right{display:flex;flex:none;align-items:stretch}
+.right-cluster{display:none;align-items:stretch}@media(min-width:768px){.right-cluster{display:flex}}
+.iconcell{display:flex;width:48px;align-items:center;justify-content:center;border:0;border-left:1px solid var(--line);color:var(--muted);background:none;cursor:pointer;text-decoration:none;transition:background-color .12s,color .12s}
+.iconcell:hover{background:var(--invert-bg);color:var(--invert-fg)}
+.iconcell svg{width:16px;height:16px}
+.cell-burger{display:flex}@media(min-width:1024px){.cell-burger{display:none}}
+.cell-burger.open{background:var(--invert-bg);color:var(--invert-fg)}
+.hdr-cta{height:100%;padding:8px 20px;border:0;border-left:1px solid var(--line)}
+
+.btn{display:inline-flex;width:fit-content;align-items:center;justify-content:center;gap:8px;border-radius:0;font-family:var(--font-mono);font-size:11px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;transition:opacity .15s,background-color .15s,color .15s,border-color .15s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{height:48px;padding:0 24px;border:1px solid transparent;background:var(--invert-bg);color:var(--invert-fg)}
+.btn-primary:hover{opacity:.82}
+.btn-outline{height:48px;padding:0 24px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink)}
+.btn-outline:hover{background:var(--invert-bg);color:var(--invert-fg);border-color:transparent}
+
+.mmenu{position:fixed;left:0;right:0;top:49px;bottom:0;z-index:45;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
+.mmenu.open{display:flex}
+.mmenu nav{padding:10px 0}
+.mmenu a.mlink{display:block;padding:15px 16px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.mmenu a.mlink .chip{display:inline-block;background:var(--invert-bg);color:var(--invert-fg);padding:3px 7px}
+.mmenu-spacer{flex:1}
+.mmenu-cta{display:flex;height:48px;align-items:center;justify-content:center;background:var(--invert-bg);color:var(--invert-fg);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+
+section{position:relative}
+.section-rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.frame{position:relative;margin:0 auto;max-width:1280px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tick{pointer-events:none;width:11px;height:11px;position:absolute;z-index:31}
+.tick::before,.tick::after{content:"";background:var(--line-strong);position:absolute}
+.tick::before{width:1px;top:5px;bottom:0;left:5px}
+.tick::after{height:1px;top:5px;left:0;right:0}
+.tick-l{top:-5px;left:-6px}.tick-r{top:-5px;right:-5px}
+.tick-in-tl{top:8px;left:8px;opacity:.6}.tick-in-tr{top:8px;right:8px;opacity:.6}
+.tick-in-bl{bottom:8px;left:8px;opacity:.6}.tick-in-br{bottom:8px;right:8px;opacity:.6}
+
+.eyebrow{position:sticky;top:48px;z-index:30;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.eyebrow-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}@media(min-width:768px){.eyebrow-in{padding:12px 40px}}
+.eyebrow .rhs{display:none}@media(min-width:640px){.eyebrow .rhs{display:block}}
+
+.hero-center{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px}@media(min-width:768px){.hero-center{padding:80px 40px}}
+.hero-center>*:not(.hero-banner){position:relative;z-index:1}
+.hero-banner{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:.32;filter:saturate(1.08) contrast(1.04);transform:scale(1.02)}
+:root[data-theme="dark"] .hero-banner img{opacity:.42}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-banner img{opacity:.42}}
+.hero-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 68% 52% at 50% 24%,color-mix(in srgb,var(--bg) 18%,transparent) 0%,color-mix(in srgb,var(--bg) 68%,transparent) 62%,var(--bg) 100%),linear-gradient(to bottom,color-mix(in srgb,var(--bg) 32%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 52%,var(--bg) 96%)}
+.app-badge{display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:24px}
+.app-icon{width:96px;height:96px;border-radius:0;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38)) drop-shadow(0 0 24px color-mix(in srgb,var(--app) 28%,transparent));border:0}@media(min-width:768px){.app-icon{width:112px;height:112px}}
+.app-name-row{display:flex;align-items:center;gap:12px}
+.num-pill{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;background:var(--app);color:#000;padding:4px 8px}
+.app-wordmark{font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.03em;color:var(--ink-strong)}
+.app-wordmark span{color:var(--app-ink)}
+
+.hero-center h1{max-width:896px;font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}
+@media(min-width:640px){.hero-center h1{font-size:48px}}
+@media(min-width:768px){.hero-center h1{font-size:60px}}
+@media(min-width:1024px){.hero-center h1{font-size:72px}}
+.hero-sub{margin-top:24px;max-width:576px;font-size:18px;line-height:1.65;color:var(--muted)}
+
+.hero-actions{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+.btnrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+@media(max-width:639px){.btnrow .btn{width:100%}}
+
+.share{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
+@media(min-width:640px){.share{display:flex;width:fit-content}}
+.share-label{display:flex;height:36px;align-items:center;justify-content:center;background:var(--bg);padding:0 12px;color:var(--faint)}
+.btn-share{height:36px;padding:8px 12px;border:0;background:var(--bg);color:var(--muted)}
+.btn-share:hover{background:var(--invert-bg);color:var(--invert-fg)}
+.btn-share svg{width:14px;height:14px}
+
+.showcase{border-top:1px solid var(--line)}
+.showcase-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 24px}@media(min-width:768px){.showcase-bar{padding:8px 40px}}
+.showcase-stage{position:relative;background:var(--bg-sunken);padding:28px 24px}@media(min-width:768px){.showcase-stage{padding:48px 40px}}
+.pipeline-box{max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px}@media(min-width:768px){.pipeline-box{padding:36px}}
+.pipeline-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+@media(min-width:768px){.pipeline-grid{grid-template-columns:repeat(5,1fr)}}
+.pcell{background:var(--bg);padding:18px}
+.pcell .v{margin-top:8px;font-family:var(--font-display);font-weight:600;font-size:21px;letter-spacing:-.02em;color:var(--ink-strong)}
+.pcell p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+
+.sec-head{padding:56px 24px}@media(min-width:768px){.sec-head{padding:80px 40px}}
+.sec-head h2{max-width:768px;font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}
+@media(min-width:640px){.sec-head h2{font-size:48px}}
+@media(min-width:768px){.sec-head h2{font-size:60px}}
+.grid-3{display:grid;gap:1px;border-top:1px solid var(--line);background:var(--line);list-style:none}
+@media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.gcard{background:var(--bg);padding:24px}@media(min-width:768px){.gcard{padding:32px}}
+.gcard-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gcard h3{margin-top:24px;font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.02em;color:var(--ink-strong)}
+.gcard p{margin-top:8px;color:var(--muted);line-height:1.65;font-size:15px}
+
+.walk-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:1024px){.walk-grid{grid-template-columns:repeat(2,1fr)}}
+.wcard{background:var(--bg);padding:28px 24px}@media(min-width:768px){.wcard{padding:36px 40px}}
+.wcard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.wcard h3{font-family:var(--font-display);font-weight:500;font-size:26px;letter-spacing:-.025em;color:var(--ink-strong);margin-bottom:10px}
+.wcard p{color:var(--muted);line-height:1.7;font-size:15px}
+.wcard strong{color:var(--ink)}
+.inline-code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-sunken);border:1px solid var(--line);padding:1px 5px;color:var(--ink)}
+
+.poem-box{border-top:1px solid var(--line);background:var(--bg-raised);padding:28px 24px}@media(min-width:768px){.poem-box{padding:36px 40px}}
+.poem-box blockquote{border-left:2px solid var(--app);padding-left:20px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;line-height:1.75;color:var(--ink-strong)}
+.poem-box cite{display:block;margin-top:12px;font-style:normal;font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+
+.codeblock{border-top:1px solid var(--line);background:var(--bg-sunken)}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 24px}@media(min-width:768px){.codebar{padding:10px 40px}}
+.copy-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;cursor:pointer}
+.copy-btn:hover{background:var(--invert-bg);color:var(--invert-fg)}
+.codeblock pre{overflow-x:auto;padding:24px;font-family:var(--font-mono);font-size:13px;line-height:1.75;color:var(--ink)}@media(min-width:768px){.codeblock pre{padding:24px 40px}}
+.prompt{color:var(--app-ink);user-select:none}
+.cmt{color:var(--faint)}
+
+.table-wrap{border-top:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:14px 24px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}@media(min-width:768px){th,td{padding:14px 40px}}
+th{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);background:var(--bg-sunken)}
+td{color:var(--muted)}td strong{color:var(--ink)}td code{font-family:var(--font-mono);font-size:.85em;background:var(--bg-sunken);border:1px solid var(--line);padding:1px 5px;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+
+.board-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:1024px){.board-grid{grid-template-columns:repeat(2,1fr)}}
+.board-card{background:var(--bg);padding:28px 24px}@media(min-width:768px){.board-card{padding:36px 40px}}
+.board-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.board-card-head h3{font-family:var(--font-display);font-weight:500;font-size:22px;color:var(--ink-strong)}
+.board{--cell:clamp(19px,3.2vw,28px);display:grid;gap:2px;justify-content:center;width:max-content;max-width:100%;margin:0 auto;padding:12px;border:1px solid var(--line);background:var(--bg-sunken);overflow-x:auto}
+.cell{width:var(--cell);height:var(--cell);display:grid;place-items:center;font-family:var(--font-mono);font-size:calc(var(--cell)*.52);font-weight:700;line-height:1;user-select:none}
+.cell.empty{background:color-mix(in srgb,var(--line) 22%,transparent)}
+.cell.wall{background:var(--invert-bg);opacity:.22}
+.cell.tile{color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.cell.crate{color:#000;background:#fbbf24;border:1px solid #d97706}
+.cell.player{color:#000;background:var(--app);border:1px solid var(--app-ink)}
+.board-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px}
+.board-legend span{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.swatch{width:10px;height:10px;display:inline-block}
+.swatch.wall{background:var(--invert-bg);opacity:.25}
+.swatch.tile{background:color-mix(in srgb,var(--accent) 30%,transparent);border:1px solid var(--accent)}
+.swatch.crate{background:#fbbf24}
+.swatch.player{background:var(--app)}
+
+.split-cta{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:1024px){.split-cta{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.split-panel{background:var(--bg);padding:24px;display:flex;flex-direction:column}@media(min-width:768px){.split-panel{padding:40px}}
+.split-panel h3{margin-top:20px;font-family:var(--font-display);font-weight:500;font-size:30px;line-height:1.05;letter-spacing:-.03em;color:var(--ink-strong)}@media(min-width:640px){.split-panel h3{font-size:36px}}
+.split-panel p{margin-top:16px;max-width:560px;line-height:1.65;color:var(--muted)}
+.check-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none}
+.check-row li{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.check-row svg{width:14px;height:14px;color:var(--app-ink)}
+
+.flag-box{background:var(--invert-bg);color:var(--invert-fg);padding:24px;display:flex;flex-direction:column;justify-content:center}@media(min-width:768px){.flag-box{padding:40px}}
+.flag-box .hud{color:color-mix(in srgb,var(--invert-fg) 58%,transparent)}
+.flag-val{margin-top:14px;font-family:var(--font-mono);font-size:clamp(18px,2.4vw,28px);font-weight:700;line-height:1.4;letter-spacing:.06em;word-break:break-all}
+.flag-box .btn{margin-top:22px;width:100%;height:48px;background:var(--app);color:#000;border:0}
+.flag-box .btn:hover{opacity:.85}
+
+.answers-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:768px){.answers-grid{grid-template-columns:repeat(2,1fr)}}
+.acard{background:var(--bg);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.acard-q{font-size:15px;color:var(--muted);line-height:1.55;margin-top:10px}
+.acard-a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.acard-val{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--app-ink);word-break:break-word}
+
+footer{border-top:1px solid var(--line)}
+.fbottom{display:flex;flex-direction:column;gap:8px;padding:20px 24px}@media(min-width:768px){.fbottom{flex-direction:row;align-items:center;justify-content:space-between;padding:20px 40px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="aocsidequest2026.html" aria-label="Sidequests 2026 Hub">
+        <img src="https://cdn-images.tryhackme.com/room-icons/6093e17fa004d20049b6933e-1796019603930" alt="TryHackMe Sidequests 2026 SQ2 icon">
+        <span class="hud">Sidequests 2026 · SQ2</span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <ul>
+          <li><a class="navlink" href="aocsidequest2026.html"><span>Sidequests Hub</span></a></li>
+          <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#highlights"><span>Concepts</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li><a class="navlink" href="#puzzle"><span>Sokoban</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">Launch Room</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="aocsidequest2026.html">Sidequests Hub</a>
+    <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="CTFs.html">CTFs</a>
+    <a class="mlink" href="#highlights">Concepts</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#puzzle">Sokoban</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">Launch TryHackMe Room</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Box Office</p>
+          <p class="hud faint rhs">TryHackMe Sidequests 2026 · SQ2 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/6093e17fa004d20049b6933e-1796019680188" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/6093e17fa004d20049b6933e-1796019603930" alt="TryHackMe Sidequests 2026 SQ2 Room Logo" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">SQ2</span>
+            <span class="app-wordmark">Box<span>Office</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Look deep within the <span class="app-hl">Yeti's</span> reel.</h1>
+        <p class="hero-sub" data-reveal>
+          The Bandit Yeti sent a video message. Inspect the trailing MP4 <code>free</code> atom, overwrite the first 64 bytes with the hidden ELF64 header, and solve the Sokoban TUI to recover the code.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline copy-flag" type="button" data-flag="BCA-BGHCD">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Flag</span>
+            </button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              TryHackMe Room
+            </a>
+          </div>
+          <p class="hud faint">MP4 Atoms &middot; Trailing Free Box &middot; Polyglot ELF64 &middot; BFS Sokoban &middot; Format ABC-DEFGH</p>
+          <div class="share">
+            <span class="hud share-label">Share</span>
+            <button class="btn btn-share" id="copyRoomBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span id="copyRoomLabel" aria-live="polite">Copy room link</span>
+            </button>
+            <a class="btn btn-share" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">THM</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">MP4 Polyglot &middot; Attack Summary</figcaption>
+          <p class="hud faint">MP4 &rarr; ELF64 &rarr; Sokoban &rarr; Flag</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box">
+            <p class="hud app-hl">Five-Stage Solve &middot; Video Only &middot; 46.12 s 1080p25</p>
+            <div class="pipeline-grid">
+              <div class="pcell">
+                <p class="hud faint">01 · Atom</p>
+                <p class="v">free (7,487B)</p>
+                <p>Extra trailing atom at 0x963C87 after mdat.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">02 · Poem</p>
+                <p class="v">64 Runes</p>
+                <p>Four-line clue + 128 hex chars = ELF64 header.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">03 · Patch</p>
+                <p class="v">data[:64]</p>
+                <p>Overwrite video head, keeping code at EOF.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">04 · Puzzle</p>
+                <p class="v">127 Moves</p>
+                <p>BFS solves the Sokoban TUI in WASD controls.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">05 · Code</p>
+                <p class="v">BCA-BGHCD</p>
+                <p>Top tile row read left-to-right with hyphen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 CONCEPTS -->
+  <section id="highlights">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Key Techniques</p>
+          <p class="hud faint rhs">Container Polyglots &amp; Search</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Nothing in the frames. Everything in the <span class="app-hl">atoms</span>.</h2>
+      </div>
+
+      <ul class="grid-3">
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">01 · Container</span><span class="hud faint">ISO BMFF</span></div>
+          <h3>Trailing Free Atom</h3>
+          <p>Video, audio, and spectrograms were completely clean. Parsing the MP4 atom tree revealed a 7,487-byte <code class="inline-code">free</code> box appended after <code class="inline-code">mdat</code>.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">02 · Polyglot</span><span class="hud faint">ELF64</span></div>
+          <h3>In-Place ELF Header</h3>
+          <p>Patching only the first 64 bytes turns the entire 9.8 MB MP4 into one <code class="inline-code">PT_LOAD</code> segment whose <code class="inline-code">e_phoff</code> and <code class="inline-code">e_entry</code> point right into the trailing atom.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span class="hud app-hl">03 · Automation</span><span class="hud faint">BFS</span></div>
+          <h3>Sokoban State Search</h3>
+          <p>Tracking player + 4 crate coordinates in Python BFS finds the exact 127-move <code class="inline-code">wasd</code> sequence—avoiding the <code class="inline-code">r</code> reset trap.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">MP4 &rarr; ELF64 &rarr; Sokoban</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>From video container to <span class="app-hl">executable</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">MP4 Structure</span></div>
+          <h3>Follow the Atoms</h3>
+          <p>
+            Parsing the top-level MP4 boxes shows <code class="inline-code">ftyp</code>, <code class="inline-code">moov</code>, <code class="inline-code">free</code>, <code class="inline-code">mdat</code> (9,809,438 bytes), and a second 7,487-byte <code class="inline-code">free</code> box starting at <code class="inline-code">0x963C87</code> through EOF (<code class="inline-code">0x9659C6</code>). Dumping it reveals a poem, a 128-char hex string, and raw machine code.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">64-Byte ELF64 Header</span></div>
+          <h3>Decode the Poem &amp; Runes</h3>
+          <p>
+            "Strike the head from the reel, sixty-four runes overwrite" means overwriting the first 64 bytes of the MP4 with the decoded 64-byte ELF64 header. Its <code class="inline-code">e_phoff</code> (<code class="inline-code">0x963dde</code>) and <code class="inline-code">e_entry</code> (<code class="inline-code">0xd63e16</code>) point straight into the trailing atom.
+          </p>
+        </article>
+      </div>
+
+      <div class="poem-box" data-reveal>
+        <blockquote>
+          A video I leave for the fools who ascend,<br>
+          but films become fangs when the first bytes you bend.<br>
+          Strike the head from the reel, sixty-four runes overwrite,<br>
+          and the elf beneath wakes to greet you tonight.
+          <cite>— The Bandit Yeti, hidden in the trailing free atom</cite>
+        </blockquote>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Python · Patch First 64 Bytes &amp; Run ELF64</span>
+          <button class="copy-btn" type="button" data-copy-text="VIDEO = &quot;challenge-1794812965658_2.mp4&quot;&#10;data = bytearray(open(VIDEO, &quot;rb&quot;).read())&#10;free = data[9845895:9853382]&#10;payload = free[8:]&#10;header = bytes.fromhex(payload[205:333].decode())&#10;data[:64] = header&#10;open(&quot;yeti_patched&quot;, &quot;wb&quot;).write(data)">Copy Script</button>
+        </div>
+        <pre><span class="cmt"># Extract the 64-byte ELF64 header from the trailing free atom (0x963C87..0x9659C6)</span>
+VIDEO = "challenge-1794812965658_2.mp4"
+data = bytearray(open(VIDEO, "rb").read())
+
+free = data[9845895:9853382]
+payload = free[8:]
+header = bytes.fromhex(payload[205:333].decode())
+
+<span class="cmt"># Overwrite the first 64 bytes of the MP4, keeping program header &amp; code at EOF</span>
+data[:64] = header
+open("yeti_patched", "wb").write(data)
+
+<span class="prompt">$</span> cp yeti_patched /tmp/ &amp;&amp; chmod +x /tmp/yeti_patched &amp;&amp; /tmp/yeti_patched</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ELF64 Field</th>
+              <th>Value</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>e_entry</code></td>
+              <td><code>0xd63e16</code></td>
+              <td>Entry point: original file offset <code>0x963e16</code> + <code>p_vaddr</code></td>
+            </tr>
+            <tr>
+              <td><code>e_phoff</code></td>
+              <td><code>0x963dde</code></td>
+              <td>Program header table inside the trailing <code>free</code> atom</td>
+            </tr>
+            <tr>
+              <td><code>p_offset</code> / <code>p_vaddr</code></td>
+              <td><code>0</code> / <code>0x400000</code></td>
+              <td>Maps the entire patched MP4 into memory as one <code>PT_LOAD</code> segment</td>
+            </tr>
+            <tr>
+              <td><code>p_filesz</code> / <code>p_memsz</code></td>
+              <td><code>0x9659c6</code></td>
+              <td>Exact size of the original MP4 video</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SOKOBAN PUZZLE -->
+  <section id="puzzle">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>The Sokoban Puzzle</p>
+          <p class="hud faint rhs">12&times;8 Grid · BFS Solver</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Push crates <span class="app-hl">A B C D</span> onto tiles left-to-right.</h2>
+      </div>
+
+      <div class="board-grid">
+        <div class="board-card" data-reveal>
+          <div class="board-card-head">
+            <h3>Initial Board</h3>
+            <span class="hud faint">Start</span>
+          </div>
+          <div class="board" id="board-initial" role="img" aria-label="Initial Sokoban board"></div>
+          <div class="board-legend">
+            <span><i class="swatch wall"></i>wall</span>
+            <span><i class="swatch tile"></i>tile</span>
+            <span><i class="swatch crate"></i>crate</span>
+            <span><i class="swatch player"></i>player</span>
+          </div>
+        </div>
+
+        <div class="board-card" data-reveal>
+          <div class="board-card-head">
+            <h3>Solved Board</h3>
+            <span class="hud app-hl">BCA BGHCD</span>
+          </div>
+          <div class="board" id="board-solved" role="img" aria-label="Solved Sokoban board"></div>
+          <div class="board-legend">
+            <span><i class="swatch wall"></i>wall</span>
+            <span><i class="swatch tile"></i>tile</span>
+            <span><i class="swatch crate"></i>crate</span>
+            <span><i class="swatch player"></i>player</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">WASD · 127-Move Solution (Note: 'r' resets level, use wasd)</span>
+          <button class="copy-btn" type="button" data-copy-text="wdwsaaasaawwdwwddsddwddsdsdsaaaaaaddwwddaaaaswwaassdaassddwddsdwdddwwaaaaaswwaassdsdddwsaawwddwdddsssaaawwaassdsdwwwddaassdddww">Copy Route</button>
+        </div>
+        <pre>wdwsaaasaawwdwwddsddwddsdsdsaaaaaaddwwddaaaaswwaassdaassddwddsdwdddwwaaaaaswwaassdsdddwsaawwddwdddsssaaawwaassdsdwwwddaassdddww</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Recovered Code</p>
+          <p class="hud faint rhs">Verified · SideQuest 02 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">SideQuest 02 · Box Office Solved</p>
+          <h3>The reel wakes <span class="app-hl">up</span>.</h3>
+          <p>
+            With crates A–D placed on letter tiles in ascending left-to-right order, the top row reads <code>BCA BGHCD</code>. Turning the gap into a hyphen matches the required <code>ABC-DEFGH</code> format.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>MP4 Free Atom</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ELF64 Patched</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Code Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Code · SQ2</p>
+          <code class="flag-val">BCA-BGHCD</code>
+          <button class="btn copy-flag" type="button" data-flag="BCA-BGHCD">Copy Code</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Solved Board · Top Row</p>
+            <p class="acard-q">Raw tile sequence after pushing crates A–D into ascending left-to-right order.</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">BCA BGHCD</span>
+            <button class="copy-btn" type="button" data-copy-text="BCA BGHCD">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Final Submission · ABC-DEFGH</p>
+            <p class="acard-q">Formatted answer for the TryHackMe SQ2: Box Office room.</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">BCA-BGHCD</span>
+            <button class="copy-btn" type="button" data-copy-text="BCA-BGHCD">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Sidequests 2026 — SQ2: Box Office Writeup</p>
+      <p class="hud faint"><a href="aocsidequest2026.html">&larr; Sidequests 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.querySelector('.theme-btn');
+  var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  function isDark() { return root.dataset.theme === 'dark' || (!root.dataset.theme && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); }
+  function renderTheme() { if (themeBtn) themeBtn.innerHTML = isDark() ? sun : moon; }
+  renderTheme();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('rc-theme', next); } catch (e) {}
+      renderTheme();
+    });
+  }
+
+  var menuBtn = document.getElementById('menuBtn');
+  var mmenu = document.getElementById('mmenu');
+  if (menuBtn && mmenu) {
+    menuBtn.addEventListener('click', function () {
+      var open = !mmenu.classList.contains('open');
+      mmenu.classList.toggle('open', open);
+      mmenu.hidden = !open;
+      menuBtn.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mmenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        mmenu.classList.remove('open');
+        mmenu.hidden = true;
+        menuBtn.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  function copyText(text, btn, labelEl, doneLabel) {
+    function flash() {
+      if (labelEl) {
+        var orig = labelEl.textContent;
+        labelEl.textContent = doneLabel || 'Copied!';
+        setTimeout(function () { labelEl.textContent = orig; }, 1600);
+      } else if (btn) {
+        var origBtn = btn.textContent;
+        btn.textContent = doneLabel || 'Copied!';
+        setTimeout(function () { btn.textContent = origBtn; }, 1600);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash, function () { fallbackCopy(text); flash(); });
+    } else {
+      fallbackCopy(text); flash();
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll('.copy-flag').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.dataset.flag || 'BCA-BGHCD';
+      var sp = btn.querySelector('span');
+      copyText(val, btn, sp, 'Copied!');
+    });
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(btn.dataset.copyText || '', btn, null, 'Copied');
+    });
+  });
+
+  var copyRoomBtn = document.getElementById('copyRoomBtn');
+  var copyRoomLabel = document.getElementById('copyRoomLabel');
+  if (copyRoomBtn) {
+    copyRoomBtn.addEventListener('click', function () {
+      copyText('https://tryhackme.com/room/sq2-box-office-4npjbgdt', copyRoomBtn, copyRoomLabel, 'Copied!');
+    });
+  }
+
+  var boards = {
+    initial: [
+      '############',
+      '############',
+      '##BCD#FGHIJ#',
+      '#  #      ##',
+      '# b c#d##a #',
+      '# #        #',
+      '#   #@ #####',
+      '############'
+    ].join('\n'),
+    solved: [
+      '############',
+      '############',
+      '##BCa bGHcd#',
+      '#  #     @##',
+      '#    # ##  #',
+      '# #        #',
+      '#   #  #####',
+      '############'
+    ].join('\n')
+  };
+
+  function renderBoard(el, text) {
+    if (!el) return;
+    var rows = text.trim().split('\n');
+    var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+    el.style.gridTemplateColumns = 'repeat(' + cols + ', var(--cell))';
+    el.innerHTML = '';
+    rows.forEach(function (row) {
+      for (var x = 0; x < cols; x++) {
+        var ch = row[x] || ' ';
+        var cell = document.createElement('div');
+        cell.className = 'cell';
+        if (ch === '#') cell.classList.add('wall');
+        else if (ch === ' ') cell.classList.add('empty');
+        else if (ch === '@') { cell.classList.add('player'); cell.textContent = '@'; }
+        else if (/[a-d]/.test(ch)) { cell.classList.add('crate'); cell.textContent = ch.toUpperCase(); cell.title = 'Crate ' + ch.toUpperCase(); }
+        else if (/[A-Z]/.test(ch)) { cell.classList.add('tile'); cell.textContent = ch; cell.title = 'Tile ' + ch; }
+        el.appendChild(cell);
+      }
+    });
+  }
+  renderBoard(document.getElementById('board-initial'), boards.initial);
+  renderBoard(document.getElementById('board-solved'), boards.solved);
+
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
