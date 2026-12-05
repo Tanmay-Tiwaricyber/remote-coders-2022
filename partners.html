@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Remote Coders" />
-  <title>Remote Coders</title>
-  <meta name="description" content="Remote Coders — Security research, programming notes, and TryHackMe walkthroughs." />
+  <title>Remote Coders — Partners</title>
+  <meta name="description" content="Remote Coders partner communities — Cyber Martial, Hack Devs, and Network Slutter — collaborating on practical security and open knowledge." />
   <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
@@ -16,6 +16,64 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="CSS/rc-design.css" />
+  <style>
+    /* Partner directory page */
+    .status-line{display:inline-flex;align-items:center;gap:8px}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--app)}
+
+    .partner-lead{margin-top:16px;max-width:620px;font-size:17px;line-height:1.65;color:var(--muted)}
+
+    .partner-list{display:grid;gap:1px;background:var(--line)}
+    .partner-row{
+      display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px 20px;
+      align-items:center;background:var(--bg);padding:20px;color:inherit;text-decoration:none;
+      transition:background-color .15s;
+    }
+    @media(min-width:640px){
+      .partner-row{grid-template-columns:104px minmax(0,1fr);gap:24px;padding:24px 40px}
+    }
+    @media(min-width:900px){
+      .partner-row{grid-template-columns:120px minmax(0,1fr) auto;gap:32px;padding:32px 40px}
+    }
+    .partner-row:hover{background:var(--bg-sunken)}
+    .partner-row:focus-visible{outline-offset:-3px}
+
+    .partner-logo{
+      width:84px;height:84px;border:1px solid var(--line);background:var(--bg-sunken);
+      overflow:hidden;transition:border-color .15s;
+    }
+    @media(min-width:640px){.partner-logo{width:104px;height:104px}}
+    @media(min-width:900px){.partner-logo{width:120px;height:120px}}
+    .partner-logo img{width:100%;height:100%;object-fit:contain}
+    .partner-logo.is-light{background:#fff}
+    .partner-logo.is-dark{background:#050506}
+    .partner-row:hover .partner-logo{border-color:var(--line-strong)}
+
+    .partner-copy{min-width:0}
+    .partner-copy h3{
+      margin-top:8px;font-family:var(--font-display);font-weight:500;font-size:25px;
+      line-height:1.1;letter-spacing:-.025em;color:var(--ink-strong);
+    }
+    @media(min-width:768px){.partner-copy h3{font-size:28px}}
+    .partner-meta{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.6}
+    .partner-meta span{color:var(--faint)}
+
+    .partner-domain{
+      grid-column:2;margin-top:14px;display:inline-flex;align-items:center;gap:8px;
+      color:var(--app-ink);white-space:nowrap;max-width:100%;overflow:hidden;
+      text-overflow:ellipsis;transition:color .15s;
+    }
+    .partner-domain svg{width:14px;height:14px;flex:none;transition:transform .15s}
+    @media(min-width:900px){
+      .partner-domain{grid-column:3;grid-row:1;margin-top:0;justify-self:end}
+    }
+    .partner-row:hover .partner-domain{color:var(--ink)}
+    .partner-row:hover .partner-domain svg{transform:translate(2px,-2px)}
+
+    .action-panel .btn:hover{opacity:.85}
+    .action-sub{margin-top:14px;font-size:13px;color:color-mix(in srgb,var(--invert-fg) 72%,transparent)}
+    .action-sub a{color:inherit}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -62,14 +120,15 @@
   </div>
 
   <main id="main">
+    <!-- 01 PARTNERS HERO -->
     <section id="top">
       <span class="section-rule" aria-hidden="true"></span>
       <div class="frame">
         <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
         <div class="eyebrow">
           <div class="eyebrow-in">
-            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Remote Coders</p>
-            <p class="hud faint rhs">Remote Coders</p>
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Partners</p>
+            <p class="hud faint rhs">Remote Coders · Alliance Network</p>
           </div>
         </div>
 
@@ -93,56 +152,124 @@
               <span class="app-wordmark">Remote<span>Coders</span></span>
             </div>
           </div>
-          <h1 data-reveal>Remote Coders</h1>
-          
+          <h1 data-reveal>Partners in <span class="app-hl">practice</span>.</h1>
+          <p class="hero-sub" data-reveal>
+            Remote Coders collaborates with independent communities that share one focus: practical security, clearly documented and openly shared.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="contact us.html">Become a Partner</a>
+              <a class="btn btn-outline" href="blogs.html">Browse Articles</a>
+              <a class="btn btn-outline" href="about us.html">About Us</a>
+            </div>
+            <p class="hud faint status-line"><span class="status-dot" aria-hidden="true"></span> 3 Partner Communities · Open Knowledge Network</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PARTNER DIRECTORY -->
+    <section id="directory">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Partner Directory</p>
+            <p class="hud faint rhs">Independent Communities</p>
+          </div>
         </div>
 
-        <div class="article-wrap">
-          <div class="prose">
-<div>
-    <div>
-      <div>
-          <img src="res/cybermaartial.jpg" />
-      </div>
-      <div>
-          <h2>cyber maartial <br />
-              <span>Owner - Ajax Walter <br />
-                  Founder Of Cyber Martial <br />
-                  <a href="https://linktr.ee/TechnicalGuys">https://linktr.ee/TechnicalGuys</a></span>
-          </h2>
-      </div>
-  </div>    
-                 <div>
-      <div>
-          <img src="res/hack devs.jpg" />
-      </div>
-      <div>
-          <h2>Hack Devs<br />
-              <span>Owner - MG Hacker <br />
-                  Founder Of Hack Devs <br />
-                  <a href="https://hack-devs.netlify.app">https://hack-devs.netlify.app</a>
-              </span>
-          </h2>
-      </div>
-  </div>  
-           
-                <div>
-    <div>
-        <img src="res/Network Slutter.jpg" />
-    </div>
-    <div>
-        <h2>Network Slutter<br />
-            <span>Owner - OffShake <br />
-                Founder Of Network Slutter <br />
-                <a href="https://telegram.me/netslutter">https://telegram.me/netslutter</a>
+        <div class="sec-head">
+          <h2 data-reveal>Communities we <span class="app-hl">build</span> with.</h2>
+          <p class="partner-lead" data-reveal>Independent teams building practical security knowledge alongside Remote Coders.</p>
+        </div>
+
+        <div class="showcase-bar" style="border-top:1px solid var(--line)">
+          <p class="hud faint">Partner Directory</p>
+          <p class="hud faint">03 Communities</p>
+        </div>
+
+        <div class="partner-list">
+          <a class="partner-row" href="https://linktr.ee/TechnicalGuys" target="_blank" rel="noopener noreferrer" aria-label="Visit Cyber Martial on Linktree (opens in a new tab)" data-reveal>
+            <div class="partner-logo is-light">
+              <img src="res/cybermaartial.jpg" alt="Cyber Martial logo" width="640" height="640" loading="lazy" />
+            </div>
+            <div class="partner-copy">
+              <p class="hud faint"><span aria-hidden="true">01 · </span>Community Partner</p>
+              <h3>Cyber Martial</h3>
+              <p class="partner-meta">Owner — Ajax Walter<br />Founder of Cyber Martial</p>
+            </div>
+            <span class="partner-domain hud">
+              linktr.ee/TechnicalGuys
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </span>
-        </h2>
-    </div>
-</div> 
-     
-  
-  
-</div>
+          </a>
+
+          <a class="partner-row" href="https://hack-devs.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Visit Hack Devs website (opens in a new tab)" data-reveal>
+            <div class="partner-logo is-dark">
+              <img src="res/hack devs.jpg" alt="Hack Devs logo" width="1080" height="965" loading="lazy" />
+            </div>
+            <div class="partner-copy">
+              <p class="hud faint"><span aria-hidden="true">02 · </span>Community Partner</p>
+              <h3>Hack Devs</h3>
+              <p class="partner-meta">Owner — MG Hacker<br />Founder of Hack Devs</p>
+            </div>
+            <span class="partner-domain hud">
+              hack-devs.netlify.app
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+
+          <a class="partner-row" href="https://telegram.me/netslutter" target="_blank" rel="noopener noreferrer" aria-label="Visit Network Slutter on Telegram (opens in a new tab)" data-reveal>
+            <div class="partner-logo is-dark">
+              <img src="res/Network Slutter.jpg" alt="Network Slutter logo" width="579" height="579" loading="lazy" />
+            </div>
+            <div class="partner-copy">
+              <p class="hud faint"><span aria-hidden="true">03 · </span>Community Partner</p>
+              <h3>Network Slutter</h3>
+              <p class="partner-meta">Owner — OffShake<br />Founder of Network Slutter</p>
+            </div>
+            <span class="partner-domain hud">
+              telegram.me/netslutter
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PARTNER CTA -->
+    <section id="join">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Get Involved</p>
+            <p class="hud faint rhs">Partner With Remote Coders</p>
+          </div>
+        </div>
+
+        <div class="split-cta">
+          <div class="split-panel" data-reveal>
+            <p class="hud app-hl">Why We Partner</p>
+            <h2>Good work gets <span class="app-hl">better</span> when it&rsquo;s shared.</h2>
+            <p>
+              We look for communities that treat security as a craft: curious about the details, generous with knowledge, and serious about doing the work properly.
+            </p>
+            <ul class="check-row hud">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Shared Values</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Open Knowledge</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cross-Community Work</li>
+            </ul>
+          </div>
+          <div class="action-panel" data-reveal>
+            <p class="hud">Partner With Us</p>
+            <h3>Bring your community into the network.</h3>
+            <a class="btn" href="contact us.html">Start a Conversation</a>
+            <p class="action-sub">Or explore our <a href="blogs.html">articles</a> and <a href="tryhackme.html">walkthroughs</a>.</p>
           </div>
         </div>
       </div>

