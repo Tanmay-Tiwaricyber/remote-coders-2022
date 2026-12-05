@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="MG Hacker" />
+  <title>WebEnum — Remote Coders Download Center</title>
+  <meta name="description" content="WebEnum by MG Hacker — Website enumeration script for automating Nmap and Gobuster scans." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="../res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/rc-design.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="../Download Center.html"><span>Download Center</span></a></li>
+            <li><a class="navlink" href="#overview"><span>Overview</span></a></li>
+            <li><a class="navlink" href="#install"><span>Install</span></a></li>
+            <li class="sep"><a class="navlink" href="../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="https://github.com/Tanmay-Tiwaricyber/WebEnum" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="../index.html">Home</a>
+      <a class="mlink" href="../Download Center.html"><span class="chip">Download Center</span></a>
+      <a class="mlink" href="#overview">Overview</a>
+      <a class="mlink" href="#install">Install</a>
+      <a class="mlink" href="../tryhackme.html">THM Walkthroughs</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="https://github.com/Tanmay-Tiwaricyber/WebEnum" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Download Center · Tool</p>
+            <p class="hud faint rhs">Shell / Bash · Web Enumeration</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="WebEnum ASCII Logo">__        __   _     _____                       
+\ \      / /__| |__ | ____|_ __  _   _ _ __ ___  
+ \ \ /\ / / _ \ '_ \|  _| | '_ \| | | | '_ ` _ \ 
+  \ V  V /  __/ |_) | |___| | | | |_| | | | | | |
+   \_/\_/ \___|_.__/|_____|_| |_|\__,_|_| |_| |_|</pre>
+            <div class="app-name-row">
+              <span class="num-pill">TOOL</span>
+              <span class="app-wordmark">Web<span>Enum</span></span>
+            </div>
+          </div>
+
+          <h1 data-reveal>Web<span class="app-hl">Enum</span></h1>
+          <p class="hero-sub" data-reveal>
+            Website enumeration script for getting details of Nmap and Gobuster scans — just pass the target IP or website URL.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="https://github.com/Tanmay-Tiwaricyber/WebEnum/archive/refs/heads/main.zip" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                Download ZIP
+              </a>
+              <a class="btn btn-outline" href="https://github.com/Tanmay-Tiwaricyber/WebEnum" target="_blank" rel="noopener">View on GitHub ↗</a>
+              <a class="btn btn-outline" href="../Download Center.html">&larr; Download Center</a>
+            </div>
+            <p class="hud faint">Developer: MG Hacker &middot; Repo: Tanmay-Tiwaricyber/WebEnum &middot; Language: Shell (Bash)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 OVERVIEW & METADATA -->
+    <section id="overview">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Project Details</p>
+            <p class="hud faint rhs">Metadata &amp; Stack</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Developer</span><span class="hud faint">01</span></div>
+            <h3>MG Hacker</h3>
+            <p>Created by <strong>MG Hacker</strong> and hosted at <a href="https://github.com/Tanmay-Tiwaricyber/WebEnum" target="_blank" rel="noopener"><code>Tanmay-Tiwaricyber/WebEnum</code></a>.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Languages</span><span class="hud faint">02</span></div>
+            <h3>Shell (Bash)</h3>
+            <p>100% <strong>Shell</strong> script automating <code>nmap</code> and <code>gobuster</code> recon workflows without memorizing long CLI flags.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Scope</span><span class="hud faint">03</span></div>
+            <h3>Web Recon</h3>
+            <p>Designed for authorized CTF labs, TryHackMe boxes, and web enumeration practice where you pass a target IP or URL.</p>
+          </div>
+        </div>
+
+        <div class="walk-grid">
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Nmap Scan</span><span class="hud faint">Port &amp; Service Discovery</span></div>
+            <h3>Automated Nmap Recon</h3>
+            <p>
+              Runs Nmap against the supplied target IP or host to uncover open ports, running services, and version banners without needing to type flags manually each time.
+            </p>
+          </article>
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Gobuster Scan</span><span class="hud faint">Directory Brute-Forcing</span></div>
+            <h3>Automated Gobuster Enumeration</h3>
+            <p>
+              Launches Gobuster against the target web URL to discover hidden directories, endpoints, and files alongside your Nmap results.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 INSTALLATION & USAGE -->
+    <section id="install">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Setup &amp; Troubleshooting</p>
+            <p class="hud faint rhs">Quick Start</p>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 data-reveal>Clone, install, and <span class="app-hl">enumerate</span>.</h2>
+        </div>
+
+        <div class="codeblock">
+          <div class="codebar">
+            <span class="hud faint">Terminal · Install &amp; Run WebEnum</span>
+            <button class="copy-btn" type="button" data-copy-val="git clone https://github.com/Tanmay-Tiwaricyber/WebEnum.git &amp;&amp; cd WebEnum &amp;&amp; chmod +x * &amp;&amp; ./install.sh">Copy Commands</button>
+          </div>
+          <pre><span class="prompt">$</span> git clone https://github.com/Tanmay-Tiwaricyber/WebEnum.git
+<span class="prompt">$</span> cd WebEnum
+<span class="prompt">$</span> chmod +x *
+<span class="prompt">$</span> ./install.sh</pre>
+        </div>
+
+        <div class="codeblock">
+          <div class="codebar">
+            <span class="hud faint">Troubleshooting · Fix Windows CRLF Line Endings</span>
+            <button class="copy-btn" type="button" data-copy-val="sed -i -e 's/\r$//' WebEnum.sh &amp;&amp; ./WebEnum.sh">Copy Fix</button>
+          </div>
+          <pre><span class="cmt"># If you hit a /bin/bash^M or syntax error from CRLF line endings:</span>
+<span class="prompt">$</span> sed -i -e 's/\r$//' WebEnum.sh
+<span class="prompt">$</span> ./WebEnum.sh</pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>WebEnum.sh</code></td>
+                <td>Main Bash enumeration script running Nmap and Gobuster scans.</td>
+              </tr>
+              <tr>
+                <td><code>install.sh</code></td>
+                <td>Installer script preparing dependencies and permissions.</td>
+              </tr>
+              <tr>
+                <td><code>README.md</code></td>
+                <td>Tutorial, credits (MG Hacker), and CRLF troubleshooting guide.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-cta">
+          <div class="split-panel">
+            <p class="hud app-hl">Authorized Testing Only</p>
+            <h3>Use only on <span class="app-hl">scoped</span> targets.</h3>
+            <p>
+              Run WebEnum only against lab environments, CTF machines, or systems where you have explicit written permission to perform port and directory scanning.
+            </p>
+          </div>
+          <div class="flag-box">
+            <p class="hud">Source Repository</p>
+            <code class="flag-val">Tanmay-Tiwaricyber/WebEnum</code>
+            <a class="btn" href="https://github.com/Tanmay-Tiwaricyber/WebEnum/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download Source ZIP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="../Download Center.html">Download Center</a></li>
+            <li><a href="../blogs.html">Blogs</a></li>
+            <li><a href="../tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="../about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">WebEnum</h3>
+          <ul>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber/WebEnum" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber/WebEnum/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint"><a href="../Download Center.html">&larr; Back to Download Center</a></p>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../js/rc-ui.js"></script>
+</body>
+</html>

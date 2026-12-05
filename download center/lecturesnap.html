@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Silent Programmer (Tanmay Tiwari)" />
+  <title>LectureSnap ULTRA — Remote Coders Download Center</title>
+  <meta name="description" content="LectureSnap ULTRA by Silent Programmer — Turn any lecture into structured, downloadable notes automatically using HTML5, CSS3, and JavaScript." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="../res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/rc-design.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="../Download Center.html"><span>Download Center</span></a></li>
+            <li><a class="navlink" href="#overview"><span>Overview</span></a></li>
+            <li><a class="navlink" href="#install"><span>Usage</span></a></li>
+            <li class="sep"><a class="navlink" href="../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="https://github.com/Tanmay-Tiwaricyber/LectureSnap" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="../index.html">Home</a>
+      <a class="mlink" href="../Download Center.html"><span class="chip">Download Center</span></a>
+      <a class="mlink" href="#overview">Overview</a>
+      <a class="mlink" href="#install">Usage</a>
+      <a class="mlink" href="../tryhackme.html">THM Walkthroughs</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="https://github.com/Tanmay-Tiwaricyber/LectureSnap" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Download Center · Tool</p>
+            <p class="hud faint rhs">HTML / CSS / JS · MIT License</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="LectureSnap ULTRA ASCII Logo"> _              _                   ____                    
+| |    ___  ___| |_ _   _ _ __ ___ / ___| _ __   __ _ _ __  
+| |   / _ \/ __| __| | | | '__/ _ \\___ \| '_ \ / _` | '_ \ 
+| |__|  __/ (__| |_| |_| | | |  __/ ___) | | | | (_| | |_) |
+|_____\___|\___|\__|\__,_|_|  \___||____/|_| |_|\__,_| .__/ 
+                                                     |_|    </pre>
+            <div class="app-name-row">
+              <span class="num-pill">ULTRA</span>
+              <span class="app-wordmark">Lecture<span>Snap</span></span>
+            </div>
+          </div>
+
+          <h1 data-reveal>Lecture<span class="app-hl">Snap</span> ULTRA</h1>
+          <p class="hero-sub" data-reveal>
+            Turn any lecture into structured, downloadable notes automatically. Browser-based screen capture, smart frame filtering, and multi-format export.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="https://github.com/Tanmay-Tiwaricyber/LectureSnap/archive/refs/heads/main.zip" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                Download ZIP
+              </a>
+              <a class="btn btn-outline" href="https://github.com/Tanmay-Tiwaricyber/LectureSnap" target="_blank" rel="noopener">View on GitHub ↗</a>
+              <a class="btn btn-outline" href="../Download Center.html">&larr; Download Center</a>
+            </div>
+            <p class="hud faint">Developer: Silent Programmer &middot; Languages: HTML, CSS, JavaScript &middot; License: MIT</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 OVERVIEW & METADATA -->
+    <section id="overview">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Project Details</p>
+            <p class="hud faint rhs">Workflow &amp; Stack</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Developer</span><span class="hud faint">01</span></div>
+            <h3>Silent Programmer</h3>
+            <p>Built by <strong>Silent Programmer</strong> (<a href="https://github.com/Tanmay-Tiwaricyber" target="_blank" rel="noopener"><code>@Tanmay-Tiwaricyber</code></a>) for students learning from online lectures.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Languages</span><span class="hud faint">02</span></div>
+            <h3>HTML · CSS · JS</h3>
+            <p>Zero-backend browser app powered by <strong>HTML5, CSS3, Vanilla JavaScript</strong>, Screen Capture API (<code>getDisplayMedia</code>), Canvas API, JSZip, and jsPDF.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">License &amp; Exports</span><span class="hud faint">03</span></div>
+            <h3>MIT · 6 Formats</h3>
+            <p>Export organized notes as <strong>PDF</strong> (1/2/4 per page), <strong>PPTX</strong>, <strong>ZIP</strong>, <strong>HTML gallery</strong>, <strong>Markdown</strong>, or QR share.</p>
+          </div>
+        </div>
+
+        <div class="walk-grid">
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Capture &amp; Filter</span><span class="hud faint">Smart Engine</span></div>
+            <h3>Dedup &amp; Blur Detection</h3>
+            <p>
+              Captures user-shared screen frames at 3–60s intervals (or manually), automatically skips duplicate or blurry frames, scores importance, and organizes everything into a searchable timeline with chapters.
+            </p>
+          </article>
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Edit &amp; OCR</span><span class="hud faint">Built-In Tools</span></div>
+            <h3>Annotations &amp; Text Extraction</h3>
+            <p>
+              Includes an annotation editor (draw, text, highlight, blur, crop, adjustments), frame comparison mode, per-screenshot notes, and OCR text extraction to make captured slides searchable.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 INSTALLATION & SHORTCUTS -->
+    <section id="install">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Setup &amp; Shortcuts</p>
+            <p class="hud faint rhs">Single-File App</p>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 data-reveal>Open in your <span class="app-hl">browser</span> and start capturing.</h2>
+        </div>
+
+        <div class="codeblock">
+          <div class="codebar">
+            <span class="hud faint">Terminal · Clone &amp; Launch</span>
+            <button class="copy-btn" type="button" data-copy-val="git clone https://github.com/Tanmay-Tiwaricyber/LectureSnap.git &amp;&amp; cd LectureSnap">Copy Command</button>
+          </div>
+          <pre><span class="prompt">$</span> git clone https://github.com/Tanmay-Tiwaricyber/LectureSnap.git
+<span class="prompt">$</span> cd LectureSnap
+<span class="cmt"># Open lecturesnap-ultra.html directly in any modern desktop browser</span></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Shortcut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Space</code></td>
+                <td>Capture screenshot manually</td>
+              </tr>
+              <tr>
+                <td><code>P</code></td>
+                <td>Pause or resume interval capture</td>
+              </tr>
+              <tr>
+                <td><code>ESC</code></td>
+                <td>Stop screen capture</td>
+              </tr>
+              <tr>
+                <td><code>E</code></td>
+                <td>Open annotation editor</td>
+              </tr>
+              <tr>
+                <td><code>C</code></td>
+                <td>Compare frames side-by-side</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-cta">
+          <div class="split-panel">
+            <p class="hud app-hl">Privacy-First Design</p>
+            <h3>User-shared screen <span class="app-hl">only</span>.</h3>
+            <p>
+              LectureSnap ULTRA does not download or scrape videos. It runs locally in your browser and only captures screen content you explicitly choose to share.
+            </p>
+          </div>
+          <div class="flag-box">
+            <p class="hud">Source Repository</p>
+            <code class="flag-val">Tanmay-Tiwaricyber/LectureSnap</code>
+            <a class="btn" href="https://github.com/Tanmay-Tiwaricyber/LectureSnap/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download Source ZIP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="../Download Center.html">Download Center</a></li>
+            <li><a href="../blogs.html">Blogs</a></li>
+            <li><a href="../tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="../about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">LectureSnap ULTRA</h3>
+          <ul>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber/LectureSnap" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber/LectureSnap/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint"><a href="../Download Center.html">&larr; Back to Download Center</a></p>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../js/rc-ui.js"></script>
+</body>
+</html>

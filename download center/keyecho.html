@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Tanmay Tiwari (Tanmay-Tiwaricyber)" />
+  <title>KeyEcho — Remote Coders Download Center</title>
+  <meta name="description" content="KeyEcho by Tanmay Tiwari — A lightweight Python project for exploring keyboard event handling, input logging, and automation in a safe, local environment." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="../res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../CSS/rc-design.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="../Download Center.html"><span>Download Center</span></a></li>
+            <li><a class="navlink" href="#overview"><span>Overview</span></a></li>
+            <li><a class="navlink" href="#install"><span>Install</span></a></li>
+            <li class="sep"><a class="navlink" href="../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="https://github.com/Tanmay-Tiwaricyber/KeyEcho" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="../index.html">Home</a>
+      <a class="mlink" href="../Download Center.html"><span class="chip">Download Center</span></a>
+      <a class="mlink" href="#overview">Overview</a>
+      <a class="mlink" href="#install">Install</a>
+      <a class="mlink" href="../tryhackme.html">THM Walkthroughs</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="https://github.com/Tanmay-Tiwaricyber/KeyEcho" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Download Center · Tool</p>
+            <p class="hud faint rhs">Python 3.10+ · MIT License</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="KeyEcho ASCII Logo"> _  __          ______      _
+| |/ /___ _   _| ____| ___ | |__   ___
+| ' // _ \ | | |  _|  / __|| '_ \ / _ \
+| . \  __/ |_| | |___| (__ | | | | (_) |
+|_|\_\___|\__, |_____|\___||_| |_|\___/
+          |___/</pre>
+            <div class="app-name-row">
+              <span class="num-pill">TOOL</span>
+              <span class="app-wordmark">Key<span>Echo</span></span>
+            </div>
+          </div>
+
+          <h1 data-reveal>Key<span class="app-hl">Echo</span></h1>
+          <p class="hero-sub" data-reveal>
+            A lightweight Python project for exploring keyboard event handling, input logging, and automation in a safe, local environment.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="https://github.com/Tanmay-Tiwaricyber/KeyEcho/archive/refs/heads/main.zip" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                Download ZIP
+              </a>
+              <a class="btn btn-outline" href="https://github.com/Tanmay-Tiwaricyber/KeyEcho" target="_blank" rel="noopener">View on GitHub ↗</a>
+              <a class="btn btn-outline" href="../Download Center.html">&larr; Download Center</a>
+            </div>
+            <p class="hud faint">Developer: Tanmay Tiwari (Tanmay-Tiwaricyber) &middot; Language: Python &middot; License: MIT</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 OVERVIEW & METADATA -->
+    <section id="overview">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Project Details</p>
+            <p class="hud faint rhs">Metadata &amp; Stack</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Developer</span><span class="hud faint">01</span></div>
+            <h3>Tanmay Tiwari</h3>
+            <p>Maintained by <strong>Tanmay Tiwari</strong> (<a href="https://github.com/Tanmay-Tiwaricyber" target="_blank" rel="noopener"><code>@Tanmay-Tiwaricyber</code></a>) for developers, students, and cybersecurity learners.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">Languages</span><span class="hud faint">02</span></div>
+            <h3>Python 3.10+</h3>
+            <p>100% pure <strong>Python</strong> implementation focused on OS input APIs, event-driven listeners, and local automation workflows.</p>
+          </div>
+          <div class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">License &amp; Scope</span><span class="hud faint">03</span></div>
+            <h3>MIT · Educational</h3>
+            <p>Released under the <strong>MIT License</strong> for authorized local testing, accessibility tooling, debugging, and lab education.</p>
+          </div>
+        </div>
+
+        <div class="walk-grid">
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Capabilities</span><span class="hud faint">Features</span></div>
+            <h3>What KeyEcho Does</h3>
+            <p>
+              Provides real-time keyboard event monitoring in a clean, beginner-friendly Python codebase. Lightweight and easy to extend, it demonstrates how event listeners and OS input APIs work without heavy dependencies.
+            </p>
+          </article>
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Use Cases</span><span class="hud faint">Authorized Labs</span></div>
+            <h3>Where to Use It</h3>
+            <p>
+              Ideal for learning event-driven Python programming, prototyping local automation or accessibility utilities, debugging key events, and studying input handling inside isolated cybersecurity lab environments.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 INSTALLATION & USAGE -->
+    <section id="install">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Setup &amp; Structure</p>
+            <p class="hud faint rhs">Quick Start</p>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 data-reveal>Clone, install, and <span class="app-hl">run</span> locally.</h2>
+        </div>
+
+        <div class="codeblock">
+          <div class="codebar">
+            <span class="hud faint">Terminal · Clone &amp; Run KeyEcho</span>
+            <button class="copy-btn" type="button" data-copy-val="git clone https://github.com/Tanmay-Tiwaricyber/KeyEcho.git &amp;&amp; cd KeyEcho &amp;&amp; pip install -r requirements.txt &amp;&amp; python keyecho.py">Copy Commands</button>
+          </div>
+          <pre><span class="prompt">$</span> git clone https://github.com/Tanmay-Tiwaricyber/KeyEcho.git
+<span class="prompt">$</span> cd KeyEcho
+<span class="prompt">$</span> pip install -r requirements.txt
+<span class="prompt">$</span> python keyecho.py</pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>keyecho.py</code></td>
+                <td>Main Python entry point for keyboard event listening and local output.</td>
+              </tr>
+              <tr>
+                <td><code>requirements.txt</code></td>
+                <td>Python package dependencies required to run KeyEcho.</td>
+              </tr>
+              <tr>
+                <td><code>LICENSE</code></td>
+                <td>MIT License governing permitted use, modification, and distribution.</td>
+              </tr>
+              <tr>
+                <td><code>README.md</code></td>
+                <td>Project documentation, roadmap, and responsible-use disclaimer.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-cta">
+          <div class="split-panel">
+            <p class="hud app-hl">Responsible Use Notice</p>
+            <h3>Authorized systems <span class="app-hl">only</span>.</h3>
+            <p>
+              KeyEcho is intended solely for educational, research, debugging, accessibility, and automation purposes on systems you own or are explicitly authorized to test. Never use input logging tools without informed consent.
+            </p>
+          </div>
+          <div class="flag-box">
+            <p class="hud">Source Repository</p>
+            <code class="flag-val">Tanmay-Tiwaricyber/KeyEcho</code>
+            <a class="btn" href="https://github.com/Tanmay-Tiwaricyber/KeyEcho/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download Source ZIP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="../Download Center.html">Download Center</a></li>
+            <li><a href="../blogs.html">Blogs</a></li>
+            <li><a href="../tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="../about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">KeyEcho</h3>
+          <ul>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber/KeyEcho" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber" target="_blank" rel="noopener">Developer: Tanmay Tiwari</a></li>
+            <li><a href="https://github.com/Tanmay-Tiwaricyber/KeyEcho/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download ZIP</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint"><a href="../Download Center.html">&larr; Back to Download Center</a></p>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
