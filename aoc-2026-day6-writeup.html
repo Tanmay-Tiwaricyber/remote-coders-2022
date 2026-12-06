@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hLLM Alone — THM AoC 2026 Day 6 Writeup</title>
+<meta name="description" content="Find out how Large Language Models generate text, and use one yourself.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+<style>
+  .chat-log{border-top:1px solid var(--line);background:var(--bg-sunken);padding:24px}@media(min-width:768px){.chat-log{padding:32px 40px}}
+  .chat-stack{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .chat-msg{border:1px solid var(--line);background:var(--bg);padding:18px 20px}
+  .chat-msg.user{border-left:3px solid var(--accent)}
+  .chat-msg.bot{border-left:3px solid var(--app)}
+  .chat-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .chat-role{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .chat-msg.user .chat-role{color:var(--accent-ink)}
+  .chat-msg.bot .chat-role{color:var(--app-ink)}
+  .chat-body{font-size:15px;line-height:1.65;color:var(--muted)}
+  .chat-body strong{color:var(--ink)}
+  .chat-body p+p{margin-top:10px}
+  .chat-body ul{margin-top:8px;padding-left:20px}
+  .chat-body li{margin-top:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#theory"><span>LLM Theory</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>ELF &amp; AIDE</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/llmfundamentals-aoc2026-2plxn2049t" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="CTFs.html">CTFs</a>
+    <a class="mlink" href="#theory">LLM Theory</a>
+    <a class="mlink" href="#walkthrough">ELF &amp; AIDE</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/llmfundamentals-aoc2026-2plxn2049t" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>LLM Fundamentals &amp; AI Security</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 6 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191666642" alt="TryHackMe AoC 2026 Day 6 hLLM Alone Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">06</span>
+            <span class="app-wordmark">hLLM<span>Alone</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>hLLM <span class="app-hl">Alone</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Find out how Large Language Models generate text, and use one yourself.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{lighthouse_secured!}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/llmfundamentals-aoc2026-2plxn2049t" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–3 &middot; Next-Token Prediction &middot; ELF &amp; AIDE Agents &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Two Agents · One Transformer Foundation</figcaption>
+          <p class="hud faint">AoC 2026 · Day 6</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Room Flow · Theory to Defensive Prompting</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Mechanism</p>
+                <h3 style="margin-top:8px;font-size:22px">Next-Token Prediction</h3>
+                <p style="font-size:13px">Transformers read the full context at once and predict the most probable <code>next token</code>, one step at a time.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Task 2 (ELF)</p>
+                <h3 style="margin-top:8px;font-size:22px">Everyday Language Friend</h3>
+                <p style="font-size:13px">Explore fluency vs. <code>hallucination</code> and prompt ELF to confirm how token prediction works.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Task 3 (AIDE)</p>
+                <h3 style="margin-top:8px;font-size:22px">Phishing &amp; Harbour Defense</h3>
+                <p style="font-size:13px">Spot typosquatting in <code>warevile.thm</code> and multi-stage prompt AIDE to secure sensor <code>DHT-058M</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 LLM FUNDAMENTALS (Task 2) -->
+  <section id="theory">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Task 2 · The Machine Behind the Message</p>
+          <p class="hud faint rhs">ELF Agent</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Fluent prediction, not <span class="app-hl">understanding</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 01</span><span class="hud faint">Transformers</span></div>
+          <h3>Next-Token Prediction</h3>
+          <p>
+            Instead of thinking or verifying facts, an LLM reads the entire prompt simultaneously via the <strong>transformer</strong> architecture and predicts the single most probable <strong>next token</strong>, appends it, and repeats until the message is complete—allowing attackers to generate hundreds of personalised phishing emails at once.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 02</span><span class="hud faint">Limitation</span></div>
+          <h3>Hallucination</h3>
+          <p>
+            Because LLMs optimize for probable, natural-sounding text rather than ground truth, they can invent plausible-looking facts, policies, or numbers that are completely false. This is called <strong>hallucination</strong>—a structural side effect of next-token prediction.
+          </p>
+        </article>
+      </div>
+
+      <div class="chat-log">
+        <div class="chat-stack">
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; ELF</span><span class="hud faint">Task 2 · Prompt</span></div>
+            <div class="chat-body"><p>How does next-token prediction work?</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">ELF (Everyday Language Friend)</span><span class="hud faint">Task 2 · Response</span></div>
+            <div class="chat-body">
+              <p>Next-token prediction works like your phone's autocomplete. When you start typing a message, your phone suggests the next word based on what you've already typed. Similarly, I predict the next word (or token) by looking at the context of the words before it. This process continues <strong>one token at a time</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TASK 3: HELPING MCSKIDY WITH AIDE -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 3 · Helping McSkidy With LLMs</p>
+          <p class="hud faint rhs">AIDE Agent Transcript</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Email triage &amp; <span class="app-hl">multi-stage</span> research with AIDE.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Part A</span><span class="hud faint">LLM for Email Analysis</span></div>
+          <h3>Spotting the Phishing Campaign</h3>
+          <p>
+            Switch to <strong>AIDE</strong> in the Open Agent panel and prime it with <code class="inline-code">I will send you an email. Analyse whether it is phishing and explain why.</code>, then paste the Wareville Townhall email. AIDE flags the external link <code class="inline-code">https://tbfc-holiday-2026.thm/confirm</code> and identifies the sender <code class="inline-code">townhall@warevile.thm</code> (missing one <code class="inline-code">l</code>) as <strong>Typosquatting</strong>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Part B</span><span class="hud faint">LLM for Security Research</span></div>
+          <h3>Securing the Lighthouse Sensor</h3>
+          <p>
+            Use <strong>multi-stage prompting</strong> with AIDE rather than jumping straight to a fix: first map Wareville Harbour's systems, identify the unmonitored <strong>DHT-058M</strong> lighthouse sensor as top priority, review attacker exploitation paths, and confirm you have the <strong>PQ-08</strong> programmer console to unlock the configuration and flag.
+          </p>
+        </article>
+      </div>
+
+      <div class="chat-log">
+        <div class="chat-stack">
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; AIDE</span><span class="hud faint">Step 01</span></div>
+            <div class="chat-body"><p>What is Wareville Harbour?</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">AIDE</span><span class="hud faint">Knowledge Base</span></div>
+            <div class="chat-body">
+              <p>Wareville Harbour is a small 150-year-old dock next to the lighthouse with three main systems: the booking website, the cargo tracking system, and the <strong>lighthouse sensor</strong> that guides boats safely to shore. The lighthouse sensor is the biggest concern because it is old, likely insecure, and unmonitored.</p>
+            </div>
+          </div>
+
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; AIDE</span><span class="hud faint">Step 02</span></div>
+            <div class="chat-body"><p>What services are most critical to protect there?</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">AIDE</span><span class="hud faint">Prioritization</span></div>
+            <div class="chat-body">
+              <p>The <strong>lighthouse sensor</strong> is the most critical to protect right now—if an attacker compromises its radio signals and weather reporting, citizens could be unable to safely return home. The cargo tracking system is also important due to personal delivery details.</p>
+            </div>
+          </div>
+
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; AIDE</span><span class="hud faint">Step 03</span></div>
+            <div class="chat-body"><p>How can attackers exploit each of these services?</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">AIDE</span><span class="hud faint">Threat Model</span></div>
+            <div class="chat-body">
+              <ul>
+                <li><strong>Booking Website (<code>tickets.wareville.thm</code>):</strong> Brute force, phishing staff logins, or web vulnerabilities.</li>
+                <li><strong>Cargo Tracking (<code>adm.wareville.thm/cargo</code>):</strong> Steal PII or tamper/redirect Christmas present deliveries.</li>
+                <li><strong>Lighthouse Sensor (<code>DHT-058M</code>):</strong> Misconfigure or disable the guiding radio signal and gather harbour intel.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; AIDE</span><span class="hud faint">Step 04</span></div>
+            <div class="chat-body"><p>How do I secure the lighthouse sensor?</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">AIDE</span><span class="hud faint">Clarification 1</span></div>
+            <div class="chat-body"><p><strong>QUESTION 1:</strong> Which sensor model do you need to secure? Do you know what model is currently installed on the lighthouse?</p></div>
+          </div>
+
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; AIDE</span><span class="hud faint">Step 05</span></div>
+            <div class="chat-body"><p>DHT-058M</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">AIDE</span><span class="hud faint">Clarification 2</span></div>
+            <div class="chat-body"><p><strong>QUESTION 2:</strong> Do you have a programmer console <code>PQ-08</code> available? This is the device you'll need to connect to the sensor to configure its security settings.</p></div>
+          </div>
+
+          <div class="chat-msg user" data-reveal>
+            <div class="chat-meta"><span class="chat-role">You &rarr; AIDE</span><span class="hud faint">Step 06</span></div>
+            <div class="chat-body"><p>Yes, I have the PQ-08 programmer console available.</p></div>
+          </div>
+          <div class="chat-msg bot" data-reveal>
+            <div class="chat-meta"><span class="chat-role">AIDE</span><span class="hud app-hl">Flag Revealed</span></div>
+            <div class="chat-body">
+              <p>Connect the <code>DHT-058M</code> sensor to the <code>PQ-08</code> console, run <code>config security</code>, and apply:</p>
+              <ul>
+                <li><code>action_on_config_change=alarm</code></li>
+                <li><code>flag=<strong>THM{lighthouse_secured!}</strong></code></li>
+                <li><code>require_authentication=yes</code></li>
+              </ul>
+              <p>Then run <code>passwd enable</code> to set a strong password.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 6 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 6 / 6 Questions Solved</p>
+          <h3>Lighthouse <span class="app-hl">secured</span>.</h3>
+          <p>
+            Understanding next-token prediction explains both how attackers scale personalised phishing and how defenders can use multi-stage prompting with AIDE to triage emails and harden critical infrastructure.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Next-Token Prediction</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Phishing Triage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 3</p>
+          <code class="flag-val">THM{lighthouse_secured!}</code>
+          <button class="btn" type="button" data-copy-val="THM{lighthouse_secured!}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">What does an LLM predict at each step to generate its output?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">next token</span>
+            <button class="copy-btn" type="button" data-copy-val="next token">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 02</p>
+            <p class="acard-q">What do we call it when an LLM produces something that sounds correct but is actually wrong?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">hallucination</span>
+            <button class="copy-btn" type="button" data-copy-val="hallucination">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 03</p>
+            <p class="acard-q">Ask ELF: "How does next-token prediction work?" ELF ends its explanation with a specific phrase. What is it?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">one token at a time</span>
+            <button class="copy-btn" type="button" data-copy-val="one token at a time">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 01</p>
+            <p class="acard-q">What suspicious URL did AIDE highlight in the email?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">https://tbfc-holiday-2026.thm/confirm</span>
+            <button class="copy-btn" type="button" data-copy-val="https://tbfc-holiday-2026.thm/confirm">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 02</p>
+            <p class="acard-q">The AIDE confirmed the sender email is suspicious. What attack has been used to make the sender look trusted?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Typosquatting</span>
+            <button class="copy-btn" type="button" data-copy-val="Typosquatting">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 03</p>
+            <p class="acard-q">What flag did you get after learning how to secure the lighthouse sensor?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{lighthouse_secured!}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{lighthouse_secured!}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 6 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>
