@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home (Page) Alone — THM AoC 2026 Day 7 Writeup</title>
+<meta name="description" content="Learn how the web works and meet new AoC characters along the way.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#pillars"><span>HTML · CSS · JS</span></a></li>
+          <li><a class="navlink" href="#http"><span>DNS &amp; HTTP</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="CTFs.html">CTFs</a>
+    <a class="mlink" href="#pillars">HTML · CSS · JS</a>
+    <a class="mlink" href="#http">DNS &amp; HTTP</a>
+    <a class="mlink" href="#answers"><span class="chip">Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Web Basics &amp; HTTP</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 7 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191685845" alt="TryHackMe AoC 2026 Day 7 Home (Page) Alone Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">07</span>
+            <span class="app-wordmark">Home<span>(Page)Alone</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Home <span class="app-hl">(Page)</span> Alone.</h1>
+        <p class="hero-sub" data-reveal>
+          Learn how the web works and meet new AoC characters along the way.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#pillars">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <a class="btn btn-outline" href="#answers">View Answers</a>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/webbasics-aoc2026-hap1rzb4an" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–3 &middot; HTML, CSS &amp; JavaScript &middot; DNS &amp; HTTP &middot; GET Bandits</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">tbfc-holiday-2026.thm/confirm · Anatomy of the Phishing Page</figcaption>
+          <p class="hud faint">AoC 2026 · Day 7</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Three Layers · From Markup to Network</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Structure &amp; Style</p>
+                <h3 style="margin-top:8px;font-size:22px">HTML, CSS &amp; JS</h3>
+                <p style="font-size:13px"><code>HTML</code> builds the form, <code>CSS</code> styles it (<code>#fdf6e3</code> background), and <code>JavaScript</code> adds interactivity.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · DNS Lookup</p>
+                <h3 style="margin-top:8px;font-size:22px">10.10.87.42</h3>
+                <p style="font-size:13px">DNS resolves <code>tbfc-holiday-2026.thm</code> into IP <code>10.10.87.42</code> before any HTTP traffic flows.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · HTTP Exchange</p>
+                <h3 style="margin-top:8px;font-size:22px">GET / POST · 200 OK</h3>
+                <p style="font-size:13px">Browser sends <code>User-Agent: Mozilla/5.0</code> on <code>GET /confirm</code> and receives <code>HTTP/1.1 200 OK</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 TASK 2: HOW A WEB PAGE IS MADE -->
+  <section id="pillars">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Task 2 · How a Web Page Is Made</p>
+          <p class="hud faint rhs">The Code Tab</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Three pillars inside <span class="app-hl">View Site</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Pillar 01</span><span class="hud faint">Structure</span></div>
+          <h3>HTML (HyperText Markup Language)</h3>
+          <p>
+            Defines the page structure with tags like <code class="inline-code">&lt;h1&gt;</code>, <code class="inline-code">&lt;p&gt;</code>, and <code class="inline-code">&lt;form method="POST" action="/submit"&gt;</code>. In Tab 2 (<em>The Code</em>), lines 28–29 reveal the red flag: <code class="inline-code">&lt;input type="password" /&gt;</code> asking employees for their system password.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Pillar 02 &amp; 03</span><span class="hud faint">Style &amp; Interactivity</span></div>
+          <h3>CSS &amp; JavaScript</h3>
+          <p>
+            <strong>CSS</strong> styles the page via rules in <code class="inline-code">&lt;style&gt;</code>—line 7 sets <code class="inline-code">body { background: #fdf6e3; ... }</code> to mimic a warm HR portal. <strong>JavaScript</strong> adds animations, pop-ups, and dynamic interactivity to modern web apps.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Tab 2 · TBFC Holiday Gift Portal (&lt;style&gt; &amp; &lt;form&gt;)</span>
+          <button class="copy-btn" type="button" data-copy-val="#fdf6e3">Copy Hex</button>
+        </div>
+        <pre>&lt;style&gt;
+  body   { background: <span class="prompt">#fdf6e3</span>; font-family: Arial; ... }
+  h1     { color: #1a4731; }
+  button { background: #c9a84c; color: #1a4731; }
+&lt;/style&gt;
+...
+&lt;form method="POST" action="/submit"&gt;
+  &lt;label&gt;For account verification, please enter your password&lt;/label&gt;
+  &lt;input type="password" /&gt;
+  &lt;button type="submit"&gt;Claim My Gift -&gt;&lt;/button&gt;
+&lt;/form&gt;</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TASK 3: GET BANDITS & HTTP -->
+  <section id="http">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 3 · GET Bandits and Their Site</p>
+          <p class="hud faint rhs">The Request Tab</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>DNS resolution to <span class="app-hl">HTTP</span> requests.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">DNS Resolution</span></div>
+          <h3>Finding 10.10.87.42</h3>
+          <p>
+            Before any HTML arrives, DNS translates <code class="inline-code">tbfc-holiday-2026.thm</code> into the server IP address <code class="inline-code">10.10.87.42</code>. Over HTTPS, the same HTTP messages travel encrypted so third parties cannot spy on the traffic.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">Methods, Headers &amp; Status</span></div>
+          <h3>Inspecting The Request Tab</h3>
+          <p>
+            Loading the page triggers a <code class="inline-code">GET /confirm HTTP/1.1</code> request with <code class="inline-code">User-Agent: Mozilla/5.0</code>, and the server responds with status code <code class="inline-code">200</code> (<code class="inline-code">200 OK</code>) and the HTML body. Clicking <em>Claim My Gift</em> sends a <code class="inline-code">POST</code> with the stolen form data.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Tab 3 · HTTP Request &amp; Response</span>
+          <button class="copy-btn" type="button" data-copy-val="10.10.87.42">Copy IP</button>
+        </div>
+        <pre><span class="cmt"># Request (browser -&gt; 10.10.87.42)</span>
+GET /confirm HTTP/1.1
+Host: tbfc-holiday-2026.thm
+User-Agent: <span class="prompt">Mozilla/5.0</span>
+Accept: text/html
+
+<span class="cmt"># Response (server -&gt; browser)</span>
+HTTP/1.1 <span class="prompt">200</span> OK
+Content-Type: text/html
+Content-Length: 1842
+Set-Cookie: session=abc123; HttpOnly</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers</p>
+          <p class="hud faint rhs">Verified · Day 7 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 6 / 6 Questions Solved</p>
+          <h3>Phishing site <span class="app-hl">dissected</span>.</h3>
+          <p>
+            By inspecting the saved TBFC Holiday Gift Portal's HTML/CSS source and tracing the DNS + HTTP request/response flow, McSkidy linked the campaign to the GET Bandits.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>HTML / CSS / JS</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>DNS &amp; HTTP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>6 / 6 Solved</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Malicious Domain IP · Task 3</p>
+          <code class="flag-val">10.10.87.42</code>
+          <button class="btn" type="button" data-copy-val="10.10.87.42">Copy IP Address</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">What language defines the structure of web pages and uses tags like &lt;p&gt;?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">HTML</span>
+            <button class="copy-btn" type="button" data-copy-val="HTML">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 02</p>
+            <p class="acard-q">What is the hex value of the website's background (e.g., #abcdef)?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">#fdf6e3</span>
+            <button class="copy-btn" type="button" data-copy-val="#fdf6e3">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 03</p>
+            <p class="acard-q">What language can be used for web page animation and interactivity?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">JavaScript</span>
+            <button class="copy-btn" type="button" data-copy-val="JavaScript">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 01</p>
+            <p class="acard-q">What is the IP address of the malicious tbfc-holiday-2026.thm domain?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">10.10.87.42</span>
+            <button class="copy-btn" type="button" data-copy-val="10.10.87.42">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 02</p>
+            <p class="acard-q">What User-Agent header did the browser provide?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Mozilla/5.0</span>
+            <button class="copy-btn" type="button" data-copy-val="Mozilla/5.0">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 03</p>
+            <p class="acard-q">And what status code did the web server return?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">200</span>
+            <button class="copy-btn" type="button" data-copy-val="200">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 7 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>
