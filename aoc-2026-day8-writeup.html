@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind Every Door — THM AoC 2026 Day 8 Writeup</title>
+<meta name="description" content="Learn directory brute-forcing with Gobuster to take control of a website.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#concepts"><span>Concepts</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Gobuster</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/directorybruteforcing-aoc2026-x8fj2k4rqp" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="CTFs.html">CTFs</a>
+    <a class="mlink" href="#concepts">Concepts</a>
+    <a class="mlink" href="#walkthrough">Gobuster</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/directorybruteforcing-aoc2026-x8fj2k4rqp" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Directory Brute-Forcing</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 8 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/62a7685ca6e7ce005d3f3afe-1795502352863" alt="TryHackMe AoC 2026 Day 8 Behind Every Door Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">08</span>
+            <span class="app-wordmark">Behind<span>EveryDoor</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Behind Every <span class="app-hl">Door</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Learn directory brute-forcing with Gobuster to take control of a website.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{WEBSITE_HACKED001}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/directorybruteforcing-aoc2026-x8fj2k4rqp" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–3 &middot; Gobuster &middot; /admin &middot; config.env &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">The Wareville Gazette · Directory Enumeration Chain</figcaption>
+          <p class="hud faint">AoC 2026 · Day 8</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Three Steps · Hidden Door to Admin Dashboard</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Folders</p>
+                <h3 style="margin-top:8px;font-size:22px">gobuster dir &rarr; /admin</h3>
+                <p style="font-size:13px">Dictionary brute-forcing with <code>common.txt</code> reveals <code>/admin</code> (<code>Status: 301</code>).</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Config Files</p>
+                <h3 style="margin-top:8px;font-size:22px">-x env &rarr; /config.env</h3>
+                <p style="font-size:13px">Adding <code>-x env</code> exposes <code>/config.env</code> (<code>Status: 200</code>) containing <code>admin</code> / <code>Gazette2026!</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Access</p>
+                <h3 style="margin-top:8px;font-size:22px">CMS Dashboard Flag</h3>
+                <p style="font-size:13px">Log in at <code>/admin/</code> to capture <code>THM{WEBSITE_HACKED001}</code> before the GET Bandits.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 CONCEPTS (Task 2) -->
+  <section id="concepts">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Task 2 · What Is a Hidden Folder?</p>
+          <p class="hud faint rhs">Dictionary vs. Pure Brute-Force</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Doors without <span class="app-hl">signs</span> still open.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 01</span><span class="hud faint">Unlinked Paths</span></div>
+          <h3>Directory Brute-Forcing</h3>
+          <p>
+            Websites store pages and files in folders just like a filing cabinet. Leaving an admin panel or backup folder unlinked from the homepage does not lock it—<strong>directory brute-forcing</strong> tools automatically test thousands of common names per second to find those unlinked paths.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 02</span><span class="hud faint">Attack Strategy</span></div>
+          <h3>Dictionary vs. Pure Brute-Force</h3>
+          <p>
+            A <strong>dictionary attack</strong> (used by Gobuster with a wordlist) tries realistic, common names like <code class="inline-code">admin</code>, <code class="inline-code">login</code>, and <code class="inline-code">config</code> first—taking seconds. Pure brute-force tries every possible character combination sequentially, which is far slower.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 WALKTHROUGH (Task 3) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 3 · Brute-Forcing the Wareville Gazette</p>
+          <p class="hud faint rhs">Gobuster &amp; config.env</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Finding <span class="app-hl">/admin</span> and the leaked <span class="app-hl">.env</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">Directory Scan</span></div>
+          <h3>Discovering /admin</h3>
+          <p>
+            Running <code class="inline-code">gobuster dir</code> with <code class="inline-code">/usr/share/wordlists/dirb/common.txt</code> against the Gazette site flags <code class="inline-code">/admin</code> with HTTP status <code class="inline-code">301</code> (redirect to <code class="inline-code">/admin/</code>), revealing the hidden CMS login page.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">-x env Flag</span></div>
+          <h3>Exposing config.env &amp; Logging In</h3>
+          <p>
+            Adding <code class="inline-code">-x env</code> instructs Gobuster to append <code class="inline-code">.env</code> to each wordlist entry, uncovering <code class="inline-code">/config.env</code> (<code class="inline-code">Status: 200</code>). Reading it reveals <code class="inline-code">CMS_USERNAME=admin</code> and <code class="inline-code">CMS_PASSWORD=Gazette2026!</code>, unlocking the CMS dashboard and flag.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Terminal · Gobuster &amp; config.env</span>
+          <button class="copy-btn" type="button" data-copy-val="gobuster dir -u http://10.48.169.249 -w /usr/share/wordlists/dirb/common.txt -x env">Copy Command</button>
+        </div>
+        <pre><span class="cmt"># 1. Find hidden directories</span>
+<span class="prompt">$</span> gobuster dir -u http://10.48.169.249 -w /usr/share/wordlists/dirb/common.txt
+/admin                (Status: 301) [Size: 314] [--&gt; http://10.48.169.249/admin/]
+
+<span class="cmt"># 2. Search for exposed .env configuration files</span>
+<span class="prompt">$</span> gobuster dir -u http://10.48.169.249 -w /usr/share/wordlists/dirb/common.txt -x env
+/config.env           (Status: 200) [Size: 76]
+
+<span class="cmt"># 3. Read the leaked credentials</span>
+<span class="prompt">$</span> curl -s http://10.48.169.249/config.env
+APP_NAME=Wareville Gazette CMS
+CMS_USERNAME=admin
+CMS_PASSWORD=Gazette2026!</pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status Code</th>
+              <th>Meaning in Gobuster</th>
+              <th>Finding on Gazette</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>200</code></td>
+              <td>OK — Page or file exists and is directly readable.</td>
+              <td><code>/config.env</code>, <code>/index.html</code></td>
+            </tr>
+            <tr>
+              <td><code>301</code></td>
+              <td>Moved Permanently — Folder exists and redirects (worth visiting).</td>
+              <td><code>/admin</code> &rarr; <code>/admin/</code></td>
+            </tr>
+            <tr>
+              <td><code>403</code></td>
+              <td>Forbidden — Path exists on server, but access is blocked.</td>
+              <td><code>/.htaccess</code>, <code>/server-status</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 8 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 4 / 4 Questions Solved</p>
+          <h3>Gazette CMS <span class="app-hl">secured</span>.</h3>
+          <p>
+            Never treat unlinked URLs as access control: enforce authentication on admin panels, remove exposed <code>.env</code> files from web roots, and monitor for rapid directory brute-force scans.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gobuster Dir Scan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Exposed .env</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 3</p>
+          <code class="flag-val">THM{WEBSITE_HACKED001}</code>
+          <button class="btn" type="button" data-copy-val="THM{WEBSITE_HACKED001}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">What do we call it when a tool automatically tries thousands of possible folder or file names on a website to find ones the developer didn't link publicly?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">directory brute-forcing</span>
+            <button class="copy-btn" type="button" data-copy-val="directory brute-forcing">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 01</p>
+            <p class="acard-q">What is the path of the hidden admin panel that Gobuster discovered?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">/admin</span>
+            <button class="copy-btn" type="button" data-copy-val="/admin">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 02</p>
+            <p class="acard-q">What is the admin password disclosed in the config.env file?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">Gazette2026!</span>
+            <button class="copy-btn" type="button" data-copy-val="Gazette2026!">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 3 · Question 03</p>
+            <p class="acard-q">What is the flag value after logging in to the admin panel's dashboard?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{WEBSITE_HACKED001}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{WEBSITE_HACKED001}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 8 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>
