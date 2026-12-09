@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Remote Coders — Roadmaps</title>
+  <meta name="description" content="Structured, interactive learning roadmaps for cybersecurity, offensive and defensive security, and systems engineering by Remote Coders." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <style>
+    .rm-thumb{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:var(--bg-sunken);margin-bottom:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px}
+    .rm-thumb svg{width:100%;height:100%;max-height:140px}
+    .rm-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+    .rm-pill{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--line);color:var(--muted);background:var(--bg-raised)}
+    .rm-pill.accent{border-color:var(--app);color:var(--app-ink)}
+    .rm-progress-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .rm-progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .rm-progress-bar{height:4px;background:var(--bg-sunken);border:1px solid var(--line);overflow:hidden}
+    .rm-progress-fill{height:100%;background:var(--app);width:0%;transition:width .35s ease}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="cybersecurity-roadmap.html">Cybersecurity Roadmap</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="cybersecurity-roadmap.html">Cybersecurity Roadmap</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>ROADMAPS</p>
+            <p class="hud faint rhs">Interactive Skill Trees &amp; Learning Tracks</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
+\    /  \   /   /   \  
+;   :    \ |   :     : 
+|   | .\ : .   |  ;. / 
+.   : |: | .   ; /--`  
+|   |  \ : ;   | ;     
+|   : .  / |   : |     
+;   | |  \ .   | '___  
+|   | ;\  \'   ; : .'| 
+:   ' | \.''   | '/  : 
+:   : :-'  |   :    /  
+|   |.'     \   \ .'   
+`---'        `---`     </pre>
+            <div class="app-name-row">
+              <span class="num-pill">RC</span>
+              <span class="app-wordmark">Remote<span>Coders</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>SKILL <span class="app-hl">ROADMAPS</span></h1>
+          <p class="hero-sub" data-reveal>60+ interactive role-based and skill-based learning paths with progress tracking, curated resources, and hands-on lab checklists.</p>
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="cybersecurity-roadmap.html">Launch Cybersecurity Expert Roadmap</a>
+              <a class="btn btn-outline" href="tryhackme.html">Practice on THM</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-in">
+            <input id="search" class="search-input" type="search" placeholder="Search roadmaps, domains, or skills..." aria-label="Search roadmaps, domains, or skills..." />
+            <div class="tag-bar" role="toolbar" aria-label="Filter by tag">
+              <button class="tag-btn" type="button" data-tag="cybersecurity">#cybersecurity</button>
+              <button class="tag-btn" type="button" data-tag="ai">#ai-ml</button>
+              <button class="tag-btn" type="button" data-tag="backend">#backend</button>
+              <button class="tag-btn" type="button" data-tag="frontend">#frontend</button>
+              <button class="tag-btn" type="button" data-tag="devops">#devops</button>
+              <button class="tag-btn" type="button" data-tag="python">#python</button>
+              <button class="tag-btn" type="button" data-tag="c-language">#c-language</button>
+              <button class="tag-btn" type="button" data-tag="databases">#databases</button>
+              <button class="tag-btn" type="button" data-tag="cs">#cs</button>
+              <button class="tag-btn" type="button" data-tag="mobile">#mobile</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" id="roadmapGrid">
+          <a class="gcard" href="cybersecurity-roadmap.html" data-filter-card data-tags="cybersecurity red-team blue-team cloud interactive networking linux cryptography" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M160 18V132" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M160 44H74V72" stroke="#12a58a" stroke-width="2"/>
+                  <path d="M160 44H246V72" stroke="#2d81ff" stroke-width="2"/>
+                  <path d="M160 96H74V116" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <path d="M160 96H246V116" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <rect x="108" y="10" width="104" height="24" fill="var(--bg)" stroke="#12a58a" stroke-width="2"/>
+                  <text x="160" y="26" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">FOUNDATIONS</text>
+                  <rect x="26" y="64" width="96" height="24" fill="var(--bg)" stroke="#12a58a" stroke-width="1.5"/>
+                  <text x="74" y="80" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9">RED TEAM</text>
+                  <rect x="198" y="64" width="96" height="24" fill="var(--bg)" stroke="#2d81ff" stroke-width="1.5"/>
+                  <text x="246" y="80" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9">BLUE TEAM</text>
+                  <rect x="114" y="114" width="92" height="24" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+                  <text x="160" y="130" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9">CLOUD &amp; GRC</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Featured Track • 8 Phases</span>
+                <span class="hud faint">01</span>
+              </div>
+              <h3>Cybersecurity Expert Roadmap</h3>
+              <p>Fundamental IT, OS &amp; virtualization, networking, security skills, cryptography, IR &amp; attack types, cloud, programming, CTFs &amp; certs.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">26 Topics</span>
+                <span class="rm-pill">Beginner &rarr; Expert</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="cybersec-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="cybersec-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="devops-roadmap.html" data-filter-card data-tags="devops cloud kubernetes docker terraform ci-cd linux interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M40 75H280" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 4"/>
+                  <rect x="26" y="54" width="68" height="42" fill="var(--bg)" stroke="#12a58a" stroke-width="1.5"/>
+                  <text x="60" y="79" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">CI / CD</text>
+                  <rect x="126" y="54" width="68" height="42" fill="var(--bg)" stroke="#2d81ff" stroke-width="1.5"/>
+                  <text x="160" y="79" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">K8S / IAC</text>
+                  <rect x="226" y="54" width="68" height="42" fill="var(--bg)" stroke="#a855f7" stroke-width="1.5"/>
+                  <text x="260" y="79" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">SRE / OBS</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Infrastructure • 6 Phases</span>
+                <span class="hud faint">02</span>
+              </div>
+              <h3>DevOps Engineer Roadmap</h3>
+              <p>Linux systems, networking, Docker, Kubernetes, CI/CD pipelines, Terraform IaC, AWS/GCP, and observability.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">15 Topics</span>
+                <span class="rm-pill">Cloud &amp; SRE</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="devops-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="devops-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="full-stack-roadmap.html" data-filter-card data-tags="full-stack web frontend backend react typescript nodejs postgresql interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="34" y="24" width="252" height="28" fill="var(--bg)" stroke="#12a58a" stroke-width="1.5"/>
+                  <text x="160" y="42" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">UI / REACT / TYPESCRIPT</text>
+                  <rect x="34" y="62" width="252" height="28" fill="var(--bg)" stroke="#2d81ff" stroke-width="1.5"/>
+                  <text x="160" y="80" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">API / NODE / AUTH</text>
+                  <rect x="34" y="100" width="252" height="28" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+                  <text x="160" y="118" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">POSTGRES / REDIS / CLOUD</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Web Engineering • 5 Phases</span>
+                <span class="hud faint">03</span>
+              </div>
+              <h3>Full Stack Developer Roadmap</h3>
+              <p>HTML/CSS/JS, TypeScript, React &amp; Next.js, REST/GraphQL APIs, PostgreSQL, Redis, testing, and deployment.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">13 Topics</span>
+                <span class="rm-pill">End-to-End</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="fullstack-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="fullstack-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="python-roadmap.html" data-filter-card data-tags="python backend fastapi django automation scripting data interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="44" y="26" width="232" height="98" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <text x="64" y="56" fill="#12a58a" font-family="Geist Mono, monospace" font-size="11" font-weight="700">&gt;&gt;&gt; import asyncio, fastapi</text>
+                  <text x="64" y="80" fill="currentColor" font-family="Geist Mono, monospace" font-size="10">def build_skill_tree() -&gt; None:</text>
+                  <text x="64" y="102" fill="#2d81ff" font-family="Geist Mono, monospace" font-size="10">    return "Typed &amp; Tested"</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Language Track • 8 Phases</span>
+                <span class="hud faint">04</span>
+              </div>
+              <h3>Python Developer Roadmap</h3>
+              <p>Basics, DSA, modules/decorators, pip/uv/Poetry, OOP, sync &amp; async frameworks, concurrency, static typing, Ruff, and pytest.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">17 Topics</span>
+                <span class="rm-pill">Backend &amp; Automation</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="python-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="python-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="c-roadmap.html" data-filter-card data-tags="c-language systems pointers memory posix linux security interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="28" width="240" height="94" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <text x="58" y="58" fill="#12a58a" font-family="Geist Mono, monospace" font-size="10" font-weight="700">void *ptr = malloc(sizeof(node_t));</text>
+                  <text x="58" y="82" fill="currentColor" font-family="Geist Mono, monospace" font-size="10">/* Stack | Heap | POSIX | GDB */</text>
+                  <text x="58" y="104" fill="#2d81ff" font-family="Geist Mono, monospace" font-size="10">free(ptr); ptr = NULL;</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Systems Track • 3 Phases</span>
+                <span class="hud faint">05</span>
+              </div>
+              <h3>C Language &amp; Systems Roadmap</h3>
+              <p>Compilation pipeline, pointers, manual memory management, structs, POSIX syscalls, concurrency, and binary debugging.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">9 Topics</span>
+                <span class="rm-pill">Low-Level Systems</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="c-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="c-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="backend-roadmap.html" data-filter-card data-tags="backend api databases postgresql redis kafka interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="38" y="30" width="90" height="36" fill="var(--bg)" stroke="#12a58a" stroke-width="1.5"/>
+                  <text x="83" y="52" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">REST / gRPC</text>
+                  <path d="M128 48H192" stroke="#2d81ff" stroke-width="2"/>
+                  <rect x="192" y="30" width="90" height="36" fill="var(--bg)" stroke="#2d81ff" stroke-width="1.5"/>
+                  <text x="237" y="52" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">AUTH / CACHE</text>
+                  <rect x="88" y="88" width="144" height="34" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5"/>
+                  <text x="160" y="109" text-anchor="middle" fill="currentColor" font-family="Geist Mono, monospace" font-size="9" font-weight="700">POSTGRES / KAFKA</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Server Track • 4 Phases</span>
+                <span class="hud faint">06</span>
+              </div>
+              <h3>Backend Developer Roadmap</h3>
+              <p>APIs (REST/gRPC/GraphQL), relational &amp; NoSQL databases, OAuth2/JWT auth, Redis caching, queues, and scaling.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">9 Topics</span>
+                <span class="rm-pill">Distributed</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="backend-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="backend-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="machine-learning-roadmap.html" data-filter-card data-tags="ai ml machine-learning python pytorch data interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="70" cy="45" r="10" fill="var(--bg)" stroke="#12a58a" stroke-width="1.5"/>
+                  <circle cx="70" cy="105" r="10" fill="var(--bg)" stroke="#12a58a" stroke-width="1.5"/>
+                  <circle cx="160" cy="45" r="10" fill="var(--bg)" stroke="#2d81ff" stroke-width="1.5"/>
+                  <circle cx="160" cy="105" r="10" fill="var(--bg)" stroke="#2d81ff" stroke-width="1.5"/>
+                  <circle cx="250" cy="75" r="12" fill="var(--bg)" stroke="#a855f7" stroke-width="2"/>
+                  <path d="M80 45L150 45M80 45L150 105M80 105L150 45M80 105L150 105M170 45L238 75M170 105L238 75" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">AI Track • 9 Phases</span>
+                <span class="hud faint">07</span>
+              </div>
+              <h3>Machine Learning Roadmap</h3>
+              <p>Math foundations, Python, data cleaning, supervised/unsupervised/RL, model evaluation, CNNs/RNNs/Transformers, NLP, and XAI.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">28 Topics</span>
+                <span class="rm-pill">Beginner &rarr; Expert</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="ml-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="ml-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="prompt-engineering-roadmap.html" data-filter-card data-tags="ai prompt-engineering llm rag evals security interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="34" y="28" width="252" height="94" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <text x="52" y="56" fill="#12a58a" font-family="Geist Mono, monospace" font-size="10" font-weight="700">&lt;system&gt;JSON Schema + RAG&lt;/system&gt;</text>
+                  <text x="52" y="80" fill="currentColor" font-family="Geist Mono, monospace" font-size="10">Few-Shot -&gt; CoT -&gt; Tool Calls</text>
+                  <text x="52" y="104" fill="#2d81ff" font-family="Geist Mono, monospace" font-size="10">[EVAL] 98.4% Grounded &amp; Safe</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">AI Engineering • 3 Phases</span>
+                <span class="hud faint">08</span>
+              </div>
+              <h3>Prompt Engineering Roadmap</h3>
+              <p>Tokens, zero/few-shot patterns, JSON Schema outputs, RAG grounding, tool calling, evals, and prompt-injection defense.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">7 Topics</span>
+                <span class="rm-pill">LLMs &amp; Evals</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="pe-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="pe-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="codex-roadmap.html" data-filter-card data-tags="ai codex agents mcp devops interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="34" y="28" width="252" height="94" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <text x="52" y="56" fill="#12a58a" font-family="Geist Mono, monospace" font-size="10" font-weight="700">$ codex --sandbox workspace-write</text>
+                  <text x="52" y="80" fill="currentColor" font-family="Geist Mono, monospace" font-size="10">AGENTS.md + MCP + Test Loop</text>
+                  <text x="52" y="104" fill="#a855f7" font-family="Geist Mono, monospace" font-size="10">[PR] Verified Diff &amp; CI Pass</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud app-hl">Agentic Coding • 3 Phases</span>
+                <span class="hud faint">09</span>
+              </div>
+              <h3>Codex &amp; Coding Agents Roadmap</h3>
+              <p>CLI/cloud sandboxes, approval policies, AGENTS.md context engineering, MCP tools, test-driven delegation, and CI review.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill accent">Interactive Graph</span>
+                <span class="rm-pill">6 Topics</span>
+                <span class="rm-pill">AI Agents</span>
+              </div>
+              <div class="rm-progress-wrap">
+                <div class="rm-progress-head">
+                  <span class="hud faint">Your Progress</span>
+                  <span class="hud app-hl" id="codex-progress-text">0% Done</span>
+                </div>
+                <div class="rm-progress-bar">
+                  <div class="rm-progress-fill" id="codex-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+            <span class="hud gcard-link">Open Roadmap &rarr;</span>
+          </a>
+
+          <a class="gcard" href="tryhackme.html" data-filter-card data-tags="cybersecurity red-team blue-team" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="34" y="24" width="252" height="102" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+                  <line x1="34" y1="46" x2="286" y2="46" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                  <circle cx="48" cy="35" r="3" fill="#12a58a"/>
+                  <circle cx="60" cy="35" r="3" fill="#2d81ff"/>
+                  <text x="52" y="72" fill="currentColor" font-family="Geist Mono, monospace" font-size="10">$ nmap -sC -sV target</text>
+                  <text x="52" y="92" fill="#12a58a" font-family="Geist Mono, monospace" font-size="10">[+] 22/tcp open ssh</text>
+                  <text x="52" y="110" fill="#2d81ff" font-family="Geist Mono, monospace" font-size="10">[+] 80/tcp open http</text>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud faint">Hands-On Companion</span>
+                <span class="hud faint">06</span>
+              </div>
+              <h3>TryHackMe Lab Track</h3>
+              <p>Apply concepts from the Cybersecurity Roadmap in real-world rooms covering enumeration, exploitation, and Advent of Cyber.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill">Walkthroughs</span>
+                <span class="rm-pill">Practical Labs</span>
+              </div>
+            </div>
+            <span class="hud gcard-link">View Labs &rarr;</span>
+          </a>
+
+          <a class="gcard" href="contact us.html" data-filter-card data-tags="interactive" data-reveal>
+            <div>
+              <div class="rm-thumb" aria-hidden="true">
+                <svg viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="92" y="42" width="136" height="66" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <path d="M160 62V88M147 75H173" stroke="#12a58a" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="gcard-top">
+                <span class="hud faint">Community Request</span>
+                <span class="hud faint">07</span>
+              </div>
+              <h3>Request a Roadmap</h3>
+              <p>Want a dedicated roadmap for Reverse Engineering, Malware Analysis, DevSecOps, or Cloud Pentesting? Let us know.</p>
+              <div class="rm-badge-row">
+                <span class="rm-pill">Open Feedback</span>
+                <span class="rm-pill">Community</span>
+              </div>
+            </div>
+            <span class="hud gcard-link">Suggest Track &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/rc-roadmap-catalog.js"></script>
+  <script>
+    (function(){
+      var grid = document.getElementById('roadmapGrid');
+      var catalog = window.RC_ROADMAP_CATALOG || {};
+      var idx = 10;
+
+      Object.keys(catalog).forEach(function(slug){
+        var tr = catalog[slug];
+        var topicCount = 0;
+        tr.phases.forEach(function(p){ topicCount += p.nodes.length; });
+
+        var card = document.createElement('a');
+        card.className = 'gcard';
+        card.href = 'roadmap.html?track=' + encodeURIComponent(slug);
+        card.setAttribute('data-filter-card', '');
+        card.setAttribute('data-tags', (tr.tags || []).join(' ') + ' ' + (tr.category || '') + ' interactive');
+        card.setAttribute('data-reveal', '');
+
+        var numStr = (idx < 10 ? '0' : '') + idx;
+        idx++;
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="gcard-top">' +
+              '<span class="hud app-hl">' + tr.phases.length + ' Phases &bull; ' + topicCount + ' Topics</span>' +
+              '<span class="hud faint">' + numStr + '</span>' +
+            '</div>' +
+            '<h3>' + tr.title + ' Roadmap</h3>' +
+            '<p>' + tr.desc + '</p>' +
+            '<div class="rm-badge-row">' +
+              '<span class="rm-pill accent">Interactive Graph</span>' +
+              '<span class="rm-pill">' + tr.subtitle.split('·')[0].trim() + '</span>' +
+            '</div>' +
+            '<div class="rm-progress-wrap">' +
+              '<div class="rm-progress-head">' +
+                '<span class="hud faint">Your Progress</span>' +
+                '<span class="hud app-hl" id="cat-txt-' + slug + '">0% Done</span>' +
+              '</div>' +
+              '<div class="rm-progress-bar">' +
+                '<div class="rm-progress-fill" id="cat-fill-' + slug + '"></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="hud gcard-link">Open Roadmap &rarr;</span>';
+
+        grid.appendChild(card);
+      });
+
+      var tracks = [
+        { key: 'rc-cybersec-roadmap-v1', fallback: 26, txt: 'cybersec-progress-text', fill: 'cybersec-progress-fill' },
+        { key: 'rc-devops-roadmap-v1', fallback: 15, txt: 'devops-progress-text', fill: 'devops-progress-fill' },
+        { key: 'rc-fullstack-roadmap-v1', fallback: 13, txt: 'fullstack-progress-text', fill: 'fullstack-progress-fill' },
+        { key: 'rc-python-roadmap-v1', fallback: 17, txt: 'python-progress-text', fill: 'python-progress-fill' },
+        { key: 'rc-c-roadmap-v1', fallback: 9, txt: 'c-progress-text', fill: 'c-progress-fill' },
+        { key: 'rc-backend-roadmap-v1', fallback: 9, txt: 'backend-progress-text', fill: 'backend-progress-fill' },
+        { key: 'rc-ml-roadmap-v1', fallback: 28, txt: 'ml-progress-text', fill: 'ml-progress-fill' },
+        { key: 'rc-prompt-eng-roadmap-v1', fallback: 7, txt: 'pe-progress-text', fill: 'pe-progress-fill' },
+        { key: 'rc-codex-roadmap-v1', fallback: 6, txt: 'codex-progress-text', fill: 'codex-progress-fill' }
+      ];
+
+      Object.keys(catalog).forEach(function(slug){
+        var count = 0;
+        catalog[slug].phases.forEach(function(p){ count += p.nodes.length; });
+        tracks.push({ key: 'rc-' + slug + '-roadmap-v1', fallback: count, txt: 'cat-txt-' + slug, fill: 'cat-fill-' + slug });
+      });
+
+      tracks.forEach(function(tr){
+        try{
+          var raw = localStorage.getItem(tr.key);
+          if(!raw) return;
+          var state = JSON.parse(raw);
+          var total = state.total || tr.fallback;
+          var done = 0;
+          if(state.statuses){
+            Object.keys(state.statuses).forEach(function(k){
+              if(state.statuses[k] === 'done') done++;
+            });
+          }
+          var pct = total ? Math.round((done / total) * 100) : 0;
+          var txtEl = document.getElementById(tr.txt);
+          var fillEl = document.getElementById(tr.fill);
+          if(txtEl) txtEl.textContent = done + '/' + total + ' (' + pct + '%)';
+          if(fillEl) fillEl.style.width = pct + '%';
+        }catch(e){}
+      });
+    })();
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+</body>
+</html>

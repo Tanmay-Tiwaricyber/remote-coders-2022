@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Cybersecurity Expert Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive Cybersecurity Expert Roadmap covering CTFs, Certifications, Fundamental IT Skills, Operating Systems, Networking, Security Skills, IR &amp; Attack Types, Cloud Security, and Programming." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="tryhackme.html">Practice Labs</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="tryhackme.html">Practice Labs</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>CYBERSECURITY EXPERT</p>
+            <p class="hud faint rhs">IT Skills &middot; OS &middot; Networking &middot; Security &middot; Cloud &middot; Code</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Cybersecurity <span class="app-hl">Expert</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                Complete path covering CTFs &amp; Certifications, Fundamental IT Skills, Operating Systems &amp; Virtualization, Networking Knowledge, Security Skills &amp; Cryptography, Incident Response &amp; Attack Types, Cloud Security, and Programming Skills.
+              </p>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. Wireshark, OWASP, SIEM, Kerberos, Cloud)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed (Click &cir; to quick-toggle)</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-cybersec-roadmap-v1',
+      prerequisites: [
+        { title: 'Linux', url: 'roadmap.html?track=linux', reason: 'CLI & Permissions' },
+        { title: 'Python', url: 'python-roadmap.html', reason: 'Scripting & PoCs' },
+        { title: 'Computer Science', url: 'roadmap.html?track=computer-science', reason: 'OS & Networks' }
+      ],
+      phases: [
+        {
+          id: 'cs-p1',
+          num: '01',
+          title: 'Fundamental IT Skills',
+          subtitle: 'Start with hardware, wireless connections, troubleshooting, productivity suites, and networking basics.',
+          nodes: [
+            {
+              id: 'cs-hw-ts',
+              title: 'Hardware & OS-Independent Troubleshooting',
+              priority: 'core',
+              desc: 'Computer Hardware Components and OS-Independent Troubleshooting.',
+              overview: 'Understand physical system components (CPU, RAM, storage, NICs, BIOS/UEFI) and systematic troubleshooting methodologies.',
+              checklist: ['Computer Hardware Components', 'OS-Independent Troubleshooting', 'Basics of Computer Networking'],
+              tools: ['BIOS/UEFI', 'Hardware Diagnostics'],
+              resources: [
+                { type: 'Guide', label: 'Remote Coders CS Short Notes', url: 'blogs/cs_shortnotes.html' }
+              ]
+            },
+            {
+              id: 'cs-conn',
+              title: 'Connection Types & Their Function',
+              priority: 'core',
+              desc: 'NFC, WiFi, Bluetooth, and Infrared wireless technologies.',
+              overview: 'Know the range, security posture, and attack surface of common short-range and wireless connection standards.',
+              checklist: ['NFC', 'WiFi', 'Bluetooth', 'Infrared'],
+              tools: ['WiFi Analyzers', 'Bluetooth Tools'],
+              resources: [
+                { type: 'Lab', label: 'TryHackMe Walkthroughs', url: 'tryhackme.html' }
+              ]
+            },
+            {
+              id: 'cs-suites',
+              title: 'Understand Basics of Popular Suites',
+              priority: 'rec',
+              desc: 'MS Office Suite, iCloud, and Google Suite.',
+              overview: 'Enterprise environments and phishing/macro attacks heavily target productivity suites and cloud collaboration.',
+              checklist: ['MS Office Suite', 'iCloud', 'Google Suite'],
+              tools: ['Microsoft 365', 'Google Workspace'],
+              resources: [
+                { type: 'Guide', label: 'Remote Coders Blogs', url: 'blogs.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p2',
+          num: '02',
+          title: 'Operating Systems & Virtualization',
+          subtitle: 'Master Windows, Linux, and macOS administration alongside hypervisor lab environments.',
+          nodes: [
+            {
+              id: 'cs-os-platforms',
+              title: 'Windows, Linux & MacOS',
+              priority: 'core',
+              desc: 'Installation, versions, GUI/CLI navigation, permissions, CRUD, and commands.',
+              overview: 'Learn how each major OS manages users, file permissions, software packages, and system troubleshooting.',
+              checklist: ['Installation and Configuration', 'Different Versions and Differences', 'Navigating using GUI and CLI', 'Understand Permissions', 'Installing Software and Applications', 'Performing CRUD on Files', 'Troubleshooting & Common Commands'],
+              tools: ['Windows', 'Linux', 'MacOS', 'PowerShell', 'Bash'],
+              resources: [
+                { type: 'Roadmap', label: 'Linux Roadmap', url: 'roadmap.html?track=linux' }
+              ]
+            },
+            {
+              id: 'cs-virt-tech',
+              title: 'Virtualization Technologies & Basics',
+              priority: 'core',
+              desc: 'VMWare, VirtualBox, ESXi, Proxmox, Hypervisor, HostOS, GuestOS, and VM.',
+              overview: 'Build isolated security labs using Type-1 and Type-2 hypervisors with snapshots and segmented virtual networks.',
+              checklist: ['VMWare & VirtualBox', 'ESXi & Proxmox', 'Hypervisor', 'HostOS vs GuestOS & VM'],
+              tools: ['VMWare', 'VirtualBox', 'ESXi', 'Proxmox'],
+              resources: [
+                { type: 'Lab', label: 'TryHackMe Complete Beginner', url: 'tryhackme.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p3',
+          num: '03',
+          title: 'Networking Knowledge',
+          subtitle: 'Master OSI, IP/subnetting, topologies, protocols, troubleshooting tools, and authentication.',
+          nodes: [
+            {
+              id: 'cs-net-core',
+              title: 'OSI, Protocols, Ports, SSL/TLS & Storage',
+              priority: 'core',
+              desc: 'OSI Model, common protocols & ports, SSL/TLS basics, and NAS/SAN.',
+              overview: 'Understand packet encapsulation across the OSI model, well-known ports, encrypted transport, and networked storage.',
+              checklist: ['Understand the OSI Model', 'Common Protocols and their Uses', 'Common Ports and their Uses', 'SSL and TLS Basics', 'Basics of NAS and SAN'],
+              tools: ['Wireshark', 'OpenSSL'],
+              resources: [
+                { type: 'Docs', label: 'MDN HTTP & TLS Overview', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview' }
+              ]
+            },
+            {
+              id: 'cs-ip-subnet',
+              title: 'Subnetting & IP Terminology',
+              priority: 'core',
+              desc: 'Public vs Private IPs, localhost, loopback, CIDR, subnet mask, and default gateway.',
+              overview: 'Perform CIDR subnetting and distinguish routable public addresses from RFC 1918 private ranges.',
+              checklist: ['Basics of Subnetting', 'Public vs Private IP Addresses', 'localhost & loopback', 'CIDR & subnet mask', 'default gateway'],
+              tools: ['ipcalc', 'ip / ifconfig'],
+              resources: [
+                { type: 'Practice', label: 'Remote Coders CTF Writeups', url: 'CTFs.html' }
+              ]
+            },
+            {
+              id: 'cs-net-terms',
+              title: 'Network Terminology, Topologies & Protocols',
+              priority: 'core',
+              desc: 'VLAN, DMZ, ARP, DHCP, DNS, NAT, VPN, LAN/WAN/WLAN, Star/Ring/Mesh/Bus, SSH/RDP/FTP/HTTP.',
+              overview: 'Know how core network services (DHCP, DNS, NTP, IPAM) and topologies operate and where attackers target them.',
+              checklist: ['VLAN, DMZ, ARP, VM, DHCP, DNS, NAT, IP', 'Router, Switch, VPN, MAN, LAN, WAN, WLAN', 'Functions of DHCP, DNS, NTP, IPAM', 'Topologies: Star, Ring, Mesh, Bus', 'Protocols: SSH, RDP, FTP, SFTP, HTTP/HTTPS, SSL/TLS'],
+              tools: ['SSH', 'Wireshark', 'dig'],
+              resources: [
+                { type: 'Lab', label: 'TryHackMe Networking Rooms', url: 'tryhackme.html' }
+              ]
+            },
+            {
+              id: 'cs-net-tools',
+              title: 'Networking Troubleshooting Tools',
+              priority: 'core',
+              desc: 'ipconfig, ping, dig, netstat, route, nmap, tcpdump, arp, tracert, nslookup, iptables.',
+              overview: 'Use CLI utilities, packet sniffers, port scanners, and protocol analyzers to map networks and diagnose traffic.',
+              checklist: ['ipconfig, ping, dig, netstat, route', 'nmap, tcpdump, arp, tracert, nslookup, iptables', 'Packet Sniffers, Port Scanners & Protocol Analyzers'],
+              tools: ['nmap', 'tcpdump', 'Wireshark', 'iptables'],
+              resources: [
+                { type: 'Docs', label: 'Nmap Reference Guide', url: 'https://nmap.org/book/man.html' }
+              ]
+            },
+            {
+              id: 'cs-auth-methods',
+              title: 'Authentication Methodologies',
+              priority: 'core',
+              desc: 'Kerberos, RADIUS, LDAP, SSO, Certificates, and Local Auth.',
+              overview: 'Understand enterprise identity protocols and how ticket/token-based authentication works.',
+              checklist: ['Kerberos', 'RADIUS', 'LDAP', 'SSO', 'Certificates & Local Auth'],
+              tools: ['Active Directory', 'Keycloak'],
+              resources: [
+                { type: 'Docs', label: 'MIT Kerberos Documentation', url: 'https://web.mit.edu/kerberos/krb5-latest/doc/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p4',
+          num: '04',
+          title: 'Security Skills and Knowledge',
+          subtitle: 'Build core offensive, defensive, architectural, and risk-management security foundations.',
+          nodes: [
+            {
+              id: 'cs-sec-core',
+              title: 'Zero Trust, Risk, CIA Triad & Hardening',
+              priority: 'core',
+              desc: 'Zero Trust, Risk, Compliance/Auditors, Backups, Cyber Kill Chain, MFA/2FA, OS Hardening, IDS/IPS.',
+              overview: 'Master foundational security architecture: least privilege, isolation, defense-in-depth, and authentication vs authorization.',
+              checklist: ['Core Concepts of Zero Trust', 'Roles of Compliance and Auditors & Definition of Risk', 'Understand Backups and Resiliency', 'Cyber Kill Chain & MFA / 2FA', 'Operating System Hardening & Isolation', 'Basics of IDS/IPS, Honeypots & AuthN vs AuthZ'],
+              tools: ['Zero Trust', 'IDS/IPS'],
+              resources: [
+                { type: 'Docs', label: 'NIST Zero Trust Architecture', url: 'https://csrc.nist.gov/publications/detail/sp/800-207/final' }
+              ]
+            },
+            {
+              id: 'cs-sec-ops',
+              title: 'Offense, Defense, Forensics & Vuln Mgmt',
+              priority: 'core',
+              desc: 'Hacking tools, exploit frameworks, Defense in Depth, runbooks, forensics, threat hunting, RE, RoE.',
+              overview: 'Bridge red and blue operations from penetration testing rules of engagement to forensic investigation and threat hunting.',
+              checklist: ['Common Hacking Tools & Exploit Frameworks', 'Concept of Defense in Depth & Runbooks', 'Basics of Forensics & Threat Hunting', 'Vulnerability Management & Reverse Engineering', 'Penetration Testing Rules of Engagement', 'Perimeter vs DMZ vs Segmentation'],
+              tools: ['Metasploit', 'Autopsy', 'Ghidra'],
+              resources: [
+                { type: 'Lab', label: 'Remote Coders Forensics & CTF Writeups', url: 'CTFs.html' }
+              ]
+            },
+            {
+              id: 'cs-sec-teams',
+              title: 'Teams, Detection Metrics, OWASP10 & Malware',
+              priority: 'core',
+              desc: 'Blue/Red/Purple Teams, FP/FN/TP/TN, Threat Intel/OSINT, CIA Triad, Privesc, OWASP10, Malware.',
+              overview: 'Understand team roles, alert accuracy metrics, privilege escalation paths, web attack classes, and malware behavior.',
+              checklist: ['Blue / Red / Purple Teams', 'False/True Positives & Negatives', 'Basics of Threat Intel & OSINT', 'Understand Handshakes & CIA Triad', 'Privilege Escalation', 'Web Based Attacks and OWASP10', 'Learn how Malware works and Types'],
+              tools: ['Burp Suite', 'MITRE ATT&CK', 'OSINT'],
+              resources: [
+                { type: 'Docs', label: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p5',
+          num: '05',
+          title: 'Cryptography, Tooling & Frameworks',
+          subtitle: 'Master cryptographic primitives, IR/discovery tools, standards, SIEM/SOAR, and LOLBins.',
+          nodes: [
+            {
+              id: 'cs-crypto',
+              title: 'Basics of Cryptography',
+              priority: 'core',
+              desc: 'Salting, Hashing, Key Exchange, Private vs Public Keys, PKI, and Obfuscation.',
+              overview: 'Learn how symmetric/asymmetric cryptography, salting, hashing, and PKI protect confidentiality and integrity.',
+              checklist: ['Salting & Hashing', 'Key Exchange', 'Private vs Public Keys', 'PKI', 'Obfuscation'],
+              tools: ['OpenSSL', 'CyberChef', 'Hashcat'],
+              resources: [
+                { type: 'Tool', label: 'CyberChef', url: 'https://gchq.github.io/CyberChef/' }
+              ]
+            },
+            {
+              id: 'cs-ir-tools',
+              title: 'Tools for Incident Response & Discovery',
+              priority: 'core',
+              desc: 'dig, nmap, ping, arp, cat, dd, tail, hping, head, grep, nslookup, tracert, curl, wireshark, autopsy, FTK Imager.',
+              overview: 'Hands-on mastery of network discovery, log slicing, packet capture, and disk/memory forensic imaging.',
+              checklist: ['dig, nmap, ping, arp, hping, nslookup, tracert, curl', 'cat, dd, head, tail, grep, ipconfig', 'wireshark, winhex, memdump, autopsy, FTK Imager'],
+              tools: ['Wireshark', 'Autopsy', 'FTK Imager', 'dd'],
+              resources: [
+                { type: 'Lab', label: 'DEADFACE CTF Writeups', url: 'blogs/deadfacectf2024.html' }
+              ]
+            },
+            {
+              id: 'cs-frameworks',
+              title: 'Frameworks, Standards, Distros & LOLBins',
+              priority: 'rec',
+              desc: 'ATT&CK, Kill Chain, Diamond Model; ISO, NIST, RMF, CIS, CSF; Kali/ParrotOS; LOLBAS, GTFOBINS, WADCOMS.',
+              overview: 'Align operations with threat frameworks and compliance standards while knowing offensive distros and living-off-the-land techniques.',
+              checklist: ['Frameworks: ATT&CK, Kill Chain, Diamond Model', 'Standards: ISO, NIST, RMF, CIS, CSF', 'Distros: ParrotOS, Kali Linux', 'LOLBAS, GTFOBINS, WADCOMS'],
+              tools: ['MITRE ATT&CK', 'Kali Linux', 'GTFOBins', 'LOLBAS'],
+              resources: [
+                { type: 'Reference', label: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' },
+                { type: 'Reference', label: 'GTFOBins', url: 'https://gtfobins.github.io/' }
+              ]
+            },
+            {
+              id: 'cs-siem-logs',
+              title: 'SIEM, SOAR, Logs & Hardening Concepts',
+              priority: 'core',
+              desc: 'SIEM, SOAR; Event/sys/netflow/PCAP/Firewall logs; MAC/NAC, Port Blocking, GPO, ACLs, Patching, EDR.',
+              overview: 'Collect and correlate telemetry across endpoints and networks while applying layered hardening controls.',
+              checklist: ['SIEM & SOAR', 'Logs: Event Logs, syslogs, netflow, Packet Captures, Firewall Logs', 'Hardening: MAC-based, NAC-based, Port Blocking, Group Policy', 'Sinkholes, ACLs, Patching, Jump Server, Endpoint Security'],
+              tools: ['Splunk', 'Wazuh', 'Sysmon'],
+              resources: [
+                { type: 'Lab', label: 'Advent of Cyber SOC Rooms', url: 'aoc2024.html' }
+              ]
+            },
+            {
+              id: 'cs-sec-terms',
+              title: 'Secure Protocols & Defense Terminology',
+              priority: 'core',
+              desc: 'FTP/SFTP, SSL/TLS, IPSEC, DNSSEC, LDAPS, SRTP, S/MIME; AV, EDR, DLP, NGFW, HIPS, NIDS/NIPS, WPA2/3.',
+              overview: 'Compare encrypted vs unencrypted protocols and understand endpoint/network defense controls.',
+              checklist: ['FTP vs SFTP, SSL vs TLS, IPSEC, DNSSEC, LDAPS, SRTP, S/MIME', 'Antivirus, Antimalware, EDR, DLP, Sandboxing', 'Firewall & Nextgen Firewall, HIPS, NIDS, NIPS, Host Based Firewall', 'EAP vs PEAP, WPS, ACL, WPA vs WPA2 vs WPA3 vs WEP'],
+              tools: ['Wireshark', 'Suricata', 'pfSense'],
+              resources: [
+                { type: 'Docs', label: 'NIST Glossary', url: 'https://csrc.nist.gov/glossary' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p6',
+          num: '06',
+          title: 'Incident Response, Threat Intel & Attack Types',
+          subtitle: 'Execute the IR lifecycle, classify threats, communicate with stakeholders, and recognize attack vectors.',
+          nodes: [
+            {
+              id: 'cs-ir-process',
+              title: 'Incident Response, Threats & OSINT Tools',
+              priority: 'core',
+              desc: 'PICERL lifecycle, Zero Day/Known/APT, VirusTotal/any.run/urlscan/WHOIS, and Stakeholders/HR/Legal.',
+              overview: 'Respond systematically to incidents, enrich IOCs with sandbox/threat-intel tools, and communicate clearly with non-technical teams.',
+              checklist: ['IR Process: Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned', 'Threat Classification: Zero Day, Known vs Unknown, APT', 'Tools: VirusTotal, Joe Sandbox, any.run, urlscan, urlvoid, WHOIS', 'Audience: Stakeholders, HR, Legal, Compliance, Management'],
+              tools: ['VirusTotal', 'ANY.RUN', 'urlscan.io', 'TheHive'],
+              resources: [
+                { type: 'Docs', label: 'NIST Incident Handling (SP 800-61)', url: 'https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final' }
+              ]
+            },
+            {
+              id: 'cs-attacks-social',
+              title: 'Social Engineering & Recon Attacks',
+              priority: 'core',
+              desc: 'Phishing, Vishing, Whaling, Smishing, Spam/Spim, Shoulder Surfing, Tailgating, Dumpster Diving, Typo Squatting.',
+              overview: 'Recognize human-centric, physical, and reconnaissance-stage attacks used to gain initial access.',
+              checklist: ['Phishing, Vishing/Whishing, Whaling, Smishing, Spam vs Spim', 'Shoulder Surfing, Tailgating, Dumpster Diving', 'Social Engineering, Reconnaissance, Impersonation', 'Watering Hole Attack, Drive by Attack, Typo Squatting, Zero day'],
+              tools: ['OSINT', 'Email Header Analyzers'],
+              resources: [
+                { type: 'Guide', label: 'The Dark Side of Scams', url: 'darkside_of_scams.html' }
+              ]
+            },
+            {
+              id: 'cs-attacks-tech',
+              title: 'Common Technical & Web/Network Attacks',
+              priority: 'core',
+              desc: 'DoS/DDoS, MITM, SQLi, XSS, CSRF, Spoofing, Evil Twin, DNS Poisoning, Buffer Overflow, Pass the Hash, Path Traversal.',
+              overview: 'Understand mechanics and mitigations for network, wireless, web application, and memory-corruption attacks.',
+              checklist: ['Brute Force vs Password Spray, DoS vs DDoS, MITM, Spoofing', 'SQL Injection, XSS, CSRF, Directory Traversal', 'Evil Twin, VLAN Hopping, DNS Poisoning, Deauth Attack, Rogue AP, Replay Attack', 'Buffer Overflow, Memory Leak, Pass the Hash'],
+              tools: ['Burp Suite', 'Wireshark', 'Impacket'],
+              resources: [
+                { type: 'Academy', label: 'PortSwigger Web Security Academy', url: 'https://portswigger.net/web-security' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p7',
+          num: '07',
+          title: 'Cloud Skills and Knowledge',
+          subtitle: 'Secure cloud infrastructure, deployment models, service tiers, and cloud storage.',
+          nodes: [
+            {
+              id: 'cs-cloud-concepts',
+              title: 'Cloud Security, IaC & Serverless',
+              priority: 'core',
+              desc: 'Cloud security vs on-prem, Infrastructure as Code, Serverless, and cloud deployment flows.',
+              overview: 'Understand shared responsibility, cloud-native deployment pipelines, IaC misconfigurations, and serverless security.',
+              checklist: ['Understand the Concept of Security in the Cloud', 'Understand differences between cloud and on-premises', 'Understand the concept of Infrastructure as Code', 'Understand the Concept of Serverless', 'General flow of deploying in the cloud'],
+              tools: ['Terraform', 'Prowler', 'ScoutSuite'],
+              resources: [
+                { type: 'Roadmap', label: 'AWS Cloud Roadmap', url: 'roadmap.html?track=aws' }
+              ]
+            },
+            {
+              id: 'cs-cloud-models',
+              title: 'Cloud Services, Models, Providers & Storage',
+              priority: 'core',
+              desc: 'SaaS/PaaS/IaaS; Private/Public/Hybrid; AWS/GCP/Azure; S3, Dropbox, iCloud, Box, OneDrive, Google Drive.',
+              overview: 'Know how security responsibilities shift across IaaS, PaaS, and SaaS, and lock down public cloud storage buckets.',
+              checklist: ['Cloud Services: SaaS, PaaS, IaaS', 'Cloud Models: Private, Public, Hybrid', 'Common Cloud Environments: AWS, GCP, Azure', 'Common Cloud Storage: S3, Dropbox, iCloud, Box, OneDrive, Google Drive'],
+              tools: ['AWS', 'GCP', 'Azure', 'S3'],
+              resources: [
+                { type: 'Lab', label: 'flAWS.cloud AWS Challenge', url: 'http://flaws.cloud/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cs-p8',
+          num: '08',
+          title: 'Programming Skills, CTFs & Certifications',
+          subtitle: 'Automate security tasks with code, practice on CTF platforms, and earn industry certifications.',
+          nodes: [
+            {
+              id: 'cs-prog',
+              title: 'Programming Skills for Security',
+              priority: 'core',
+              desc: 'Python, Go, JavaScript, C++, Bash, and PowerShell.',
+              overview: 'Write custom scanners, exploit PoCs, log parsers, and administrative automation across Linux and Windows.',
+              checklist: ['Python', 'Go', 'JavaScript', 'C++', 'Bash', 'PowerShell'],
+              tools: ['Python', 'Bash', 'PowerShell', 'Go'],
+              resources: [
+                { type: 'Roadmap', label: 'Python Developer Roadmap', url: 'python-roadmap.html' },
+                { type: 'Roadmap', label: 'C Language Roadmap', url: 'c-roadmap.html' }
+              ]
+            },
+            {
+              id: 'cs-ctfs',
+              title: 'CTFs (Capture the Flag)',
+              priority: 'rec',
+              desc: 'HackTheBox, TryHackMe, VulnHub, picoCTF, and pwn.college.',
+              overview: 'Build muscle memory by solving real-world vulnerable machines and binary/web/forensics challenges.',
+              checklist: ['HackTheBox', 'TryHackMe', 'VulnHub', 'picoCTF', 'pwn.college'],
+              tools: ['TryHackMe', 'HackTheBox', 'picoCTF'],
+              resources: [
+                { type: 'Archive', label: 'Remote Coders THM Walkthroughs', url: 'tryhackme.html' },
+                { type: 'Archive', label: 'Remote Coders CTF Writeups', url: 'CTFs.html' }
+              ]
+            },
+            {
+              id: 'cs-certs',
+              title: 'Beginner & Advanced Certifications',
+              priority: 'rec',
+              desc: 'Beginner (A+, Linux+, Network+, CCNA, Security+) -> Advanced (CEH, CISA, CISM, GSEC, GPEN, GWAPT, GIAC, OSCP, CREST, CISSP).',
+              overview: 'Validate your skills progressively from foundational IT/networking certs to hands-on offensive and governance credentials.',
+              checklist: ['Beginner: CompTIA A+, Linux+, Network+, CCNA, Security+', 'Intermediate/Ops: CEH, GSEC, GPEN, GWAPT, GIAC', 'Hands-On / Pro: OSCP, CREST', 'Audit / Governance: CISA, CISM, CISSP'],
+              tools: ['CompTIA', 'OffSec', 'ISC2', 'GIAC'],
+              resources: [
+                { type: 'Reference', label: 'Security Certification Roadmap', url: 'https://pauljerimy.com/security-certification-roadmap/' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

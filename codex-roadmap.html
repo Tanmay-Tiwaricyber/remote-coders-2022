@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Codex &amp; AI Coding Agents Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive OpenAI Codex &amp; AI Coding Agents Roadmap covering CLI/IDE workflows, AGENTS.md context engineering, sandboxing, MCP tools, code review, and CI automation." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>CODEX &amp; AI AGENTS</p>
+            <p class="hud faint rhs">Agentic Coding &middot; AGENTS.md &middot; MCP &middot; Sandboxing</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Codex <span class="app-hl">&amp; Coding Agents</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                Master agentic software engineering with Codex CLI &amp; cloud sandboxes: repository context (`AGENTS.md`), approval modes, MCP tool integrations, test-driven delegation, and CI/CD review automation.
+              </p>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. AGENTS.md, Sandbox, MCP, Diff Review)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-codex-roadmap-v1',
+      prerequisites: [
+        { title: 'Git & GitHub', url: 'roadmap.html?track=git-github', reason: 'Diffs & PRs' },
+        { title: 'Prompt Engineering', url: 'prompt-engineering-roadmap.html', reason: 'Context & Instructions' },
+        { title: 'Code Review', url: 'roadmap.html?track=code-review', reason: 'Verifying Agent Diffs' }
+      ],
+      phases: [
+        {
+          id: 'cx-p1',
+          num: '01',
+          title: 'Setup & Agentic Fundamentals',
+          subtitle: 'Understand how coding agents read repos, plan edits, run commands, and stay sandboxed.',
+          nodes: [
+            {
+              id: 'cx-cli-ide',
+              title: 'Codex CLI, IDE & Cloud Environments',
+              priority: 'core',
+              desc: 'Local terminal agent vs cloud task runner vs IDE extensions.',
+              overview: 'Learn how coding agents operate across local terminals, IDE sidebars, and isolated cloud containers with Git branch integration.',
+              checklist: ['Installing & authenticating Codex CLI', 'Interactive TUI vs non-interactive exec mode', 'Cloud task environments & GitHub PR creation', 'Model & reasoning effort selection'],
+              tools: ['Codex CLI', 'VS Code', 'Git'],
+              resources: [
+                { type: 'Docs', label: 'OpenAI Codex Overview', url: 'https://openai.com/codex/' }
+              ]
+            },
+            {
+              id: 'cx-sandbox',
+              title: 'Sandboxing & Approval Policies',
+              priority: 'core',
+              desc: 'Read-only, workspace-write, network restrictions, and human-in-the-loop approvals.',
+              overview: 'Safety and speed depend on clear boundaries: restrict filesystem writes to the repo and gate destructive or network commands.',
+              checklist: ['Sandbox modes: read-only vs workspace-write', 'Approval policies (on-request, untrusted, never)', 'Network isolation & secret protection (.env)', 'Auditing command execution logs'],
+              tools: ['Seatbelt / Landlock', 'Docker', 'Git status'],
+              resources: [
+                { type: 'Roadmap', label: 'Cybersecurity Expert Roadmap', url: 'cybersecurity-roadmap.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cx-p2',
+          num: '02',
+          title: 'Context Engineering & Task Delegation',
+          subtitle: 'Give agents crisp architectural rules and verifiable acceptance criteria.',
+          nodes: [
+            {
+              id: 'cx-agents-md',
+              title: 'AGENTS.md & Repo Conventions',
+              priority: 'core',
+              desc: 'Encode build commands, test runners, style rules, and folder boundaries.',
+              overview: 'A well-written AGENTS.md acts as persistent onboarding documentation so the agent follows your repo\'s exact conventions on every run.',
+              checklist: ['Global vs repo-root vs nested AGENTS.md', 'Documenting build, lint & test commands', 'Specifying forbidden edits & architecture patterns', 'Keeping instructions concise and non-contradictory'],
+              tools: ['AGENTS.md', 'Markdown', 'Linters'],
+              resources: [
+                { type: 'Standard', label: 'AGENTS.md Open Format', url: 'https://agents.md/' }
+              ]
+            },
+            {
+              id: 'cx-prompt-tasks',
+              title: 'Scoping Prompts & Test-Driven Loops',
+              priority: 'core',
+              desc: 'Write verifiable specs, attach exact file paths, and require passing tests.',
+              overview: 'Agents perform best when given concrete reproduction steps, failing tests to fix, or clear interface contracts.',
+              checklist: ['Referencing exact files, symbols & error logs', 'Test-first delegation (write failing test -> implement -> verify)', 'Breaking large refactors into small, reviewable commits', 'Handling ambiguity before code generation'],
+              tools: ['pytest / vitest', 'git diff'],
+              resources: [
+                { type: 'Roadmap', label: 'Prompt Engineering Roadmap', url: 'prompt-engineering-roadmap.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'cx-p3',
+          num: '03',
+          title: 'MCP Tools, Review & CI Automation',
+          subtitle: 'Extend agents with external tools and integrate them into engineering workflows.',
+          nodes: [
+            {
+              id: 'cx-mcp',
+              title: 'Model Context Protocol (MCP) & Skills',
+              priority: 'rec',
+              desc: 'Connect docs, issue trackers, databases, and browsers safely via MCP.',
+              overview: 'MCP standardizes how coding agents query live documentation, inspect database schemas, or check browser UI state.',
+              checklist: ['MCP servers (stdio vs HTTP/SSE)', 'Scoping read-only vs mutating MCP tools', 'Reusable agent Skills & custom workflows', 'Preventing prompt injection from untrusted tool output'],
+              tools: ['MCP', 'Playwright MCP', 'Context7'],
+              resources: [
+                { type: 'Docs', label: 'Model Context Protocol Specification', url: 'https://modelcontextprotocol.io/' }
+              ]
+            },
+            {
+              id: 'cx-review-ci',
+              title: 'Diff Review, Headless CI & Security',
+              priority: 'core',
+              desc: 'Reviewing AI diffs, automated PR triage, and static security gates.',
+              overview: 'Treat agent-generated code like any contributor\'s PR: inspect diffs, verify edge cases, and enforce CI checks.',
+              checklist: ['Line-by-line git diff & invariant verification', 'Running Codex in headless CI for PR reviews or test fixes', 'Catching hallucinated APIs or subtle security regressions', 'SAST, secret scanning & license checks in CI'],
+              tools: ['GitHub Actions', 'Semgrep', 'git diff'],
+              resources: [
+                { type: 'Roadmap', label: 'DevOps Engineer Roadmap', url: 'devops-roadmap.html' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

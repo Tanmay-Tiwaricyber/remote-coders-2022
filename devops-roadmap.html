@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>DevOps Engineer Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive DevOps Engineer Roadmap covering Linux, networking, Git, containers, Kubernetes, CI/CD, Terraform IaC, cloud providers, and observability." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>DEVOPS ENGINEER</p>
+            <p class="hud faint rhs">Infrastructure &middot; CI/CD &middot; Cloud &middot; SRE</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>DevOps <span class="app-hl">Engineer</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                Step-by-step path to mastering Linux systems, networking, Git workflows, containers, Kubernetes, CI/CD pipelines, Infrastructure as Code, cloud platforms, and production observability.
+              </p>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. Docker, Kubernetes, Terraform, Prometheus)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-devops-roadmap-v1',
+      prerequisites: [
+        { title: 'Linux', url: 'roadmap.html?track=linux', reason: 'OS & Shell' },
+        { title: 'Git & GitHub', url: 'roadmap.html?track=git-github', reason: 'Source Control' },
+        { title: 'Python', url: 'python-roadmap.html', reason: 'Automation' }
+      ],
+      phases: [
+        {
+          id: 'do-p1',
+          num: '01',
+          title: 'Programming & Version Control',
+          subtitle: 'Learn a scripting/automation language and master Git branching workflows.',
+          nodes: [
+            {
+              id: 'do-lang',
+              title: 'Python or Go for Automation',
+              priority: 'core',
+              desc: 'Write CLI tools, API integrations, and infrastructure automation scripts.',
+              overview: 'DevOps engineers automate repetitive operational tasks. Python is ideal for rapid scripting, while Go powers cloud-native tools like Docker and Kubernetes.',
+              checklist: ['Python (requests, subprocess, pathlib, yaml/json)', 'Go basics (structs, goroutines, building static binaries)', 'REST API consumption & webhook handling', 'Error handling, logging & CLI flags'],
+              tools: ['Python 3', 'Go', 'jq', 'yq'],
+              resources: [
+                { type: 'Roadmap', label: 'Python Developer Roadmap', url: 'python-roadmap.html' },
+                { type: 'Docs', label: 'Go by Example', url: 'https://gobyexample.com/' }
+              ]
+            },
+            {
+              id: 'do-git',
+              title: 'Git & Source Control Hosting',
+              priority: 'core',
+              desc: 'Branching strategies, rebasing, pull requests, and GitOps foundations.',
+              overview: 'Everything in modern DevOps—app code, Terraform, Kubernetes manifests—lives in Git. Master clean history, merge conflict resolution, and PR reviews.',
+              checklist: ['git rebase, cherry-pick, bisect & stash', 'Trunk-based development vs GitFlow', 'Protected branches, CODEOWNERS & signed commits', 'GitHub / GitLab / Bitbucket workflows'],
+              tools: ['Git', 'GitHub', 'GitLab', 'gh CLI'],
+              resources: [
+                { type: 'Guide', label: 'Pro Git Book (Free)', url: 'https://git-scm.com/book/en/v2' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'do-p2',
+          num: '02',
+          title: 'Operating Systems & Terminal',
+          subtitle: 'Master Linux administration, shell scripting, and system performance tuning.',
+          nodes: [
+            {
+              id: 'do-linux',
+              title: 'Linux Administration',
+              priority: 'core',
+              desc: 'systemd, permissions, filesystems, LVM, and package management.',
+              overview: 'Production workloads run predominantly on Linux. Know how to manage services, inspect disk/memory usage, and troubleshoot boot or permission issues.',
+              checklist: ['Process & service management (systemd, journalctl)', 'File permissions, ACLs, users & sudoers', 'Disks, LVM, mounts & inode limits', 'Text processing (grep, awk, sed, cut, sort)'],
+              tools: ['Ubuntu / RHEL', 'systemd', 'htop / btop', 'journalctl'],
+              resources: [
+                { type: 'Guide', label: 'Linux Journey', url: 'https://linuxjourney.com/' }
+              ]
+            },
+            {
+              id: 'do-bash',
+              title: 'Bash & Shell Scripting',
+              priority: 'core',
+              desc: 'Write reliable deployment and health-check scripts with POSIX/Bash.',
+              overview: 'Shell scripts glue CI/CD steps and container entrypoints together. Learn strict mode, exit codes, and stream redirection.',
+              checklist: ['set -euo pipefail & trap cleanup', 'Pipes, stdout/stderr redirection & exit codes', 'Loops, conditionals, functions & env vars', 'Cron jobs & systemd timers'],
+              tools: ['Bash', 'zsh', 'ShellCheck', 'tmux'],
+              resources: [
+                { type: 'Tool', label: 'ShellCheck Static Analyzer', url: 'https://www.shellcheck.net/' }
+              ]
+            },
+            {
+              id: 'do-perf',
+              title: 'Performance & Troubleshooting',
+              priority: 'rec',
+              desc: 'Diagnose CPU, memory, disk I/O, and socket bottlenecks in production.',
+              overview: 'When production slows down, you need systematic observability at the OS level using sar, iostat, ss, and strace.',
+              checklist: ['Load averages, CPU steal & context switches', 'Memory vs swap, OOM killer & page cache', 'Disk I/O latency & throughput', 'Open files & network sockets (lsof, ss)'],
+              tools: ['vmstat', 'iostat', 'ss', 'strace', 'lsof'],
+              resources: [
+                { type: 'Guide', label: 'Brendan Gregg Linux Performance', url: 'https://www.brendangregg.com/linuxperf.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'do-p3',
+          num: '03',
+          title: 'Networking, Security & Web Servers',
+          subtitle: 'Understand DNS, TLS, reverse proxies, load balancing, and zero-trust basics.',
+          nodes: [
+            {
+              id: 'do-net',
+              title: 'Networking & Protocols',
+              priority: 'core',
+              desc: 'DNS, TCP/IP, HTTP/2/3, TLS termination, and subnetting.',
+              overview: 'Debug connectivity issues across VPCs, containers, and CDNs by understanding DNS resolution, routing, and TLS handshakes.',
+              checklist: ['DNS record types, TTL & propagation', 'HTTP/1.1, HTTP/2, gRPC & WebSockets', 'TLS certificates, Let\'s Encrypt & mTLS', 'CIDR subnetting, NAT & routing tables'],
+              tools: ['dig', 'curl', 'tcpdump', 'traceroute'],
+              resources: [
+                { type: 'Docs', label: 'MDN HTTP Overview', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview' }
+              ]
+            },
+            {
+              id: 'do-proxy',
+              title: 'Reverse Proxies & Load Balancing',
+              priority: 'core',
+              desc: 'Nginx, Caddy, HAProxy, Traefik, caching, and rate limiting.',
+              overview: 'Route traffic safely to backend services, terminate TLS, enforce rate limits, and perform zero-downtime blue/green traffic shifting.',
+              checklist: ['L4 (TCP) vs L7 (HTTP) load balancing', 'Health checks, sticky sessions & circuit breaking', 'Reverse proxy headers (X-Forwarded-For, Host)', 'Static asset caching & gzip/brotli compression'],
+              tools: ['Nginx', 'Caddy', 'HAProxy', 'Traefik'],
+              resources: [
+                { type: 'Docs', label: 'Nginx Beginner\'s Guide', url: 'https://nginx.org/en/docs/beginners_guide.html' }
+              ]
+            },
+            {
+              id: 'do-sec',
+              title: 'DevSecOps & Secrets Management',
+              priority: 'rec',
+              desc: 'Least privilege, Vault, secret scanning, and firewalling.',
+              overview: 'Never hardcode credentials in repos or Dockerfiles. Manage secrets dynamically and scan images/dependencies in CI.',
+              checklist: ['HashiCorp Vault / cloud secret managers', 'SSH hardening, firewalls (ufw/nftables) & fail2ban', 'Container & dependency scanning (Trivy, Snyk)', 'SAST/DAST & secret scanning in Git'],
+              tools: ['Vault', 'Trivy', 'Gitleaks', 'SOPS'],
+              resources: [
+                { type: 'Roadmap', label: 'Cybersecurity Expert Roadmap', url: 'cybersecurity-roadmap.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'do-p4',
+          num: '04',
+          title: 'Containers & Orchestration',
+          subtitle: 'Package applications deterministically and orchestrate them at scale.',
+          nodes: [
+            {
+              id: 'do-docker',
+              title: 'Docker & Containerization',
+              priority: 'core',
+              desc: 'Dockerfiles, multi-stage builds, Compose, volumes, and bridge networks.',
+              overview: 'Containers eliminate "works on my machine" by bundling runtime dependencies cleanly. Optimize image size and security with multi-stage builds.',
+              checklist: ['Namespaces, cgroups & union filesystems', 'Multi-stage Dockerfiles & minimal base images (distroless/alpine)', 'Docker Compose for multi-service local stacks', 'Volumes, bind mounts & container networking'],
+              tools: ['Docker', 'Docker Compose', 'Podman', 'BuildKit'],
+              resources: [
+                { type: 'Docs', label: 'Docker Official Get Started', url: 'https://docs.docker.com/get-started/' }
+              ]
+            },
+            {
+              id: 'do-k8s',
+              title: 'Kubernetes (K8s)',
+              priority: 'core',
+              desc: 'Pods, Deployments, Services, Ingress, ConfigMaps, Helm, and RBAC.',
+              overview: 'Kubernetes is the industry standard for container orchestration. Understand the control plane, declarative reconciliation loops, and workload scheduling.',
+              checklist: ['Control plane (apiserver, etcd, scheduler) vs kubelet', 'Pods, ReplicaSets, Deployments & StatefulSets', 'Services (ClusterIP, NodePort, LB) & Ingress', 'Helm charts, Kustomize & GitOps (ArgoCD/Flux)'],
+              tools: ['kubectl', 'Helm', 'k9s', 'ArgoCD', 'kind / minikube'],
+              resources: [
+                { type: 'Docs', label: 'Kubernetes Basics Tutorial', url: 'https://kubernetes.io/docs/tutorials/kubernetes-basics/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'do-p5',
+          num: '05',
+          title: 'CI/CD & Infrastructure as Code',
+          subtitle: 'Automate testing, builds, deployments, and reproducible cloud provisioning.',
+          nodes: [
+            {
+              id: 'do-cicd',
+              title: 'CI/CD Pipelines',
+              priority: 'core',
+              desc: 'GitHub Actions, GitLab CI, Jenkins, artifacts, and deployment strategies.',
+              overview: 'Continuous Integration and Delivery turn every commit into a tested, deployable artifact with fast feedback and safe rollbacks.',
+              checklist: ['Build, lint, unit/integration test stages', 'Container registry publishing (GHCR, ECR, Docker Hub)', 'Blue/Green, Canary & Rolling deployments', 'Pipeline caching, matrix builds & OIDC auth'],
+              tools: ['GitHub Actions', 'GitLab CI', 'Jenkins', 'Dagger'],
+              resources: [
+                { type: 'Docs', label: 'GitHub Actions Documentation', url: 'https://docs.github.com/en/actions' }
+              ]
+            },
+            {
+              id: 'do-iac',
+              title: 'Infrastructure as Code (IaC)',
+              priority: 'core',
+              desc: 'Terraform / OpenTofu state management, modules, and Ansible config.',
+              overview: 'Define VPCs, clusters, and databases in versioned code. Separate provisioning (Terraform) from configuration management (Ansible).',
+              checklist: ['Terraform HCL, providers, resources & data sources', 'Remote state locking (S3 + DynamoDB / GCS)', 'Reusable modules & workspaces', 'Ansible playbooks, inventories & idempotency'],
+              tools: ['Terraform', 'OpenTofu', 'Ansible', 'Pulumi'],
+              resources: [
+                { type: 'Docs', label: 'Terraform Tutorials', url: 'https://developer.hashicorp.com/terraform/tutorials' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'do-p6',
+          num: '06',
+          title: 'Cloud Platforms & Observability',
+          subtitle: 'Run reliable workloads on major clouds with metrics, logs, traces, and SLOs.',
+          nodes: [
+            {
+              id: 'do-cloud',
+              title: 'Cloud Providers (AWS / Azure / GCP)',
+              priority: 'core',
+              desc: 'IAM, VPC networking, compute (EC2/ECS/Lambda), managed DBs, and FinOps.',
+              overview: 'Deeply learn one major cloud provider (AWS is most common) before branching out. Focus on IAM, networking, storage, and managed Kubernetes.',
+              checklist: ['IAM roles, policies & least privilege', 'VPCs, subnets, security groups & NAT gateways', 'Compute: VMs, Serverless & Managed K8s (EKS/AKS/GKE)', 'Object storage (S3), RDS & cost optimization'],
+              tools: ['AWS CLI', 'Terraform', 'LocalStack'],
+              resources: [
+                { type: 'Docs', label: 'AWS Well-Architected Framework', url: 'https://aws.amazon.com/architecture/well-architected/' }
+              ]
+            },
+            {
+              id: 'do-obs',
+              title: 'Monitoring, Logging & Tracing',
+              priority: 'core',
+              desc: 'Prometheus, Grafana, OpenTelemetry, Loki/ELK, and alerting.',
+              overview: 'You cannot operate what you cannot observe. Combine metrics, structured logs, and distributed traces to achieve fast MTTR.',
+              checklist: ['Metrics collection & PromQL (Prometheus + Grafana)', 'Centralized log aggregation (Loki, ELK / OpenSearch)', 'Distributed tracing with OpenTelemetry & Jaeger', 'Actionable alerting, on-call & postmortems'],
+              tools: ['Prometheus', 'Grafana', 'OpenTelemetry', 'Loki'],
+              resources: [
+                { type: 'Docs', label: 'Prometheus Getting Started', url: 'https://prometheus.io/docs/prometheus/latest/getting_started/' }
+              ]
+            },
+            {
+              id: 'do-sre',
+              title: 'Site Reliability Engineering (SRE)',
+              priority: 'spec',
+              desc: 'SLIs, SLOs, SLAs, error budgets, chaos engineering, and capacity planning.',
+              overview: 'Apply software engineering to operations: measure reliability with error budgets, automate toil, and run blameless postmortems.',
+              checklist: ['SLI vs SLO vs SLA definitions', 'Error budgets & release velocity trade-offs', 'Toil reduction & runbook automation', 'Disaster recovery (RTO / RPO) & chaos testing'],
+              tools: ['PagerDuty', 'k6', 'LitmusChaos'],
+              resources: [
+                { type: 'Book', label: 'Google SRE Book (Free Online)', url: 'https://sre.google/sre-book/table-of-contents/' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

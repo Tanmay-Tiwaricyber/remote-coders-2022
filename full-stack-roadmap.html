@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Full Stack Developer Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive Full Stack Developer Roadmap covering HTML, CSS, JavaScript, TypeScript, React, Node.js, databases, APIs, testing, and cloud deployment." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>FULL STACK DEVELOPER</p>
+            <p class="hud faint rhs">Frontend &middot; Backend &middot; Databases &middot; Deployment</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Full Stack <span class="app-hl">Developer</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                End-to-end engineering path from semantic HTML, CSS, and JavaScript to modern TypeScript, React/Next.js, REST &amp; GraphQL APIs, SQL/NoSQL databases, authentication, testing, and production hosting.
+              </p>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. React, PostgreSQL, Auth, TypeScript)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-fullstack-roadmap-v1',
+      prerequisites: [
+        { title: 'JavaScript', url: 'roadmap.html?track=javascript', reason: 'Web Core' },
+        { title: 'Git & GitHub', url: 'roadmap.html?track=git-github', reason: 'Version Control' },
+        { title: 'SQL', url: 'roadmap.html?track=sql', reason: 'Database Queries' }
+      ],
+      phases: [
+        {
+          id: 'fs-p1',
+          num: '01',
+          title: 'Web & Frontend Foundations',
+          subtitle: 'Master the core browser platform: semantic HTML, modern CSS, and vanilla JavaScript.',
+          nodes: [
+            {
+              id: 'fs-html',
+              title: 'HTML5, Semantics & Accessibility',
+              priority: 'core',
+              desc: 'Semantic landmarks, forms, ARIA attributes, SEO metadata, and DOM structure.',
+              overview: 'Clean semantic HTML makes apps accessible to screen readers, keyboard users, and search engines out of the box.',
+              checklist: ['Semantic tags (main, nav, article, section, header)', 'Form validation, labels & input types', 'ARIA roles & keyboard focus management', 'OpenGraph, canonical & meta tags'],
+              tools: ['HTML5', 'Lighthouse', 'axe DevTools'],
+              resources: [
+                { type: 'Docs', label: 'MDN HTML Guide', url: 'https://developer.mozilla.org/en-US/docs/Learn/HTML' }
+              ]
+            },
+            {
+              id: 'fs-css',
+              title: 'Modern CSS & Responsive Design',
+              priority: 'core',
+              desc: 'Flexbox, CSS Grid, custom properties, container queries, and Tailwind CSS.',
+              overview: 'Build fluid, themeable layouts that adapt cleanly across mobile, tablet, and desktop without layout shifts.',
+              checklist: ['Box model, specificity & cascade layers', 'Flexbox & CSS Grid layout systems', 'CSS Variables (dark/light theming) & clamp()', 'Utility-first styling with Tailwind CSS'],
+              tools: ['CSS3', 'Tailwind CSS', 'PostCSS'],
+              resources: [
+                { type: 'Guide', label: 'web.dev Learn CSS', url: 'https://web.dev/learn/css/' }
+              ]
+            },
+            {
+              id: 'fs-js',
+              title: 'JavaScript (ES6+) & Browser APIs',
+              priority: 'core',
+              desc: 'Closures, async/await, Fetch API, DOM manipulation, and event loop.',
+              overview: 'Understand how JavaScript executes asynchronously, manages scope, and communicates with backend APIs.',
+              checklist: ['Scope, closures, prototypes & modules (ESM)', 'Promises, async/await & error handling', 'Fetch API, JSON & CORS basics', 'Event delegation, localStorage & History API'],
+              tools: ['ES2024+', 'Chrome DevTools', 'Vite'],
+              resources: [
+                { type: 'Guide', label: 'JavaScript.info', url: 'https://javascript.info/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'fs-p2',
+          num: '02',
+          title: 'Tooling, TypeScript & Frontend Frameworks',
+          subtitle: 'Scale frontend codebases with static typing, component architecture, and state management.',
+          nodes: [
+            {
+              id: 'fs-git-npm',
+              title: 'Git, Package Managers & Bundlers',
+              priority: 'core',
+              desc: 'Git workflows, npm/pnpm, Vite, ESLint, and Prettier.',
+              overview: 'Modern web projects rely on fast dependency management, linting, and bundling for production performance.',
+              checklist: ['Git branching, PRs & merge conflicts', 'npm / pnpm scripts & lockfiles', 'Vite bundling & environment variables', 'ESLint + Prettier formatting'],
+              tools: ['Git', 'pnpm', 'Vite', 'ESLint'],
+              resources: [
+                { type: 'Docs', label: 'Vite Guide', url: 'https://vite.dev/guide/' }
+              ]
+            },
+            {
+              id: 'fs-ts',
+              title: 'TypeScript',
+              priority: 'core',
+              desc: 'Interfaces, generics, union types, type narrowing, and end-to-end type safety.',
+              overview: 'TypeScript catches bugs at compile time and makes refactoring full-stack APIs and UI components dramatically safer.',
+              checklist: ['Primitives, interfaces, types & enums', 'Union/intersection types & type guards', 'Generics & utility types (Partial, Pick, Omit)', 'Strict mode tsconfig & Zod runtime validation'],
+              tools: ['TypeScript', 'Zod', 'tsc'],
+              resources: [
+                { type: 'Docs', label: 'TypeScript Handbook', url: 'https://www.typescriptlang.org/docs/handbook/intro.html' }
+              ]
+            },
+            {
+              id: 'fs-react',
+              title: 'React & Full-Stack Meta-Frameworks',
+              priority: 'core',
+              desc: 'Components, hooks, routing, SSR/SSG, and Next.js / React Router.',
+              overview: 'Learn declarative UI, state/effect lifecycles, server-side rendering, and data fetching patterns.',
+              checklist: ['JSX, props, state & custom hooks', 'Client vs Server Components (SSR / SSG)', 'Routing, forms & optimistic UI updates', 'State management (Context, Zustand, TanStack Query)'],
+              tools: ['React', 'Next.js', 'TanStack Query', 'Zustand'],
+              resources: [
+                { type: 'Docs', label: 'React Official Docs (react.dev)', url: 'https://react.dev/learn' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'fs-p3',
+          num: '03',
+          title: 'Backend Engineering & APIs',
+          subtitle: 'Design scalable server applications, APIs, authentication, and background jobs.',
+          nodes: [
+            {
+              id: 'fs-node',
+              title: 'Backend Runtime (Node.js / Python / Go)',
+              priority: 'core',
+              desc: 'HTTP servers, Express/Fastify/FastAPI, middleware, and structured logging.',
+              overview: 'Pick one primary backend stack—Node.js (TypeScript) lets you share types across frontend and backend, while Python/FastAPI excels at data/AI backends.',
+              checklist: ['Routing, controllers & middleware pipelines', 'Request validation, error handling & status codes', 'Environment config & graceful shutdown', 'Structured logging (Pino/Winston)'],
+              tools: ['Node.js', 'Express / Fastify', 'FastAPI'],
+              resources: [
+                { type: 'Docs', label: 'Node.js Learn', url: 'https://nodejs.org/en/learn' }
+              ]
+            },
+            {
+              id: 'fs-apis',
+              title: 'REST, GraphQL & Real-Time APIs',
+              priority: 'core',
+              desc: 'Resource modeling, pagination, OpenAPI, WebSockets, and rate limiting.',
+              overview: 'Design predictable APIs with clean contracts, proper HTTP semantics, pagination, and real-time push when needed.',
+              checklist: ['RESTful resource design & idempotency', 'Cursor vs offset pagination & filtering', 'OpenAPI / Swagger documentation', 'WebSockets & Server-Sent Events (SSE)'],
+              tools: ['REST', 'OpenAPI', 'Socket.IO', 'tRPC'],
+              resources: [
+                { type: 'Guide', label: 'Swagger / OpenAPI Specification', url: 'https://swagger.io/specification/' }
+              ]
+            },
+            {
+              id: 'fs-auth',
+              title: 'Authentication & Web Security',
+              priority: 'core',
+              desc: 'Sessions vs JWT, OAuth2/OIDC, password hashing, CSRF, XSS, and SQLi defense.',
+              overview: 'Every full-stack engineer must know how to protect user accounts and prevent OWASP Top 10 vulnerabilities.',
+              checklist: ['Session cookies (HttpOnly, SameSite, Secure) vs JWT', 'Password hashing with Argon2id / bcrypt', 'OAuth 2.0 / OIDC social & SSO login', 'Parameterized queries, CSP & rate limiting'],
+              tools: ['Auth.js', 'Lucia', 'Helmet', 'Argon2'],
+              resources: [
+                { type: 'Docs', label: 'OWASP Cheat Sheet Series', url: 'https://cheatsheetseries.owasp.org/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'fs-p4',
+          num: '04',
+          title: 'Databases, Caching & Storage',
+          subtitle: 'Model relational and non-relational data, optimize queries, and scale with caching.',
+          nodes: [
+            {
+              id: 'fs-sql',
+              title: 'Relational Databases (PostgreSQL)',
+              priority: 'core',
+              desc: 'Schema design, joins, indexes, transactions, ACID, and ORMs/migrations.',
+              overview: 'PostgreSQL is the workhorse of full-stack engineering. Learn normalization, B-tree indexes, EXPLAIN ANALYZE, and safe schema migrations.',
+              checklist: ['Tables, foreign keys & normalization', 'JOINs, aggregations & CTEs', 'Indexes, query plans & N+1 prevention', 'Prisma / Drizzle ORM & SQL migrations'],
+              tools: ['PostgreSQL', 'Prisma', 'Drizzle ORM', 'pgAdmin'],
+              resources: [
+                { type: 'Practice', label: 'PostgreSQL Tutorial', url: 'https://www.postgresqltutorial.com/' }
+              ]
+            },
+            {
+              id: 'fs-nosql',
+              title: 'NoSQL & Caching (Redis / MongoDB)',
+              priority: 'rec',
+              desc: 'In-memory caching, rate-limit counters, sessions, and document stores.',
+              overview: 'Use Redis to offload hot database reads, store sessions, and power pub/sub or background job queues.',
+              checklist: ['Cache-aside pattern & TTL invalidation', 'Redis data structures (Strings, Hashes, Sorted Sets)', 'Background queues (BullMQ)', 'Document modeling trade-offs (MongoDB)'],
+              tools: ['Redis', 'MongoDB', 'BullMQ'],
+              resources: [
+                { type: 'Docs', label: 'Redis University / Docs', url: 'https://redis.io/docs/latest/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'fs-p5',
+          num: '05',
+          title: 'Testing, Containers & Deployment',
+          subtitle: 'Ship with confidence using automated tests, Docker, CI/CD, and cloud hosting.',
+          nodes: [
+            {
+              id: 'fs-testing',
+              title: 'Automated Testing',
+              priority: 'core',
+              desc: 'Unit, integration, API contract, and end-to-end browser testing.',
+              overview: 'Automated tests prevent regressions as your application grows. Combine fast unit tests with realistic E2E flows.',
+              checklist: ['Unit testing with Vitest / Jest', 'Component testing with Testing Library', 'API integration testing with Supertest', 'E2E browser testing with Playwright'],
+              tools: ['Vitest', 'Playwright', 'Testing Library'],
+              resources: [
+                { type: 'Docs', label: 'Playwright Documentation', url: 'https://playwright.dev/' }
+              ]
+            },
+            {
+              id: 'fs-deploy',
+              title: 'Docker, CI/CD & Cloud Deployment',
+              priority: 'core',
+              desc: 'Containerize full-stack apps, run GitHub Actions, and deploy to VPS or cloud.',
+              overview: 'Take your app from localhost to production with HTTPS, automated CI checks, database backups, and error monitoring.',
+              checklist: ['Dockerizing frontend, backend & Postgres', 'GitHub Actions lint/test/build pipeline', 'Deploying to Vercel, Railway, Fly.io or AWS', 'Error tracking & uptime monitoring (Sentry)'],
+              tools: ['Docker', 'GitHub Actions', 'Nginx', 'Sentry'],
+              resources: [
+                { type: 'Roadmap', label: 'DevOps Engineer Roadmap', url: 'devops-roadmap.html' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

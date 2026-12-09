@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Backend Developer Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive Backend Developer Roadmap covering internet &amp; OS basics, backend languages, relational &amp; NoSQL databases, APIs, caching, message queues, security, and scaling." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>BACKEND DEVELOPER</p>
+            <p class="hud faint rhs">APIs &middot; Databases &middot; Caching &middot; Distributed Systems</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Backend <span class="app-hl">Developer</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                Master server-side engineering: HTTP &amp; OS fundamentals, backend languages, SQL &amp; NoSQL databases, REST/gRPC/GraphQL APIs, authentication, Redis caching, message brokers, and distributed system scaling.
+              </p>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. PostgreSQL, Kafka, gRPC, Redis, Auth)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-backend-roadmap-v1',
+      prerequisites: [
+        { title: 'Git & GitHub', url: 'roadmap.html?track=git-github', reason: 'Source Control' },
+        { title: 'SQL', url: 'roadmap.html?track=sql', reason: 'Databases' },
+        { title: 'Linux', url: 'roadmap.html?track=linux', reason: 'Server OS' }
+      ],
+      phases: [
+        {
+          id: 'be-p1',
+          num: '01',
+          title: 'Internet, OS & Language Fundamentals',
+          subtitle: 'Understand how requests travel over the network and pick a primary backend language.',
+          nodes: [
+            {
+              id: 'be-internet-os',
+              title: 'HTTP, DNS, TLS & OS Basics',
+              priority: 'core',
+              desc: 'How browsers/clients talk to servers, processes, threads, and POSIX I/O.',
+              overview: 'Backend engineers debug latency, connection pools, and TLS handshakes daily.',
+              checklist: ['HTTP/1.1, HTTP/2, status codes & headers', 'DNS resolution, TCP/IP & TLS certificates', 'Processes vs threads vs async event loops', 'Linux terminal, Git & SSH'],
+              tools: ['curl', 'dig', 'Git', 'Linux'],
+              resources: [
+                { type: 'Docs', label: 'MDN How the Web Works', url: 'https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works' }
+              ]
+            },
+            {
+              id: 'be-lang',
+              title: 'Backend Language & Framework',
+              priority: 'core',
+              desc: 'Go, Python (FastAPI/Django), Node.js (TypeScript), Rust, or Java (Spring Boot).',
+              overview: 'Pick one ecosystem and learn its concurrency model, dependency injection, testing, and packaging deeply.',
+              checklist: ['Routing, middleware & dependency injection', 'Input validation & structured error responses', 'Memory/concurrency model of your chosen runtime', 'Structured logging & graceful shutdown'],
+              tools: ['Go', 'Python / FastAPI', 'Node.js', 'Rust'],
+              resources: [
+                { type: 'Roadmap', label: 'Python Developer Roadmap', url: 'python-roadmap.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'be-p2',
+          num: '02',
+          title: 'Databases & Data Modeling',
+          subtitle: 'Store, query, index, and scale relational and non-relational data safely.',
+          nodes: [
+            {
+              id: 'be-rdbms',
+              title: 'Relational Databases (PostgreSQL / MySQL)',
+              priority: 'core',
+              desc: 'ACID transactions, normalization, B-tree indexes, EXPLAIN, and migrations.',
+              overview: 'Relational databases are the backbone of most backends. Master isolation levels, deadlocks, and query optimization.',
+              checklist: ['Schema design, foreign keys & constraints', 'ACID transactions & isolation levels', 'Indexes (B-Tree, GIN, composite) & EXPLAIN ANALYZE', 'Migrations & connection pooling (PgBouncer)'],
+              tools: ['PostgreSQL', 'PgBouncer', 'SQL'],
+              resources: [
+                { type: 'Guide', label: 'Use The Index, Luke! (SQL Indexing)', url: 'https://use-the-index-luke.com/' }
+              ]
+            },
+            {
+              id: 'be-nosql',
+              title: 'NoSQL & Search Engines',
+              priority: 'rec',
+              desc: 'Document stores (MongoDB), wide-column (Cassandra), and full-text search (Elasticsearch).',
+              overview: 'Choose NoSQL or search engines when access patterns demand horizontal write scale or full-text relevance.',
+              checklist: ['Document vs Key-Value vs Time-Series stores', 'CAP theorem & eventual consistency', 'Full-text search & inverted indexes', 'Data modeling by query pattern'],
+              tools: ['MongoDB', 'Elasticsearch / OpenSearch', 'DynamoDB'],
+              resources: [
+                { type: 'Docs', label: 'MongoDB Data Modeling', url: 'https://www.mongodb.com/docs/manual/data-modeling/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'be-p3',
+          num: '03',
+          title: 'APIs, Auth & Web Security',
+          subtitle: 'Build clean, secure, and well-documented service interfaces.',
+          nodes: [
+            {
+              id: 'be-apis',
+              title: 'REST, GraphQL & gRPC',
+              priority: 'core',
+              desc: 'Resource design, OpenAPI, Protocol Buffers, pagination, and idempotency.',
+              overview: 'Use REST/OpenAPI for public APIs and gRPC (Protobuf over HTTP/2) for high-throughput internal microservices.',
+              checklist: ['RESTful nouns, HTTP verbs & idempotency keys', 'OpenAPI / Swagger specs & versioning', 'gRPC & Protocol Buffers for service-to-service calls', 'GraphQL schemas, resolvers & DataLoader (N+1)'],
+              tools: ['OpenAPI', 'gRPC', 'GraphQL', 'Postman'],
+              resources: [
+                { type: 'Docs', label: 'gRPC Introduction', url: 'https://grpc.io/docs/what-is-grpc/introduction/' }
+              ]
+            },
+            {
+              id: 'be-auth-sec',
+              title: 'Authentication & API Security',
+              priority: 'core',
+              desc: 'OAuth 2.0, OIDC, JWTs, RBAC, rate limiting, and OWASP API Top 10.',
+              overview: 'Protect endpoints against broken object-level authorization (BOLA), injection, and credential stuffing.',
+              checklist: ['Session cookies vs JWTs & refresh token rotation', 'OAuth 2.0 / OIDC & API keys', 'RBAC / ABAC authorization checks on every resource', 'Rate limiting, CORS & OWASP API Security Top 10'],
+              tools: ['OAuth 2.0', 'Argon2', 'OWASP ZAP'],
+              resources: [
+                { type: 'Docs', label: 'OWASP API Security Top 10', url: 'https://owasp.org/API-Security/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'be-p4',
+          num: '04',
+          title: 'Caching, Messaging & Scalability',
+          subtitle: 'Scale throughput, decouple services, and keep distributed systems observable.',
+          nodes: [
+            {
+              id: 'be-cache',
+              title: 'Caching & CDNs (Redis)',
+              priority: 'core',
+              desc: 'Cache-aside, write-through, TTLs, stampede prevention, and HTTP cache headers.',
+              overview: 'Reduce database load and p99 latency with in-memory caching and proper HTTP Cache-Control / ETag headers.',
+              checklist: ['Cache-aside vs write-through strategies', 'Cache invalidation & thundering herd prevention', 'Redis data structures & distributed locks', 'HTTP Cache-Control, ETag & CDN caching'],
+              tools: ['Redis', 'Valkey', 'Cloudflare'],
+              resources: [
+                { type: 'Docs', label: 'Redis Caching Patterns', url: 'https://redis.io/docs/latest/develop/use/patterns/' }
+              ]
+            },
+            {
+              id: 'be-queues',
+              title: 'Message Brokers & Async Workers',
+              priority: 'rec',
+              desc: 'Kafka, RabbitMQ, SQS, dead-letter queues, and outbox pattern.',
+              overview: 'Offload slow work (emails, video encoding, billing) to background workers and decouple event-driven services.',
+              checklist: ['Pub/Sub vs Point-to-Point queues', 'At-least-once delivery & idempotent consumers', 'Dead-letter queues (DLQ) & exponential backoff', 'Transactional outbox pattern'],
+              tools: ['Apache Kafka', 'RabbitMQ', 'BullMQ / Celery'],
+              resources: [
+                { type: 'Docs', label: 'RabbitMQ Tutorials', url: 'https://www.rabbitmq.com/tutorials' }
+              ]
+            },
+            {
+              id: 'be-scale',
+              title: 'Testing, Observability & System Design',
+              priority: 'spec',
+              desc: 'Integration tests, OpenTelemetry, load balancers, sharding, and circuit breakers.',
+              overview: 'Design resilient architectures that survive partial failures using timeouts, retries with jitter, and distributed tracing.',
+              checklist: ['Unit, integration (Testcontainers) & load testing (k6)', 'Structured logs, metrics & OpenTelemetry traces', 'Horizontal scaling, read replicas & sharding', 'Circuit breakers, bulkheads & graceful degradation'],
+              tools: ['Testcontainers', 'k6', 'OpenTelemetry', 'Nginx'],
+              resources: [
+                { type: 'Roadmap', label: 'DevOps Engineer Roadmap', url: 'devops-roadmap.html' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

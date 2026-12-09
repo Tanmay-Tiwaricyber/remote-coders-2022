@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Door Neighbour — THM AoC 2026 Day 9 Writeup</title>
+<meta name="description" content="Change one number in a web address and read somebody else's private data. Your first proper break-in, and it is easier than you think.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#theory"><span>IDOR Theory</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/idor-aoc2026-n8fbmwsa5v" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="CTFs.html">CTFs</a>
+    <a class="mlink" href="#theory">IDOR Theory</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/idor-aoc2026-n8fbmwsa5v" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Insecure Direct Object Reference (IDOR)</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 9 Writeup</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795191712401" alt="TryHackMe AoC 2026 Day 9 Next Door Neighbour Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">09</span>
+            <span class="app-wordmark">NextDoor<span>Neighbour</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Next Door <span class="app-hl">Neighbour</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Change one number in a web address and read somebody else's private data. Your first proper break-in, and it is easier than you think.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{n3v3r_ch3ck3d_th3_t1ck3t}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/idor-aoc2026-n8fbmwsa5v" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Task 1–2 &middot; IDOR &middot; Authentication vs. Authorisation &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">The Wareville Gazette Subscriber Portal · IDOR Chain</figcaption>
+          <p class="hud faint">AoC 2026 · Day 9</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Three Steps · One Parameter Change</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Sign In</p>
+                <h3 style="margin-top:8px;font-size:22px">user_id=54</h3>
+                <p style="font-size:13px">Log in with <code>mcskidy:h0meAl0ne2026</code> and spot <code>?user_id=54</code> in <code>account.php</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Enumerate</p>
+                <h3 style="margin-top:8px;font-size:22px">user_id=1</h3>
+                <p style="font-size:13px">Change <code>54</code> to <code>1</code>—no ownership check runs, exposing Head of Security Wendell Barlowe.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Recover</p>
+                <h3 style="margin-top:8px;font-size:22px">Private Notes Flag</h3>
+                <p style="font-size:13px">Read the portal recovery key in Wendell's notes: <code>THM{n3v3r_ch3ck3d_th3_t1ck3t}</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 IDOR THEORY -->
+  <section id="theory">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Why It Happens</p>
+          <p class="hud faint rhs">Authentication vs. Authorisation</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Checked the ticket, never checked the <span class="app-hl">face</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 01</span><span class="hud faint">Coat Check Analogy</span></div>
+          <h3>What Is an IDOR?</h3>
+          <p>
+            <strong>Insecure Direct Object Reference (IDOR)</strong> occurs when an application exposes an internal record identifier (like <code class="inline-code">user_id=54</code>) in the URL or request and fetches that record directly without verifying that the logged-in user owns it.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Concept 02</span><span class="hud faint">Missing Check</span></div>
+          <h3>Authentication &ne; Authorisation</h3>
+          <p>
+            <strong>Authentication</strong> asks <em>"who are you?"</em> (handled by logging in). <strong>Authorisation</strong> asks <em>"are you allowed to view this specific account?"</em> The Gazette portal checks the first and skips the second—and simply hiding or encoding the ID does not fix a missing server-side ownership check.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 WALKTHROUGH (Task 2) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 2 · One Number Away</p>
+          <p class="hud faint rhs">Enumerating user_id</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>From <span class="app-hl">user_id=54</span> to <span class="app-hl">user_id=1</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">Subscriber Login</span></div>
+          <h3>Spot the Parameter</h3>
+          <p>
+            Signing into the Gazette Subscriber Portal with <code class="inline-code">mcskidy:h0meAl0ne2026</code> loads <code class="inline-code">/account.php?user_id=54</code>. Everything after <code class="inline-code">?</code> is a query parameter telling the page which subscriber slot to display.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">Low-ID Enumeration</span></div>
+          <h3>Read Head of Security's Notes</h3>
+          <p>
+            Because accounts are numbered sequentially, <code class="inline-code">user_id=1</code> belongs to the oldest staff account: <strong>Wendell Barlowe</strong> (Head of Security, <code class="inline-code">wendell.barlowe@gazette.thm</code>). His private notes confirm attackers used OSINT on the Gazette before targeting residents and include the portal recovery key.
+          </p>
+        </article>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">URL &amp; Account Output · /account.php?user_id=1</span>
+          <button class="copy-btn" type="button" data-copy-val="THM{n3v3r_ch3ck3d_th3_t1ck3t}">Copy Flag</button>
+        </div>
+        <pre><span class="cmt"># Original authenticated URL (McSkidy)</span>
+http://10.48.153.98/account.php?user_id=54
+
+<span class="cmt"># Modified URL (Head of Security)</span>
+http://10.48.153.98/account.php?<span class="prompt">user_id=1</span>
+
+Wendell Barlowe · Staff account, Head of Security (wendell.barlowe@gazette.thm)
+Private account notes: ... Portal recovery key: <span class="prompt">THM{n3v3r_ch3ck3d_th3_t1ck3t}</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 9 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 2 / 2 Questions Solved</p>
+          <h3>Ownership check <span class="app-hl">missing</span>.</h3>
+          <p>
+            To remediate IDOR, every request must verify server-side that the authenticated session is authorised to access the requested <code>user_id</code>—never trust client-supplied identifiers alone.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>IDOR Enumeration</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Auth vs. Authz</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 2</p>
+          <code class="flag-val">THM{n3v3r_ch3ck3d_th3_t1ck3t}</code>
+          <button class="btn" type="button" data-copy-val="THM{n3v3r_ch3ck3d_th3_t1ck3t}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 01</p>
+            <p class="acard-q">What is the name of the parameter in the address bar that decides which account is displayed?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">user_id</span>
+            <button class="copy-btn" type="button" data-copy-val="user_id">Copy</button>
+          </div>
+        </div>
+        <div class="acard">
+          <div>
+            <p class="hud faint">Task 2 · Question 02</p>
+            <p class="acard-q">What flag is stored in the head of security's account notes?</p>
+          </div>
+          <div class="acard-a">
+            <span class="acard-val">THM{n3v3r_ch3ck3d_th3_t1ck3t}</span>
+            <button class="copy-btn" type="button" data-copy-val="THM{n3v3r_ch3ck3d_th3_t1ck3t}">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 9 Writeup</p>
+      <p class="hud faint"><a href="aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+</body>
+</html>

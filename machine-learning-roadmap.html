@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Machine Learning Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive Machine Learning Roadmap covering Mathematical Foundations, Programming Fundamentals, Data Collection &amp; Cleaning, Supervised/Unsupervised/RL, Model Evaluation, Deep Learning, and Advanced ML." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>MACHINE LEARNING</p>
+            <p class="hud faint rhs">Math &middot; Python &middot; Classical ML &middot; Deep Learning &middot; NLP</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Machine Learning <span class="app-hl">Roadmap</span></h1>
+              <p class="rm-hero-desc">
+                Complete path covering Introduction, Mathematical Foundations, Programming Fundamentals, Data Collection &amp; Cleaning, Supervised, Unsupervised &amp; Reinforcement Learning, Model Evaluation, Deep Learning Architectures, and Advanced ML (NLP &amp; Explainable AI).
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+                <a class="rm-fbtn" style="text-decoration:none" href="python-roadmap.html">Pre-requisite: Python Roadmap &rarr;</a>
+                <a class="rm-fbtn" style="text-decoration:none" href="roadmap.html?track=ai-data-scientist">AI &amp; Data Scientist &rarr;</a>
+                <a class="rm-fbtn" style="text-decoration:none" href="roadmap.html?track=mlops">MLOps &rarr;</a>
+              </div>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. Linear Algebra, Scikit-learn, CNN, Attention, NLP)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-ml-roadmap-v1',
+      prerequisites: [
+        { title: 'Python', url: 'python-roadmap.html', reason: 'Core Language' },
+        { title: 'Python for Data Analysis', url: 'roadmap.html?track=python-data-analysis', reason: 'NumPy & Pandas' },
+        { title: 'SQL', url: 'roadmap.html?track=sql', reason: 'Data Queries' }
+      ],
+      phases: [
+        {
+          id: 'ml-p1',
+          num: '01',
+          title: 'Introduction',
+          subtitle: 'Understand the Machine Learning Engineer role, workflow, and core responsibilities.',
+          nodes: [
+            {
+              id: 'ml-intro',
+              title: 'Introduction to Machine Learning',
+              priority: 'core',
+              desc: 'What is an ML Engineer, ML Engineer vs AI Engineer, and skills & responsibilities.',
+              overview: 'An ML Engineer designs, trains, evaluates, and productionizes predictive models. Understand how ML Engineering differs from Data Science and AI Application Engineering.',
+              checklist: ['What is an ML Engineer?', 'ML Engineer vs AI Engineer', 'Skills and Responsibilities'],
+              tools: ['Python', 'Git', 'Jupyter'],
+              resources: [
+                { type: 'Roadmap', label: 'AI & Data Scientist Roadmap', url: 'roadmap.html?track=ai-data-scientist' },
+                { type: 'Roadmap', label: 'MLOps Roadmap', url: 'roadmap.html?track=mlops' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p2',
+          num: '02',
+          title: 'Mathematical Foundations',
+          subtitle: 'Master Linear Algebra, Calculus, Discrete Mathematics, Statistics, and Probability.',
+          nodes: [
+            {
+              id: 'ml-linalg',
+              title: 'Linear Algebra',
+              priority: 'core',
+              desc: 'Scalars, vectors, tensors, matrix operations, SVD, determinants, and eigenvalues.',
+              overview: 'Linear algebra powers every dataset representation, dimensionality reduction technique, and neural network layer.',
+              checklist: ['Scalars, Vectors, Tensors', 'Matrix & Matrix Operations', 'Singular Value Decomposition (SVD)', 'Determinants, inverse of Matrix', 'Eigenvalues, Diagonalization'],
+              tools: ['NumPy.linalg', 'SymPy'],
+              resources: [
+                { type: 'Course', label: '3Blue1Brown: Essence of Linear Algebra', url: 'https://www.3blue1brown.com/topics/linear-algebra' }
+              ]
+            },
+            {
+              id: 'ml-calculus',
+              title: 'Calculus',
+              priority: 'core',
+              desc: 'Derivatives, partial derivatives, chain rule, gradient, Jacobian, and Hessian.',
+              overview: 'Optimization algorithms like gradient descent and backpropagation rely directly on multivariable calculus.',
+              checklist: ['Derivatives, Partial Derivatives', 'Chain rule of derivation', 'Gradient, Jacobian, Hessian'],
+              tools: ['PyTorch Autograd', 'SymPy'],
+              resources: [
+                { type: 'Course', label: '3Blue1Brown: Essence of Calculus', url: 'https://www.3blue1brown.com/topics/calculus' }
+              ]
+            },
+            {
+              id: 'ml-discrete',
+              title: 'Discrete Mathematics',
+              priority: 'core',
+              desc: 'Sets, logic, combinatorics, graph theory, and algorithmic complexity.',
+              overview: 'Discrete math underpins graph algorithms, decision trees, probability spaces, and efficient data structures.',
+              checklist: ['Set theory, logic & proofs', 'Combinatorics & counting', 'Graph theory fundamentals'],
+              tools: ['NetworkX'],
+              resources: [
+                { type: 'Guide', label: 'Remote Coders CS Short Notes', url: 'blogs/cs_shortnotes.html' }
+              ]
+            },
+            {
+              id: 'ml-stats',
+              title: 'Statistics',
+              priority: 'core',
+              desc: 'Basic concepts, descriptive statistics, graphs & charts, and inferential statistics.',
+              overview: 'Statistics lets you summarize datasets, spot anomalies, design A/B tests, and validate model claims.',
+              checklist: ['Basic concepts', 'Descriptive Statistics', 'Graphs & Charts', 'Inferential Statistics'],
+              tools: ['SciPy.stats', 'Statsmodels', 'Seaborn'],
+              resources: [
+                { type: 'Visual', label: 'Seeing Theory: Probability & Statistics', url: 'https://seeing-theory.brown.edu/' }
+              ]
+            },
+            {
+              id: 'ml-prob',
+              title: 'Probability',
+              priority: 'core',
+              desc: 'Basics of probability, Bayes theorem, random variables, PDFs, and distributions.',
+              overview: 'Machine learning models output probabilities and optimize likelihoods under uncertainty.',
+              checklist: ['Basics of Probability', 'Bayes Theorem', 'Random Variables, PDFs', 'Types of Distribution'],
+              tools: ['SciPy.stats', 'NumPy.random'],
+              resources: [
+                { type: 'Docs', label: 'SciPy Statistical Functions', url: 'https://docs.scipy.org/doc/scipy/reference/stats.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p3',
+          num: '03',
+          title: 'Programming Fundamentals',
+          subtitle: 'Build strong Python fluency, OOP skills, and mastery of essential scientific libraries.',
+          nodes: [
+            {
+              id: 'ml-py-syntax',
+              title: 'Python & Basic Syntax',
+              priority: 'core',
+              desc: 'Variables, data types, data structures, loops, conditionals, exceptions, and functions.',
+              overview: 'Python is the primary language of machine learning. Master clean syntax, built-in containers, and error handling.',
+              checklist: ['Variables and Data Types', 'Data Structures (list, dict, set, tuple)', 'Loops & Conditionals', 'Exceptions', 'Functions, Builtin Functions'],
+              tools: ['Python 3.12+', 'VS Code / Jupyter'],
+              resources: [
+                { type: 'Roadmap', label: 'Python Developer Roadmap', url: 'python-roadmap.html' }
+              ]
+            },
+            {
+              id: 'ml-oop',
+              title: 'Object Oriented Programming',
+              priority: 'core',
+              desc: 'Classes, inheritance, encapsulation, and custom estimators/datasets.',
+              overview: 'PyTorch Datasets, nn.Modules, and custom scikit-learn transformers are all built with OOP.',
+              checklist: ['Classes, __init__ & methods', 'Inheritance & polymorphism', 'Dunder methods (__len__, __getitem__, __call__)'],
+              tools: ['Python OOP', 'dataclasses'],
+              resources: [
+                { type: 'Docs', label: 'Python Classes Documentation', url: 'https://docs.python.org/3/tutorial/classes.html' }
+              ]
+            },
+            {
+              id: 'ml-libs',
+              title: 'Essential Libraries',
+              priority: 'core',
+              desc: 'NumPy, Pandas, Matplotlib, and Seaborn for numerical compute and visualization.',
+              overview: 'Manipulate tensors and tabular data efficiently and visualize distributions and correlations.',
+              checklist: ['NumPy (arrays, broadcasting, vectorization)', 'Pandas (DataFrames, merges, groupby)', 'Matplotlib (custom plots)', 'Seaborn (statistical visualizations)'],
+              tools: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn'],
+              resources: [
+                { type: 'Docs', label: 'NumPy Quickstart', url: 'https://numpy.org/doc/stable/user/quickstart.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p4',
+          num: '04',
+          title: 'Data Collection & Data Cleaning',
+          subtitle: 'Acquire data from diverse sources, handle formats, and engineer clean features.',
+          nodes: [
+            {
+              id: 'ml-sources',
+              title: 'Data Sources',
+              priority: 'core',
+              desc: 'Databases (SQL, No-SQL), Internet scraping, APIs, Mobile Apps, and IoT streams.',
+              overview: 'Real-world ML starts by gathering reliable data from operational databases, APIs, and sensors.',
+              checklist: ['Databases (SQL, No-SQL)', 'Internet (web scraping)', 'APIs (REST/GraphQL)', 'Mobile Apps & IoT telemetry'],
+              tools: ['SQL', 'requests', 'BeautifulSoup'],
+              resources: [
+                { type: 'Roadmap', label: 'SQL Roadmap', url: 'roadmap.html?track=sql' }
+              ]
+            },
+            {
+              id: 'ml-formats',
+              title: 'Data Formats',
+              priority: 'core',
+              desc: 'CSV, Excel, JSON, Parquet, and other structured/binary data formats.',
+              overview: 'Know when to use human-readable CSV/JSON versus columnar compressed Parquet for large datasets.',
+              checklist: ['CSV', 'Excel', 'JSON', 'Parquet', 'Other Data Formats (HDF5, Arrow)'],
+              tools: ['Pandas', 'PyArrow', 'DuckDB'],
+              resources: [
+                { type: 'Docs', label: 'Apache Parquet Overview', url: 'https://parquet.apache.org/docs/' }
+              ]
+            },
+            {
+              id: 'ml-prep',
+              title: 'Preprocessing Techniques',
+              priority: 'core',
+              desc: 'Data cleaning, feature engineering, scaling & normalization, dimensionality reduction, and selection.',
+              overview: 'Clean missing/noisy records and transform raw attributes into high-signal features without target leakage.',
+              checklist: ['Data Cleaning', 'Feature Engineering', 'Feature Scaling & Normalization', 'Dimensionality Reduction', 'Feature Selection'],
+              tools: ['scikit-learn', 'ColumnTransformer', 'Pipeline'],
+              resources: [
+                { type: 'Docs', label: 'scikit-learn Preprocessing', url: 'https://scikit-learn.org/stable/modules/preprocessing.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p5',
+          num: '05',
+          title: 'Machine Learning Core & Scikit-learn',
+          subtitle: 'Understand ML paradigms and master the standard Python ML workflow.',
+          nodes: [
+            {
+              id: 'ml-types',
+              title: 'What is ML & Types of Machine Learning',
+              priority: 'core',
+              desc: 'Supervised, Unsupervised, Semi-supervised, Self-supervised, and Reinforcement Learning.',
+              overview: 'Choose the right learning paradigm based on whether you have labeled targets, unlabeled structure, or sequential rewards.',
+              checklist: ['Supervised Learning', 'Unsupervised Learning', 'Semi-supervised Learning', 'Self-supervised Learning', 'Reinforcement Learning'],
+              tools: ['scikit-learn'],
+              resources: [
+                { type: 'Course', label: 'Google Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course' }
+              ]
+            },
+            {
+              id: 'ml-sklearn',
+              title: 'Scikit-learn Workflow',
+              priority: 'core',
+              desc: 'Data loading, train-test split, preparation, model selection, tuning, and prediction.',
+              overview: 'Master scikit-learn\'s unified estimator API (fit, transform, predict) and hyperparameter tuning.',
+              checklist: ['Data Loading', 'Train - Test Data', 'Data Preparation', 'Model Selection', 'Tuning (GridSearchCV / RandomizedSearchCV)', 'Prediction'],
+              tools: ['scikit-learn', 'Optuna'],
+              resources: [
+                { type: 'Docs', label: 'scikit-learn User Guide', url: 'https://scikit-learn.org/stable/user_guide.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p6',
+          num: '06',
+          title: 'Learning Algorithms: Supervised, Unsupervised & RL',
+          subtitle: 'Master classification, regression, clustering, dimensionality reduction, and reinforcement learning.',
+          isSplit: true,
+          leftBranch: {
+            id: 'ml-sup-branch',
+            label: 'Supervised Learning',
+            badge: 'Labeled Targets',
+            themeClass: 'green',
+            nodes: [
+              {
+                id: 'ml-sup-what',
+                title: 'What is Supervised Learning?',
+                priority: 'core',
+                desc: 'Learning input-to-output mappings from labeled training pairs.',
+                overview: 'Understand generalization, bias-variance trade-off, overfitting, and underfitting.',
+                checklist: ['Labeled features (X) and targets (y)', 'Bias-variance trade-off', 'Overfitting vs underfitting'],
+                tools: ['scikit-learn'],
+                resources: [
+                  { type: 'Docs', label: 'scikit-learn Supervised Learning', url: 'https://scikit-learn.org/stable/supervised_learning.html' }
+                ]
+              },
+              {
+                id: 'ml-class',
+                title: 'Classification',
+                priority: 'core',
+                desc: 'KNN, Logistic Regression, SVM, Decision Trees, Random Forest, and Gradient Boosting.',
+                overview: 'Predict discrete categories and calibrated probabilities across tabular and high-dimensional data.',
+                checklist: ['K-Nearest Neighbors (KNN)', 'Logistic Regression', 'Support Vector Machines (SVM)', 'Decision Trees, Random Forest', 'Gradient Boosting Machines (XGBoost/LightGBM)'],
+                tools: ['scikit-learn', 'XGBoost', 'LightGBM'],
+                resources: [
+                  { type: 'Docs', label: 'XGBoost Documentation', url: 'https://xgboost.readthedocs.io/' }
+                ]
+              },
+              {
+                id: 'ml-reg',
+                title: 'Regression',
+                priority: 'core',
+                desc: 'Linear, Polynomial, Lasso (L1), Ridge (L2), and ElasticNet Regularization.',
+                overview: 'Predict continuous numeric targets while controlling model complexity with L1/L2 penalties.',
+                checklist: ['Linear Regression', 'Polynomial Regression', 'Lasso (L1)', 'Ridge (L2)', 'ElasticNet Regularization'],
+                tools: ['scikit-learn', 'Statsmodels'],
+                resources: [
+                  { type: 'Docs', label: 'scikit-learn Linear Models', url: 'https://scikit-learn.org/stable/modules/linear_model.html' }
+                ]
+              }
+            ]
+          },
+          rightBranch: {
+            id: 'ml-unsup-rl-branch',
+            label: 'Unsupervised & Reinforcement Learning',
+            badge: 'Structure & Control',
+            themeClass: 'blue',
+            nodes: [
+              {
+                id: 'ml-unsup-what',
+                title: 'What is Unsupervised Learning?',
+                priority: 'core',
+                desc: 'Discovering hidden patterns, groupings, and low-dimensional manifolds without labels.',
+                overview: 'Explore unlabeled datasets to segment users, compress features, or detect anomalies.',
+                checklist: ['Density & similarity metrics', 'Evaluating clusters without ground truth'],
+                tools: ['scikit-learn'],
+                resources: [
+                  { type: 'Docs', label: 'scikit-learn Unsupervised Learning', url: 'https://scikit-learn.org/stable/unsupervised_learning.html' }
+                ]
+              },
+              {
+                id: 'ml-cluster',
+                title: 'Clustering',
+                priority: 'core',
+                desc: 'Exclusive (K-Means), Overlapping, Hierarchical, and Probabilistic (GMM) clustering.',
+                overview: 'Group similar data points using centroid, density, hierarchical, or Gaussian mixture methods.',
+                checklist: ['Exclusive (K-Means)', 'Overlapping (Fuzzy C-Means)', 'Hierarchical (Agglomerative)', 'Probabilistic (GMM)'],
+                tools: ['scikit-learn', 'HDBSCAN'],
+                resources: [
+                  { type: 'Docs', label: 'scikit-learn Clustering', url: 'https://scikit-learn.org/stable/modules/clustering.html' }
+                ]
+              },
+              {
+                id: 'ml-dimred',
+                title: 'Dimensionality Reduction',
+                priority: 'rec',
+                desc: 'Principal Component Analysis (PCA) and Autoencoders.',
+                overview: 'Compress high-dimensional spaces while preserving variance or non-linear structure.',
+                checklist: ['Principal Component Analysis (PCA)', 'Autoencoders', 't-SNE & UMAP for visualization'],
+                tools: ['PCA', 'UMAP', 'PyTorch'],
+                resources: [
+                  { type: 'Docs', label: 'scikit-learn PCA', url: 'https://scikit-learn.org/stable/modules/decomposition.html' }
+                ]
+              },
+              {
+                id: 'ml-rl',
+                title: 'Reinforcement Learning',
+                priority: 'spec',
+                desc: 'Q-Learning, Deep-Q Networks (DQN), Policy Gradient, and Actor-Critic Methods.',
+                overview: 'Train agents to maximize cumulative reward through trial-and-error interaction with an environment.',
+                checklist: ['What is Reinforcement Learning? (MDP, States, Actions, Rewards)', 'Q-Learning', 'Deep-Q Networks (DQN)', 'Policy Gradient', 'Actor-Critic Methods (PPO, A2C)'],
+                tools: ['Gymnasium', 'Stable-Baselines3'],
+                resources: [
+                  { type: 'Course', label: 'Hugging Face Deep RL Course', url: 'https://huggingface.co/learn/deep-rl-course' }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          id: 'ml-p7',
+          num: '07',
+          title: 'Model Evaluation & Validation',
+          subtitle: 'Measure true generalization performance and avoid overfitting.',
+          nodes: [
+            {
+              id: 'ml-eval-why',
+              title: 'What is Model Evaluation & Why?',
+              priority: 'core',
+              desc: 'Evaluating generalization beyond training accuracy and preventing data leakage.',
+              overview: 'A model that memorizes training data fails in production. Choose metrics aligned with business & safety costs.',
+              checklist: ['What is Model Evaluation?', 'Why is it important?', 'Handling class imbalance'],
+              tools: ['scikit-learn.metrics'],
+              resources: [
+                { type: 'Docs', label: 'scikit-learn Model Evaluation', url: 'https://scikit-learn.org/stable/modules/model_evaluation.html' }
+              ]
+            },
+            {
+              id: 'ml-metrics',
+              title: 'Metrics to Evaluate',
+              priority: 'core',
+              desc: 'Accuracy, Precision, Recall, F1-Score, ROC-AUC, Log Loss, and Confusion Matrix.',
+              overview: 'Pick the right metric: F1/PR-AUC for imbalanced fraud/security detection, Log Loss for calibrated probabilities.',
+              checklist: ['Accuracy', 'Precision & Recall', 'F1-Score', 'ROC-AUC', 'Log Loss', 'Confusion Matrix'],
+              tools: ['scikit-learn.metrics'],
+              resources: [
+                { type: 'Docs', label: 'Classification Metrics Guide', url: 'https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics' }
+              ]
+            },
+            {
+              id: 'ml-val',
+              title: 'Validation Techniques',
+              priority: 'core',
+              desc: 'K-Fold Cross Validation, Stratified K-Fold, and Leave-One-Out CV (LOOCV).',
+              overview: 'Use cross-validation to obtain low-variance performance estimates before touching your holdout test set.',
+              checklist: ['K-Fold Cross Validation', 'Stratified K-Fold', 'LOOCV (Leave-One-Out Cross Validation)', 'Time-series split for temporal data'],
+              tools: ['KFold', 'StratifiedKFold'],
+              resources: [
+                { type: 'Docs', label: 'Cross-validation Guide', url: 'https://scikit-learn.org/stable/modules/cross_validation.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p8',
+          num: '08',
+          title: 'Deep Learning & Architectures',
+          subtitle: 'From Perceptrons and Backprop to CNNs, RNNs, Attention, Transformers, Autoencoders, and GANs.',
+          nodes: [
+            {
+              id: 'ml-nn-basics',
+              title: 'Neural Network (NN) Basics',
+              priority: 'core',
+              desc: 'Perceptrons, MLPs, forward/back propagation, activation functions, and loss functions.',
+              overview: 'Understand how layered matrix multiplications and non-linear activations learn hierarchical representations.',
+              checklist: ['Perceptron, Multi-layer Perceptrons (MLP)', 'Forward propagation', 'Back Propagation', 'Activation Functions (ReLU, GELU, Sigmoid, Softmax)', 'Loss Functions (MSE, Cross-Entropy)'],
+              tools: ['PyTorch', 'TensorFlow'],
+              resources: [
+                { type: 'Course', label: '3Blue1Brown: Neural Networks', url: 'https://www.3blue1brown.com/topics/neural-networks' }
+              ]
+            },
+            {
+              id: 'ml-dl-libs',
+              title: 'Deep Learning Libraries',
+              priority: 'core',
+              desc: 'PyTorch, TensorFlow, Keras, and Scikit-learn.',
+              overview: 'PyTorch dominates research and modern LLM stacks; Keras/TensorFlow offer high-level deployment pipelines.',
+              checklist: ['PyTorch (tensors, autograd, DataLoader)', 'TensorFlow', 'Keras', 'Scikit-learn interoperability'],
+              tools: ['PyTorch', 'TensorFlow', 'Keras'],
+              resources: [
+                { type: 'Docs', label: 'PyTorch Tutorials', url: 'https://pytorch.org/tutorials/' }
+              ]
+            },
+            {
+              id: 'ml-cnn',
+              title: 'Convolutional Neural Networks (CNNs)',
+              priority: 'rec',
+              desc: 'Convolution, pooling, padding, strides, and vision/recommendation applications.',
+              overview: 'CNNs exploit spatial locality and translation equivariance for images, video, and grid-like signals.',
+              checklist: ['Convolution, Pooling, Padding & Strides', 'Image & Video Recognition', 'Image Classification', 'Image Segmentation', 'Recommendation Systems'],
+              tools: ['torchvision', 'OpenCV', 'timm'],
+              resources: [
+                { type: 'Course', label: 'CS231n Convolutional Neural Networks', url: 'https://cs231n.github.io/' }
+              ]
+            },
+            {
+              id: 'ml-rnn',
+              title: 'Recurrent Neural Networks (RNNs)',
+              priority: 'rec',
+              desc: 'Vanilla RNN, Gated Recurrent Units (GRU), and Long Short-Term Memory (LSTM).',
+              overview: 'Understand sequential hidden states, vanishing gradients, and how gating mechanisms (LSTM/GRU) paved the way for attention.',
+              checklist: ['RNN', 'GRU', 'LSTM'],
+              tools: ['PyTorch nn.LSTM / nn.GRU'],
+              resources: [
+                { type: 'Guide', label: 'Understanding LSTM Networks', url: 'https://colah.github.io/posts/2015-08-Understanding-LSTMs/' }
+              ]
+            },
+            {
+              id: 'ml-attention',
+              title: 'Attention Mechanisms & Transformers',
+              priority: 'core',
+              desc: 'Self-Attention, Multi-head Attention, and the Transformer architecture.',
+              overview: 'Attention replaced recurrence by enabling parallel sequence modeling and long-range context.',
+              checklist: ['Self-Attention (Q, K, V)', 'Multi-head Attention', 'Transformers (Encoder/Decoder, Positional Encoding)'],
+              tools: ['Hugging Face Transformers', 'PyTorch'],
+              resources: [
+                { type: 'Guide', label: 'The Illustrated Transformer', url: 'https://jalammar.github.io/illustrated-transformer/' }
+              ]
+            },
+            {
+              id: 'ml-gen',
+              title: 'Autoencoders & GANs',
+              priority: 'spec',
+              desc: 'Latent-space compression, VAEs, and Generative Adversarial Networks.',
+              overview: 'Learn generative modeling via encoder-decoder reconstruction bottlenecks and generator-discriminator games.',
+              checklist: ['Autoencoders & Variational Autoencoders (VAE)', 'Generative Adversarial Networks (GANs)'],
+              tools: ['PyTorch', 'Diffusers'],
+              resources: [
+                { type: 'Docs', label: 'PyTorch DCGAN Tutorial', url: 'https://pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'ml-p9',
+          num: '09',
+          title: 'Advanced Concepts in ML',
+          subtitle: 'Apply Natural Language Processing and Explainable AI to real-world systems.',
+          nodes: [
+            {
+              id: 'ml-nlp',
+              title: 'Natural Language Processing (NLP)',
+              priority: 'core',
+              desc: 'Tokenization, lemmatization, stemming, embeddings, and attention models.',
+              overview: 'Process and model human language from classical text normalization to dense semantic embeddings and LLMs.',
+              checklist: ['Tokenization (word, BPE/subword)', 'Lemmatization & Stemming', 'Embeddings (Word2Vec, sentence embeddings)', 'Attention Models'],
+              tools: ['spaCy', 'Hugging Face Tokenizers', 'NLTK'],
+              resources: [
+                { type: 'Course', label: 'Hugging Face NLP Course', url: 'https://huggingface.co/learn/nlp-course' }
+              ]
+            },
+            {
+              id: 'ml-xai',
+              title: 'Explainable AI (XAI)',
+              priority: 'rec',
+              desc: 'SHAP, LIME, feature importance, and model interpretability for high-stakes decisions.',
+              overview: 'Explain why a model made a prediction to satisfy regulators, debug bias, and build user trust.',
+              checklist: ['Global vs local feature importance', 'SHAP values & LIME', 'Fairness, bias auditing & model cards'],
+              tools: ['SHAP', 'LIME', 'Captum'],
+              resources: [
+                { type: 'Book', label: 'Interpretable Machine Learning', url: 'https://christophm.github.io/interpretable-ml-book/' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Python Developer Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive Python Developer Roadmap covering Learn the Basics, Data Structures &amp; Algorithms, Modules &amp; Decorators, Package Managers, OOP, Frameworks, Concurrency, Static Typing, Formatting, File Handling &amp; Testing." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>PYTHON DEVELOPER</p>
+            <p class="hud faint rhs">Basics &middot; DSA &middot; OOP &middot; Packaging &middot; Frameworks &middot; Testing</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Python <span class="app-hl">Developer</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                Complete path covering Learn the Basics, Data Structures &amp; Algorithms, Modules &amp; Decorators, Package Managers (`pip`, `uv`, `poetry`, `pyproject.toml`), OOP &amp; Paradigms, Web Frameworks, Concurrency, Static Typing, Formatting, File Handling &amp; Testing.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+                <a class="rm-fbtn" style="text-decoration:none" href="backend-roadmap.html">Backend Roadmap &rarr;</a>
+                <a class="rm-fbtn" style="text-decoration:none" href="devops-roadmap.html">DevOps Roadmap &rarr;</a>
+                <a class="rm-fbtn" style="text-decoration:none" href="machine-learning-roadmap.html">Machine Learning &rarr;</a>
+              </div>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. FastAPI, uv, Pydantic, Ruff, Pytest, GIL)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-python-roadmap-v1',
+      prerequisites: [
+        { title: 'Git & GitHub', url: 'roadmap.html?track=git-github', reason: 'Version Control' },
+        { title: 'Computer Science', url: 'roadmap.html?track=computer-science', reason: 'DSA Basics' }
+      ],
+      phases: [
+        {
+          id: 'py-p1',
+          num: '01',
+          title: 'Learn the Basics',
+          subtitle: 'Master syntax, variables, operators, strings, built-in collections, functions, and type annotations.',
+          nodes: [
+            {
+              id: 'py-syntax',
+              title: 'Basic Syntax, Variables & Control Flow',
+              priority: 'core',
+              desc: 'Basic Syntax, Variables and Data Types, Operators, @, Working with Strings, Conditionals, and Loops.',
+              overview: 'Python uses indentation (4 spaces) instead of curly braces. Variables store values without needing type declarations (x = 10, name = "Ada"). Strings hold text (s.upper(), f"Hi {name}"). Conditionals (if/elif/else) branch on True/False, and Loops (for/while) repeat blocks until a condition finishes.',
+              checklist: ['Basic Syntax: indentation (4 spaces) & print()', 'Variables & Data Types: int (10), float (3.14), str ("hi"), bool (True/False)', 'Operators: arithmetic (+, -, *, //, %), comparison (==, !=), logical (and, or, not), @ (decorators/matmul)', 'Working with Strings: slicing [0:3], .strip(), .split(), f-strings', 'Conditionals: if / elif / else', 'Loops: for item in seq, while cond, break & continue'],
+              tools: ['Python 3.12+', 'IDLE / VS Code'],
+              resources: [
+                { type: 'Docs', label: 'Official Python Tutorial', url: 'https://docs.python.org/3/tutorial/' }
+              ]
+            },
+            {
+              id: 'py-collections',
+              title: 'Lists, Tuples, Sets & Dictionaries',
+              priority: 'core',
+              desc: 'Lists, Tuples, Sets, Dictionaries, and Type Casting.',
+              overview: 'Python has 4 core built-in collections: List [1, 2] is ordered & changeable (mutable); Tuple (1, 2) is ordered & unchangeable (immutable, faster & safe for fixed data); Set {1, 2} is unordered with NO duplicates; Dictionary {"a": 1} stores key -> value pairs for instant O(1) lookup. Type Casting converts between types like int("42") or list((1, 2)).',
+              checklist: ['Lists [1, 2, 3]: ordered, mutable, allows duplicates (.append, .pop, slicing)', 'Tuples (1, 2, 3): ordered, immutable (cannot change after creation), great for fixed records', 'Sets {1, 2, 3}: unordered, unique items only (auto-removes duplicates, fast "in" checks)', 'Dictionaries {"name": "Ada", "age": 25}: key-value pairs for O(1) lookup by key', 'Type Casting: int(), float(), str(), list(), tuple(), set()'],
+              tools: ['collections', 'itertools'],
+              resources: [
+                { type: 'Docs', label: 'Python Data Structures', url: 'https://docs.python.org/3/tutorial/datastructures.html' }
+              ]
+            },
+            {
+              id: 'py-funcs-exc',
+              title: 'Functions, Exceptions & Annotations',
+              priority: 'core',
+              desc: 'Functions, Builtin Functions, Exceptions, Comments, and Type Annot.',
+              overview: 'Functions (def add(a, b): return a + b) package reusable logic. Built-in functions like len(), range(), sum(), and print() work out of the box. Exceptions (try/except/finally) catch runtime errors like dividing by zero without crashing. Comments (#) and Docstrings ("""...""") explain why code exists, while Type Annotations (def add(a: int, b: int) -> int) document expected types.',
+              checklist: ['Functions (def, return, default args, *args/**kwargs) & Builtins (len, range, enumerate, zip)', 'Exceptions: try / except / else / finally & raise ValueError()', 'Comments (# inline) & Docstrings ("""...""")', 'Type Annot.: def greet(name: str) -> str'],
+              tools: ['typing', 'PEP 8'],
+              resources: [
+                { type: 'Docs', label: 'Python Built-in Functions', url: 'https://docs.python.org/3/library/functions.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p2',
+          num: '02',
+          title: 'Data Structures & Algorithms',
+          subtitle: 'Implement and analyze core data structures, recursion, and sorting algorithms in Python.',
+          nodes: [
+            {
+              id: 'py-dsa-linear',
+              title: 'Arrays, Linked Lists, HashMaps & Heaps',
+              priority: 'core',
+              desc: 'Arrays and Linked Lists, HashMaps, and Heaps, Stacks and Queues.',
+              overview: 'Understand how Python lists, dicts, heapq, and collections.deque map to classic data structures.',
+              checklist: ['Arrays and Linked Lists', 'HashMaps', 'Heaps, Stacks and Queues'],
+              tools: ['heapq', 'collections.deque'],
+              resources: [
+                { type: 'Practice', label: 'Remote Coders GfG Problem of the Day', url: 'blogs/gfg.html' }
+              ]
+            },
+            {
+              id: 'py-dsa-trees',
+              title: 'Binary Search Tree, Recursion & Sorting',
+              priority: 'core',
+              desc: 'Binary Search Tree, Recursion, and Sorting Algorithms.',
+              overview: 'Master recursive problem solving, tree traversals, and Timsort / comparison sorting.',
+              checklist: ['Binary Search Tree', 'Recursion', 'Sorting Algorithms'],
+              tools: ['bisect', 'sorted()'],
+              resources: [
+                { type: 'Guide', label: 'Remote Coders CS Short Notes', url: 'blogs/cs_shortnotes.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p3',
+          num: '03',
+          title: 'Modules, Error Handling & Language Features',
+          subtitle: 'Unlock expressive Python: modules, lambdas, decorators, iterators, regex, and scope.',
+          nodes: [
+            {
+              id: 'py-mod-err',
+              title: 'Modules & Error Handling',
+              priority: 'core',
+              desc: 'Builtin & Custom Modules, plus robust Error Handling.',
+              overview: 'Organize code into packages and modules, and design custom exception hierarchies.',
+              checklist: ['Builtin Modules', 'Custom Modules & Packages', 'Error Handling'],
+              tools: ['importlib', 'sys.path'],
+              resources: [
+                { type: 'Docs', label: 'Python Modules Tutorial', url: 'https://docs.python.org/3/tutorial/modules.html' }
+              ]
+            },
+            {
+              id: 'py-lang-feat',
+              title: 'Lambdas, Decorators, Iterators & Regex',
+              priority: 'core',
+              desc: 'Lambdas, Decorators, Iterators, Regular Expressions, and Variable Scope (LEGB).',
+              overview: 'Master higher-order functions, @decorator wrappers, the iterator protocol, regex matching, and LEGB scope.',
+              checklist: ['Lambdas', 'Decorators', 'Iterators', 'Regular Expressions (re)', 'Variable Scope (LEGB)'],
+              tools: ['functools', 'itertools', 're'],
+              resources: [
+                { type: 'Docs', label: 'Python Regex HOWTO', url: 'https://docs.python.org/3/howto/regex.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p4',
+          num: '04',
+          title: 'Package Managers, Config & Environments',
+          subtitle: 'Manage dependencies, pyproject.toml, and isolated Python versions cleanly.',
+          nodes: [
+            {
+              id: 'py-pkg-mgr',
+              title: 'Package Managers & Common Packages',
+              priority: 'core',
+              desc: 'PyPI, Pip, Conda, Poetry, uv, pdm, Common Packages, and pyproject.toml configuration.',
+              overview: 'Use modern Python packaging tools like uv, pip, or Poetry alongside standardized pyproject.toml manifests.',
+              checklist: ['PyPI & Pip', 'Conda', 'Poetry', 'uv & pdm', 'Common Packages', 'Configuration: pyproject.toml'],
+              tools: ['uv', 'pip', 'Poetry', 'pdm', 'Conda'],
+              resources: [
+                { type: 'Docs', label: 'uv Documentation', url: 'https://docs.astral.sh/uv/' }
+              ]
+            },
+            {
+              id: 'py-envs',
+              title: 'Environments',
+              priority: 'core',
+              desc: 'Pipenv, virtualenv, and pyenv.',
+              overview: 'Isolate project dependencies and switch between Python interpreter versions without polluting global packages.',
+              checklist: ['Pipenv', 'virtualenv / venv', 'pyenv'],
+              tools: ['virtualenv', 'pyenv', 'Pipenv'],
+              resources: [
+                { type: 'Docs', label: 'Python venv Documentation', url: 'https://docs.python.org/3/library/venv.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p5',
+          num: '05',
+          title: 'OOP & Pythonic Patterns',
+          subtitle: 'Model objects cleanly and write idiomatic Python with comprehensions and context managers.',
+          nodes: [
+            {
+              id: 'py-oop',
+              title: 'Object Oriented Programming',
+              priority: 'core',
+              desc: 'Classes, Inheritance, Methods, and Encapsulation.',
+              overview: 'Design clean classes using inheritance, composition, properties, and Python\'s data model.',
+              checklist: ['Classes', 'Inheritance', 'Methods (instance, @classmethod, @staticmethod)', 'Encapsulation'],
+              tools: ['dataclasses', 'abc'],
+              resources: [
+                { type: 'Docs', label: 'Python Data Model', url: 'https://docs.python.org/3/reference/datamodel.html' }
+              ]
+            },
+            {
+              id: 'py-patterns',
+              title: 'Comprehensions, Paradigms & Context Managers',
+              priority: 'core',
+              desc: 'List Comprehensions, Generator Expressions, Paradigms, and Context Manager (with).',
+              overview: 'Write concise, memory-efficient Python using lazy generators and deterministic resource cleanup.',
+              checklist: ['List Comprehensions', 'Generator Expressions', 'Paradigms (OOP, Functional, Procedural)', 'Context Manager (__enter__/__exit__, @contextmanager)'],
+              tools: ['contextlib', 'yield'],
+              resources: [
+                { type: 'Docs', label: 'contextlib Documentation', url: 'https://docs.python.org/3/library/contextlib.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p6',
+          num: '06',
+          title: 'Web Frameworks & Concurrency',
+          subtitle: 'Build synchronous and asynchronous web backends and understand Python concurrency.',
+          nodes: [
+            {
+              id: 'py-fw-sync',
+              title: 'Learn a Framework (Sync & Async)',
+              priority: 'core',
+              desc: 'Sync (Plotly Dash, Pyramid), Async (gevent, aiohttp, Tornado, Sanic), Sync+Async (FastAPI, Django, Flask).',
+              overview: 'Choose the right Python web framework for APIs, full-stack apps, or interactive data dashboards.',
+              checklist: ['Synchronous: Plotly Dash, Pyramid', 'Asynchronous: gevent, aiohttp, Tornado, Sanic', 'Synchronous + Asynchronous: FastAPI, Django, Flask'],
+              tools: ['FastAPI', 'Django', 'Flask', 'aiohttp'],
+              resources: [
+                { type: 'Docs', label: 'FastAPI Official Tutorial', url: 'https://fastapi.tiangolo.com/tutorial/' }
+              ]
+            },
+            {
+              id: 'py-conc',
+              title: 'Concurrency',
+              priority: 'rec',
+              desc: 'Multiprocessing, Asynchrony, GIL, and Threading.',
+              overview: 'Navigate the Global Interpreter Lock (GIL) using asyncio/threading for I/O-bound tasks and multiprocessing for CPU-bound work.',
+              checklist: ['GIL (Global Interpreter Lock)', 'Threading', 'Multiprocessing', 'Asynchrony (asyncio)'],
+              tools: ['asyncio', 'concurrent.futures', 'multiprocessing'],
+              resources: [
+                { type: 'Docs', label: 'Python asyncio Documentation', url: 'https://docs.python.org/3/library/asyncio.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p7',
+          num: '07',
+          title: 'Static Typing, Formatting & Documentation',
+          subtitle: 'Enforce type safety, consistent formatting, and clean API documentation.',
+          nodes: [
+            {
+              id: 'py-typing',
+              title: 'Static Typing',
+              priority: 'rec',
+              desc: 'typing, mypy, pyright, pyre, and Pydantic.',
+              overview: 'Catch type mismatches before runtime with static type checkers and validate runtime payloads with Pydantic.',
+              checklist: ['typing module', 'mypy', 'pyright', 'pyre', 'Pydantic'],
+              tools: ['mypy', 'pyright', 'Pydantic'],
+              resources: [
+                { type: 'Docs', label: 'Pydantic Documentation', url: 'https://docs.pydantic.dev/latest/' }
+              ]
+            },
+            {
+              id: 'py-format',
+              title: 'Code Formatting & Documentation',
+              priority: 'rec',
+              desc: 'Formatting (ruff, black, yapf) and Documentation (Sphinx).',
+              overview: 'Automate code formatting/linting in CI and generate clean HTML/PDF docs with Sphinx.',
+              checklist: ['ruff', 'black', 'yapf', 'Sphinx (Documentation)'],
+              tools: ['Ruff', 'Black', 'Sphinx'],
+              resources: [
+                { type: 'Docs', label: 'Ruff Linter & Formatter', url: 'https://docs.astral.sh/ruff/' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'py-p8',
+          num: '08',
+          title: 'File Handling & Testing',
+          subtitle: 'Work with files and paths safely and verify behavior with automated test suites.',
+          nodes: [
+            {
+              id: 'py-files',
+              title: 'File Handling',
+              priority: 'core',
+              desc: 'Reading/writing files, pathlib, and glob pattern matching.',
+              overview: 'Safely manipulate files, directories, and wildcard path patterns across operating systems.',
+              checklist: ['open() & context managers', 'pathlib.Path', 'glob'],
+              tools: ['pathlib', 'glob', 'shutil'],
+              resources: [
+                { type: 'Docs', label: 'Python glob Module', url: 'https://docs.python.org/3/library/glob.html' }
+              ]
+            },
+            {
+              id: 'py-testing',
+              title: 'Testing',
+              priority: 'core',
+              desc: 'tox, unittest / pyUnit, doctest, and pytest.',
+              overview: 'Write unit, doctest, and multi-environment matrix tests to keep Python codebases reliable.',
+              checklist: ['pytest', 'unittest / pyUnit', 'doctest', 'tox'],
+              tools: ['pytest', 'unittest', 'tox'],
+              resources: [
+                { type: 'Docs', label: 'pytest Documentation', url: 'https://docs.pytest.org/en/stable/' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>

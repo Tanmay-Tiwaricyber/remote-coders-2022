@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Prompt Engineering Roadmap — Remote Coders</title>
+  <meta name="description" content="Interactive Prompt Engineering Roadmap covering LLM fundamentals, zero/few-shot prompting, structured outputs, Chain-of-Thought, RAG, tool calling, evals, and prompt security." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <link rel="stylesheet" href="CSS/rc-roadmap.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink active" href="roadmaps.html"><span>Roadmaps</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
+            <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="roadmaps.html">All Roadmaps</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="roadmaps.html"><span class="chip">Roadmaps</span></a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="contact us.html">Contact</a>
+      <a class="mlink" href="about us.html">About</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="roadmaps.html">All Roadmaps</a>
+  </div>
+
+  <main id="main">
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">ROADMAP</span><span class="faint" aria-hidden="true"> / </span>PROMPT ENGINEERING</p>
+            <p class="hud faint rhs">LLMs &middot; Structured Outputs &middot; RAG &middot; Evals</p>
+          </div>
+        </div>
+
+        <div class="rm-hero">
+          <a class="rm-crumb hud" href="roadmaps.html">&larr; Back to Roadmaps</a>
+          <div class="rm-hero-top">
+            <div>
+              <span class="num-pill">INTERACTIVE SKILL TREE</span>
+              <h1>Prompt <span class="app-hl">Engineering</span> Roadmap</h1>
+              <p class="rm-hero-desc">
+                Learn how to design reliable, deterministic AI workflows: LLM mechanics, zero/few-shot prompting, JSON schema outputs, reasoning patterns, RAG grounding, function calling, systematic evals, and prompt-injection defense.
+              </p>
+            </div>
+            <div class="rm-stats-box" aria-live="polite">
+              <div class="rm-stats-row">
+                <span class="hud faint">Overall Progress</span>
+                <span class="rm-stats-pct" id="statPct">0%</span>
+              </div>
+              <div class="rm-bar"><div class="rm-bar-fill" id="statBar"></div></div>
+              <div class="rm-stats-sub">
+                <span class="hud faint" id="statDone">0 / 0 Done</span>
+                <span class="hud app-hl" id="statProg">0 In Progress</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-controls">
+          <div class="rm-controls-in">
+            <div class="rm-search-wrap">
+              <input id="rmSearch" class="rm-search" type="search" placeholder="Filter topics (e.g. RAG, Few-Shot, Evals, Injection)..." aria-label="Filter roadmap topics" />
+            </div>
+            <div class="rm-filter-group" role="toolbar" aria-label="Filter by status">
+              <button class="rm-fbtn active" type="button" data-status-filter="all">All</button>
+              <button class="rm-fbtn" type="button" data-status-filter="pending">Pending</button>
+              <button class="rm-fbtn" type="button" data-status-filter="in_progress">In Progress</button>
+              <button class="rm-fbtn" type="button" data-status-filter="done">Done</button>
+              <button class="rm-reset-btn" type="button" id="rmResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rm-legend">
+          <span class="rm-leg-item"><span class="rm-dot core"></span>Core Foundation</span>
+          <span class="rm-leg-item"><span class="rm-dot rec"></span>Recommended</span>
+          <span class="rm-leg-item"><span class="rm-dot spec"></span>Specialization</span>
+          <span class="rm-leg-item"><span class="rm-dot done"></span>Completed</span>
+          <span class="rm-leg-item"><span class="rm-dot prog"></span>In Progress</span>
+        </div>
+
+        <div class="rm-canvas">
+          <div class="rm-spine" id="roadmapRoot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="rm-backdrop" id="rmBackdrop"></div>
+  <aside class="rm-drawer" id="rmDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="rm-drawer-hdr">
+      <span class="hud faint" id="drawerPhase">Phase 01</span>
+      <button class="rm-close" id="drawerClose" aria-label="Close topic details">&times;</button>
+    </div>
+    <div class="rm-drawer-body" id="drawerBody"></div>
+    <div class="rm-drawer-ftr">
+      <button class="rm-nav-btn" id="drawerPrev" type="button">&larr; Previous</button>
+      <button class="rm-nav-btn" id="drawerNext" type="button">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="contact us.html">Contact Us</a></li>
+            <li><a href="about us.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="supporters.html">Supporters</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.RC_ROADMAP_CONFIG = {
+      storageKey: 'rc-prompt-eng-roadmap-v1',
+      prerequisites: [
+        { title: 'Python', url: 'python-roadmap.html', reason: 'API & Eval Scripts' },
+        { title: 'AI Engineer', url: 'roadmap.html?track=ai-engineer', reason: 'LLM Ecosystem' }
+      ],
+      phases: [
+        {
+          id: 'pe-p1',
+          num: '01',
+          title: 'LLM Foundations & Core Prompting',
+          subtitle: 'Understand tokens, context windows, sampling parameters, and clear instruction design.',
+          nodes: [
+            {
+              id: 'pe-llm-basics',
+              title: 'Tokens, Context Windows & Sampling',
+              priority: 'core',
+              desc: 'Tokenization, temperature, top-p, system vs developer vs user roles.',
+              overview: 'Knowing how LLMs tokenize text and sample next tokens explains why counting characters fails and when to set temperature=0.',
+              checklist: ['BPE tokenization & context window budgets', 'Temperature, top-p & max_tokens trade-offs', 'System/Developer vs User vs Assistant message roles', 'Latency, TTFT & prompt caching'],
+              tools: ['Tiktoken', 'OpenAI / Gemini / Anthropic APIs'],
+              resources: [
+                { type: 'Guide', label: 'Prompt Engineering Guide (promptingguide.ai)', url: 'https://www.promptingguide.ai/' }
+              ]
+            },
+            {
+              id: 'pe-patterns',
+              title: 'Zero-Shot, Few-Shot & Delimiters',
+              priority: 'core',
+              desc: 'Clear instructions, XML/Markdown delimiters, and high-signal examples.',
+              overview: 'A handful of diverse, well-formatted input/output examples (few-shot) dramatically outperforms vague paragraphs of rules.',
+              checklist: ['Zero-shot clarity (role, task, constraints, format)', 'Few-shot prompting & edge-case examples', 'Separating data from instructions with XML/fences', 'Avoiding negative-only phrasing'],
+              tools: ['Markdown', 'XML tags'],
+              resources: [
+                { type: 'Docs', label: 'Anthropic Prompt Engineering Overview', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'pe-p2',
+          num: '02',
+          title: 'Reasoning, Structure & Grounding',
+          subtitle: 'Eliminate hallucinations with schema constraints, step-by-step reasoning, and RAG.',
+          nodes: [
+            {
+              id: 'pe-structured',
+              title: 'Structured Outputs & Reasoning',
+              priority: 'core',
+              desc: 'JSON Schema enforcement, Chain-of-Thought, and prompt chaining.',
+              overview: 'Production apps need parseable JSON and multi-step verification rather than single-shot prose.',
+              checklist: ['Strict JSON Schema / Pydantic structured outputs', 'Chain-of-Thought (CoT) & reasoning models', 'Prompt chaining (decompose -> verify -> synthesize)', 'Self-consistency & reflection loops'],
+              tools: ['JSON Schema', 'Pydantic', 'Zod'],
+              resources: [
+                { type: 'Docs', label: 'OpenAI Structured Outputs', url: 'https://platform.openai.com/docs/guides/structured-outputs' }
+              ]
+            },
+            {
+              id: 'pe-rag',
+              title: 'RAG & Context Engineering',
+              priority: 'core',
+              desc: 'Chunking, embeddings, hybrid search, reranking, and grounded citations.',
+              overview: 'Retrieval-Augmented Generation (RAG) grounds model answers in your private, up-to-date documents.',
+              checklist: ['Document chunking strategies & metadata', 'Dense embeddings vs BM25 keyword (hybrid) search', 'Cross-encoder reranking', 'Forcing inline citations & "I don\'t know" fallbacks'],
+              tools: ['pgvector', 'Qdrant', 'LangChain / LlamaIndex'],
+              resources: [
+                { type: 'Roadmap', label: 'Machine Learning Engineer Roadmap', url: 'machine-learning-roadmap.html' }
+              ]
+            },
+            {
+              id: 'pe-tools',
+              title: 'Tool Calling & Agent Loops',
+              priority: 'rec',
+              desc: 'Function schemas, parallel tool calls, and ReAct loops.',
+              overview: 'Connect LLMs to calculators, databases, and APIs using strongly-typed tool definitions.',
+              checklist: ['Writing unambiguous tool names, descriptions & params', 'Handling tool errors & retries gracefully', 'ReAct (Reason + Act) agentic loops', 'MCP (Model Context Protocol) integration'],
+              tools: ['Function Calling', 'MCP'],
+              resources: [
+                { type: 'Roadmap', label: 'Codex & Coding Agents Roadmap', url: 'codex-roadmap.html' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'pe-p3',
+          num: '03',
+          title: 'Evals, Optimization & Security',
+          subtitle: 'Measure prompt quality scientifically and defend against prompt injection.',
+          nodes: [
+            {
+              id: 'pe-evals',
+              title: 'Systematic Evals & Regression Testing',
+              priority: 'core',
+              desc: 'Golden datasets, deterministic assertions, and LLM-as-a-Judge.',
+              overview: 'Never tweak a prompt on vibes alone. Run automated eval suites on every prompt or model change.',
+              checklist: ['Building golden test sets with edge cases', 'Code-based graders (JSON validity, regex, exact match)', 'LLM-as-a-Judge rubrics & pairwise comparisons', 'Tracking cost, latency & accuracy over time'],
+              tools: ['Promptfoo', 'Braintrust', 'Langfuse'],
+              resources: [
+                { type: 'Docs', label: 'Promptfoo Evaluation Framework', url: 'https://www.promptfoo.dev/docs/intro/' }
+              ]
+            },
+            {
+              id: 'pe-sec',
+              title: 'Prompt Injection & AI Red Teaming',
+              priority: 'spec',
+              desc: 'Direct/indirect prompt injection, jailbreaks, data exfiltration, and OWASP LLM Top 10.',
+              overview: 'Untrusted web pages, emails, or PDFs can hijack an LLM\'s instructions. Design least-privilege tool boundaries.',
+              checklist: ['Direct vs Indirect Prompt Injection', 'OWASP Top 10 for LLM Applications', 'Least-privilege tool permissions & human approval gates', 'Output sanitization (preventing XSS/SQLi from LLM output)'],
+              tools: ['Garak', 'OWASP LLM Top 10'],
+              resources: [
+                { type: 'Docs', label: 'OWASP Top 10 for LLM Applications', url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/' },
+                { type: 'Roadmap', label: 'Cybersecurity Expert Roadmap', url: 'cybersecurity-roadmap.html' }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  </script>
+  <script defer src="js/rc-ui.js"></script>
+  <script defer src="js/rc-roadmap.js"></script>
+</body>
+</html>
