@@ -187,6 +187,21 @@
     .action-panel .btn:hover{opacity:.85}
     .action-sub{margin-top:14px;font-size:13px;color:color-mix(in srgb,var(--invert-fg) 72%,transparent)}
 
+    /* Room of the Week Showcase */
+    .rotw-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .rotw-icon{width:76px;height:76px;flex:none;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,.32));border:0}
+    .rotw-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .rotw-meta p{margin-top:0}
+    .rotw-meta h3{margin-top:0;font-family:var(--font-display);font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.05;letter-spacing:-.025em;color:var(--ink-strong)}
+    .rotw-meta h3 span{color:var(--app-ink)}
+    .rotw-tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+    .chip-sm{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);color:var(--muted);background:var(--bg-sunken)}
+    .chip-sm.hot{color:var(--app-ink);border-color:color-mix(in srgb,var(--app) 45%,transparent);background:color-mix(in srgb,var(--app) 10%,transparent)}
+    .rotw-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    @media(max-width:639px){.rotw-actions .btn{width:100%}}
+    .rotw-chain{display:block;margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--invert-fg) 18%,transparent);background:color-mix(in srgb,var(--invert-fg) 6%,transparent);font-family:var(--font-mono);font-size:14px;font-weight:700;line-height:1.5;color:var(--invert-fg)}
+    .rotw-sub{margin-top:12px;font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--invert-fg) 75%,transparent)}
+
     /* Footer */
     footer{border-top:1px solid var(--line)}
     .fgrid{display:grid;gap:1px;background:var(--line)}@media(min-width:768px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
@@ -212,10 +227,11 @@
           <ul>
             <li><a class="navlink active" href="index.html"><span>Home</span></a></li>
             <li><a class="navlink" href="blogs.html"><span>Blogs</span></a></li>
+            <li><a class="navlink" href="ai-security.html"><span>AI Security</span></a></li>
+            <li><a class="navlink" href="cyber-tools.html"><span>Cyber Tools</span></a></li>
             <li><a class="navlink" href="roadmaps.html"><span>Roadmaps</span></a></li>
             <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
             <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
-            <li><a class="navlink" href="contact us.html"><span>Contact</span></a></li>
             <li class="sep"><a class="navlink" href="about us.html"><span>About</span></a></li>
           </ul>
         </nav>
@@ -236,6 +252,8 @@
     <nav aria-label="Mobile">
       <a class="mlink" href="index.html"><span class="chip">Home</span></a>
       <a class="mlink" href="blogs.html">Blogs</a>
+      <a class="mlink" href="ai-security.html">AI Security</a>
+      <a class="mlink" href="cyber-tools.html">Cyber Tools</a>
       <a class="mlink" href="roadmaps.html">Roadmaps</a>
       <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
       <a class="mlink" href="CTFs.html">CTFs</a>
@@ -437,6 +455,78 @@
             </div>
             <span class="hud gcard-link">Get in Touch &rarr;</span>
           </a>
+
+          <a class="gcard" href="ai-security.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+                </span>
+                <p class="hud app-hl">NEW · 2026</p>
+              </div>
+              <h3>AI / LLM Security</h3>
+              <p>Prompt injection, indirect RAG poisoning, tool/MCP hijacking, and practical AI red-teaming methodology.</p>
+            </div>
+            <span class="hud gcard-link">Explore AI Security &rarr;</span>
+          </a>
+
+          <a class="gcard" href="cyber-tools.html" data-reveal>
+            <div>
+              <div class="gcard-top">
+                <span class="gcard-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                <p class="hud app-hl">TOOLS</p>
+              </div>
+              <h3>Interactive Cyber Tools</h3>
+              <p>Working browser CTF utilities: Base64/Hex/URL codec, password entropy checker, hash cracker demo, and port scanner sim.</p>
+            </div>
+            <span class="hud gcard-link">Launch Tools &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM OF THE WEEK -->
+    <section id="room-of-the-week">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">FEATURED</span><span class="faint" aria-hidden="true"> / </span>Room of the Week</p>
+            <p class="hud faint rhs">TryHackMe Sidequests 2026 · SQ3</p>
+          </div>
+        </div>
+        <div class="split-cta rotw-cta">
+          <div class="split-panel">
+            <div class="rotw-head">
+              <img class="rotw-icon" src="https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1795714552132" alt="SQ3: Doctors Orders" loading="lazy" referrerpolicy="no-referrer" />
+              <div class="rotw-meta">
+                <p class="hud app-hl">Room of the Week · Hard</p>
+                <h3>SQ3: Doctors <span class="app-hl">Orders</span></h3>
+              </div>
+            </div>
+            <p>
+              Trace a blackmailer across social sites via OSINT, crack a reused password, leak a DICOM AE title from a coerced screenshot, turn C-STORE metadata into a shell, and abuse a root tar wildcard.
+            </p>
+            <div class="rotw-tags">
+              <span class="chip-sm hot">Root: THM{d4shing_thr0ugh_th3_sh3ll}</span>
+              <span class="chip-sm">#osint</span>
+              <span class="chip-sm">#dicom</span>
+              <span class="chip-sm">#privesc</span>
+            </div>
+            <div class="rotw-actions">
+              <a class="btn btn-primary" href="aocsq-2026/sq3-doctors-orders-writeup.html">Read Walkthrough &rarr;</a>
+              <a class="btn btn-outline" href="https://tryhackme.com/room/sq3-doctors-orders-4dtbmvsp" target="_blank" rel="noopener">Open THM Room ↗</a>
+            </div>
+          </div>
+          <div class="action-panel">
+            <p class="hud">Attack Chain · 6 Stages</p>
+            <code class="rotw-chain">OSINT &rarr; AE Title &rarr; C-STORE RCE &rarr; tar Wildcard</code>
+            <p class="rotw-sub">Weekly spotlight featuring a full-chain Linux &amp; medical-imaging exploitation walkthrough.</p>
+            <a class="btn" href="tryhackme.html">Browse All THM Rooms</a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Remote Coders — Interactive Cyber Tools (Base64, Hash Cracker, Password &amp; Port Sim)</title>
+  <meta name="description" content="Working client-side cybersecurity & CTF tools: Base64/Hex/URL encoder & decoder, password strength & entropy checker, hash cracker demo, and port scanner simulator." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+  <style>
+    .tool-panel{background:var(--bg);padding:28px 24px;border-top:1px solid var(--line)}@media(min-width:768px){.tool-panel{padding:36px 40px}}
+    .tool-grid{display:grid;gap:16px;margin-top:20px}@media(min-width:900px){.tool-grid.two{grid-template-columns:1fr 1fr}}
+    .field-label{display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+    .tool-input,.tool-textarea,.tool-select{width:100%;border:1px solid var(--line-strong);background:var(--bg-sunken);color:var(--ink);font-family:var(--font-mono);font-size:13px;padding:12px 14px;border-radius:0;outline:none}
+    .tool-input:focus,.tool-textarea:focus,.tool-select:focus{border-color:var(--accent)}
+    .tool-textarea{min-height:126px;resize:vertical;line-height:1.6}
+    .tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+    .meter-track{height:10px;width:100%;background:var(--bg-sunken);border:1px solid var(--line);margin-top:12px;overflow:hidden}
+    .meter-fill{height:100%;width:0%;background:var(--app);transition:width .25s ease,background-color .25s ease}
+    .stat-strip{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}@media(min-width:640px){.stat-strip{grid-template-columns:repeat(4,1fr)}}
+    .stat-cell{background:var(--bg-raised);padding:14px}
+    .stat-cell .v{margin-top:6px;font-family:var(--font-display);font-weight:600;font-size:20px;color:var(--ink-strong)}
+    .scan-out{margin-top:16px;border:1px solid var(--line);background:var(--bg-sunken);padding:18px;font-family:var(--font-mono);font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre;min-height:160px;color:var(--ink)}
+    .status-note{margin-top:10px;font-family:var(--font-mono);font-size:12px;color:var(--app-ink)}
+    .status-note.err{color:#e11d48}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to tools</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="cyber-tools.html"><span>Cyber Tools</span></a></li>
+            <li><a class="navlink" href="ai-security.html"><span>AI Security</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li class="sep"><a class="navlink" href="Download Center.html"><span>Download Center</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="CTFs.html">CTF Writeups</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="cyber-tools.html"><span class="chip">Cyber Tools</span></a>
+      <a class="mlink" href="ai-security.html">AI Security</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="Download Center.html">Download Center</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="CTFs.html">CTF Writeups</a>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Interactive Cyber Tools</p>
+            <p class="hud faint rhs">100% Client-Side · Browser Lab</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <div class="app-name-row">
+              <span class="num-pill">CTF LAB</span>
+              <span class="app-wordmark">Cyber<span>Tools</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>Working <span class="app-hl">CTF</span> Utilities.</h1>
+          <p class="hero-sub" data-reveal>
+            Fast, zero-tracking browser tools built for CTF players: Base64/Hex/URL codec, password entropy checker, live hash cracker demo, and port scanner simulator.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="#codec">Base64 / Hex / URL</a>
+              <a class="btn btn-outline" href="#password">Password Checker</a>
+              <a class="btn btn-outline" href="#hash">Hash Cracker Demo</a>
+              <a class="btn btn-outline" href="#scanner">Port Scanner Sim</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ENCODER / DECODER -->
+    <section id="codec">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tool 01 · Encoder &amp; Decoder</p>
+            <p class="hud faint rhs">Base64 · Hex · URL</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <div class="tool-actions" style="margin-top:0">
+            <label class="field-label" for="codecMode" style="margin:0">Format:</label>
+            <select id="codecMode" class="tool-select" style="width:auto;min-width:160px">
+              <option value="base64">Base64 (UTF-8)</option>
+              <option value="hex">Hexadecimal</option>
+              <option value="url">URL Encode / Decode</option>
+            </select>
+            <button class="btn btn-primary" type="button" id="btnEncode">Encode &rarr;</button>
+            <button class="btn btn-outline" type="button" id="btnDecode">&larr; Decode</button>
+            <button class="btn btn-outline" type="button" id="btnSwapCodec">Swap</button>
+          </div>
+          <div class="tool-grid two">
+            <div>
+              <label class="field-label" for="codecIn">Input</label>
+              <textarea id="codecIn" class="tool-textarea" placeholder="Paste plaintext, Base64, Hex, or URL-encoded payload...">THM{rc_cyber_tools_2026}</textarea>
+            </div>
+            <div>
+              <label class="field-label" for="codecOut">Output</label>
+              <textarea id="codecOut" class="tool-textarea" readonly placeholder="Result appears here..."></textarea>
+            </div>
+          </div>
+          <p id="codecStatus" class="status-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PASSWORD STRENGTH & ENTROPY CHECKER -->
+    <section id="password">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Tool 02 · Password Strength &amp; Entropy</p>
+            <p class="hud faint rhs">Local Offline Estimator</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <label class="field-label" for="pwInput">Test Password (evaluated locally in your browser — never sent anywhere)</label>
+          <div class="tool-actions" style="margin-top:0">
+            <input id="pwInput" class="tool-input" type="password" placeholder="Type a password to analyze..." value="Gazette2026!" style="flex:1;min-width:220px" />
+            <button class="btn btn-outline" type="button" id="togglePw">Show</button>
+          </div>
+          <div class="meter-track"><div id="pwBar" class="meter-fill"></div></div>
+          <div class="stat-strip">
+            <div class="stat-cell"><p class="hud faint">Rating</p><p class="v" id="pwRating">—</p></div>
+            <div class="stat-cell"><p class="hud faint">Entropy</p><p class="v" id="pwEntropy">0 bits</p></div>
+            <div class="stat-cell"><p class="hud faint">Charset Pool</p><p class="v" id="pwPool">0</p></div>
+            <div class="stat-cell"><p class="hud faint">Est. GPU Crack (10B/s)</p><p class="v" id="pwTime">—</p></div>
+          </div>
+          <p id="pwTips" class="status-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 HASH IDENTIFIER & CRACKER DEMO -->
+    <section id="hash">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Tool 03 · Hash Identifier &amp; Cracker Demo</p>
+            <p class="hud faint rhs">MD5 · SHA-1 · SHA-256 · SHA-512</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <div class="tool-grid two">
+            <div>
+              <label class="field-label" for="hashPlain">1. Generate Hash from Plaintext</label>
+              <input id="hashPlain" class="tool-input" type="text" value="cookiecrisp" placeholder="Enter text to hash..." />
+              <div class="tool-actions">
+                <select id="hashAlgoGen" class="tool-select" style="width:auto">
+                  <option value="SHA-1">SHA-1</option>
+                  <option value="SHA-256">SHA-256</option>
+                  <option value="SHA-512">SHA-512</option>
+                  <option value="MD5">MD5</option>
+                </select>
+                <button class="btn btn-primary" type="button" id="btnGenHash">Generate Hash</button>
+              </div>
+              <p id="hashGenOut" class="status-note" style="word-break:break-all"></p>
+            </div>
+            <div>
+              <label class="field-label" for="hashTarget">2. Identify &amp; Crack Target Hash (Wordlist Demo)</label>
+              <input id="hashTarget" class="tool-input" type="text" placeholder="Paste MD5, SHA-1, or SHA-256 hash..." />
+              <div class="tool-actions">
+                <button class="btn btn-primary" type="button" id="btnCrackHash">Run Dictionary Demo</button>
+              </div>
+              <p id="hashCrackOut" class="status-note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PORT SCANNER SIMULATOR -->
+    <section id="scanner">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Tool 04 · Port Scanner Simulator</p>
+            <p class="hud faint rhs">Educational Recon Lab (No Real Packets)</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <div class="tool-actions" style="margin-top:0">
+            <select id="scanPreset" class="tool-select" style="width:auto;min-width:240px">
+              <option value="gazette">10.48.169.249 (Wareville Gazette)</option>
+              <option value="ecto1">10.10.42.19 (ECTO1-WEB Linux)</option>
+              <option value="clinic">10.10.77.31 (Hayward Clinic DICOM)</option>
+              <option value="win">10.10.99.44 (Windows Service Host)</option>
+            </select>
+            <button class="btn btn-primary" type="button" id="btnRunScan">Simulate Nmap Scan</button>
+          </div>
+          <pre id="scanOut" class="scan-out">Select a practice target above and click "Simulate Nmap Scan" to inspect open ports, banners, and CTF next steps.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="cyber-tools.html">Interactive Cyber Tools</a></li>
+            <li><a href="ai-security.html">AI / LLM Security</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="CTFs.html">CTFs</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/rc-ui.js"></script>
+  <script>
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+
+    /* 1. Base64 / Hex / URL Codec */
+    function utf8ToB64(str){
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+    function b64ToUtf8(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    function strToHex(str){
+      return Array.from(new TextEncoder().encode(str)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join(' ');
+    }
+    function hexToStr(hex){
+      var clean = hex.replace(/[^0-9a-fA-F]/g,'');
+      if(clean.length % 2 !== 0) throw new Error('Hex length must be even.');
+      var bytes = new Uint8Array(clean.length/2);
+      for(var i=0;i<clean.length;i+=2) bytes[i/2] = parseInt(clean.slice(i,i+2),16);
+      return new TextDecoder().decode(bytes);
+    }
+    function runCodec(encode){
+      var mode = $('codecMode').value, inp = $('codecIn').value, st = $('codecStatus');
+      st.classList.remove('err');
+      try{
+        var out = '';
+        if(mode === 'base64') out = encode ? utf8ToB64(inp) : b64ToUtf8(inp);
+        else if(mode === 'hex') out = encode ? strToHex(inp) : hexToStr(inp);
+        else out = encode ? encodeURIComponent(inp) : decodeURIComponent(inp);
+        $('codecOut').value = out;
+        st.textContent = (encode ? 'Encoded' : 'Decoded') + ' (' + mode.toUpperCase() + ').';
+      }catch(e){
+        st.classList.add('err');
+        st.textContent = 'Error: ' + e.message;
+      }
+    }
+    $('btnEncode').addEventListener('click', function(){ runCodec(true); });
+    $('btnDecode').addEventListener('click', function(){ runCodec(false); });
+    $('btnSwapCodec').addEventListener('click', function(){
+      var a = $('codecIn').value; $('codecIn').value = $('codecOut').value; $('codecOut').value = a;
+    });
+    runCodec(true);
+
+    /* 2. Password Strength & Entropy */
+    function evalPw(){
+      var pw = $('pwInput').value || '';
+      var pool = 0;
+      if(/[a-z]/.test(pw)) pool += 26;
+      if(/[A-Z]/.test(pw)) pool += 26;
+      if(/[0-9]/.test(pw)) pool += 10;
+      if(/[^a-zA-Z0-9]/.test(pw)) pool += 32;
+      var entropy = pw.length && pool ? Math.round(pw.length * Math.log2(pool)) : 0;
+      $('pwEntropy').textContent = entropy + ' bits';
+      $('pwPool').textContent = pool + ' chars';
+      var pct = Math.min(100, Math.round((entropy / 90) * 100));
+      var bar = $('pwBar'), rating = 'Very Weak', color = '#e11d48';
+      if(entropy >= 75){ rating = 'Strong'; color = '#12a58a'; }
+      else if(entropy >= 55){ rating = 'Good'; color = '#2d81ff'; }
+      else if(entropy >= 36){ rating = 'Fair'; color = '#f59e0b'; }
+      else if(entropy >= 20){ rating = 'Weak'; color = '#f97316'; }
+      bar.style.width = pct + '%';
+      bar.style.backgroundColor = color;
+      $('pwRating').textContent = pw.length ? rating : 'Empty';
+      var secs = pw.length && pool ? Math.pow(pool, pw.length) / 1e10 : 0;
+      var tStr = 'instant';
+      if(secs > 3153600000) tStr = 'centuries+';
+      else if(secs > 31536000) tStr = Math.round(secs/31536000) + ' yrs';
+      else if(secs > 86400) tStr = Math.round(secs/86400) + ' days';
+      else if(secs > 3600) tStr = Math.round(secs/3600) + ' hrs';
+      else if(secs > 60) tStr = Math.round(secs/60) + ' mins';
+      else if(secs >= 1) tStr = Math.round(secs) + ' secs';
+      $('pwTime').textContent = pw.length ? tStr : '—';
+      var missing = [];
+      if(pw.length < 12) missing.push('12+ chars');
+      if(!/[A-Z]/.test(pw)) missing.push('uppercase');
+      if(!/[0-9]/.test(pw)) missing.push('digits');
+      if(!/[^a-zA-Z0-9]/.test(pw)) missing.push('symbols');
+      $('pwTips').textContent = missing.length ? 'Add: ' + missing.join(', ') + '.' : 'All character classes and length checks passed.';
+    }
+    $('pwInput').addEventListener('input', evalPw);
+    $('togglePw').addEventListener('click', function(){
+      var inp = $('pwInput'), show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      this.textContent = show ? 'Hide' : 'Show';
+    });
+    evalPw();
+
+    /* 3. Hash Generator & Cracker Demo (Web Crypto + Compact MD5) */
+    function md5(str){
+      function cmn(q,a,b,x,s,t){ a=add32(add32(a,q),add32(x,t)); return add32((a<<s)|(a>>>(32-s)),b); }
+      function ff(a,b,c,d,x,s,t){ return cmn((b&c)|((~b)&d),a,b,x,s,t); }
+      function gg(a,b,c,d,x,s,t){ return cmn((b&d)|(c&(~d)),a,b,x,s,t); }
+      function hh(a,b,c,d,x,s,t){ return cmn(b^c^d,a,b,x,s,t); }
+      function ii(a,b,c,d,x,s,t){ return cmn(c^(b|(~d)),a,b,x,s,t); }
+      function add32(a,b){ return (a+b)&0xFFFFFFFF; }
+      function md5cycle(x,k){
+        var a=x[0],b=x[1],c=x[2],d=x[3];
+        a=ff(a,b,c,d,k[0],7,-680876936);d=ff(d,a,b,c,k[1],12,-389564586);c=ff(c,d,a,b,k[2],17,606105819);b=ff(b,c,d,a,k[3],22,-1044525330);
+        a=ff(a,b,c,d,k[4],7,-176418897);d=ff(d,a,b,c,k[5],12,1200080426);c=ff(c,d,a,b,k[6],17,-1473231341);b=ff(b,c,d,a,k[7],22,-45705983);
+        a=ff(a,b,c,d,k[8],7,1770035416);d=ff(d,a,b,c,k[9],12,-1958414417);c=ff(c,d,a,b,k[10],17,-42063);b=ff(b,c,d,a,k[11],22,-1990404162);
+        a=ff(a,b,c,d,k[12],7,1804603682);d=ff(d,a,b,c,k[13],12,-40341101);c=ff(c,d,a,b,k[14],17,-1502002290);b=ff(b,c,d,a,k[15],22,1236535329);
+        a=gg(a,b,c,d,k[1],5,-165796510);d=gg(d,a,b,c,k[6],9,-1069501632);c=gg(c,d,a,b,k[11],14,643717713);b=gg(b,c,d,a,k[0],20,-373897302);
+        a=gg(a,b,c,d,k[5],5,-701558691);d=gg(d,a,b,c,k[10],9,38016083);c=gg(c,d,a,b,k[15],14,-660478335);b=gg(b,c,d,a,k[4],20,-405537848);
+        a=gg(a,b,c,d,k[9],5,568446438);d=gg(d,a,b,c,k[14],9,-1019803690);c=gg(c,d,a,b,k[3],14,-187363961);b=gg(b,c,d,a,k[8],20,1163531501);
+        a=gg(a,b,c,d,k[13],5,-1444681467);d=gg(d,a,b,c,k[2],9,-51403784);c=gg(c,d,a,b,k[7],14,1735328473);b=gg(b,c,d,a,k[12],20,-1926607734);
+        a=hh(a,b,c,d,k[5],4,-378558);d=hh(d,a,b,c,k[8],11,-2022574463);c=hh(c,d,a,b,k[11],16,1839030562);b=hh(b,c,d,a,k[14],23,-35309556);
+        a=hh(a,b,c,d,k[1],4,-1530992060);d=hh(d,a,b,c,k[4],11,1272893353);c=hh(c,d,a,b,k[7],16,-155497632);b=hh(b,c,d,a,k[10],23,-1094730640);
+        a=hh(a,b,c,d,k[13],4,681279174);d=hh(d,a,b,c,k[0],11,-358537222);c=hh(c,d,a,b,k[3],16,-722521979);b=hh(b,c,d,a,k[6],23,76029189);
+        a=hh(a,b,c,d,k[9],4,-640364487);d=hh(d,a,b,c,k[12],11,-421815835);c=hh(c,d,a,b,k[15],16,530742520);b=hh(b,c,d,a,k[2],23,-995338651);
+        a=ii(a,b,c,d,k[0],6,-198630844);d=ii(d,a,b,c,k[7],10,1126891415);c=ii(c,d,a,b,k[14],15,-1416354905);b=ii(b,c,d,a,k[5],21,-57434055);
+        a=ii(a,b,c,d,k[12],6,1700485571);d=ii(d,a,b,c,k[3],10,-1894986606);c=ii(c,d,a,b,k[10],15,-1051523);b=ii(b,c,d,a,k[1],21,-2054922799);
+        a=ii(a,b,c,d,k[8],6,1873313359);d=ii(d,a,b,c,k[15],10,-30611744);c=ii(c,d,a,b,k[6],15,-1560198380);b=ii(b,c,d,a,k[13],21,1309151649);
+        a=ii(a,b,c,d,k[4],6,-145523070);d=ii(d,a,b,c,k[11],10,-1120210379);c=ii(c,d,a,b,k[2],15,718787259);b=ii(b,c,d,a,k[9],21,-343485551);
+        x[0]=add32(a,x[0]);x[1]=add32(b,x[1]);x[2]=add32(c,x[2]);x[3]=add32(d,x[3]);
+      }
+      var bytes = new TextEncoder().encode(str), n = bytes.length, state = [1732584193,-271733879,-1732584194,271733878], tail = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], i;
+      for(i=64;i<=n;i+=64){ var blk=[]; for(var j=0;j<64;j+=4) blk.push(bytes[i-64+j]+(bytes[i-64+j+1]<<8)+(bytes[i-64+j+2]<<16)+(bytes[i-64+j+3]<<24)); md5cycle(state,blk); }
+      for(i=0;i<n%64;i++) tail[i>>2] |= bytes[n-(n%64)+i] << ((i%4)<<3);
+      tail[i>>2] |= 0x80 << ((i%4)<<3);
+      if(i>55){ md5cycle(state,tail); tail=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; }
+      tail[14] = n*8; md5cycle(state,tail);
+      var hex='';
+      for(i=0;i<4;i++) for(var j=0;j<4;j++) hex += ((state[i]>>(j*8))&0xff).toString(16).padStart(2,'0');
+      return hex;
+    }
+    async function computeHash(algo, text){
+      if(algo === 'MD5') return md5(text);
+      var buf = await crypto.subtle.digest(algo, new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+    }
+    async function genHash(){
+      var h = await computeHash($('hashAlgoGen').value, $('hashPlain').value);
+      $('hashGenOut').textContent = h;
+      $('hashTarget').value = h;
+    }
+    $('btnGenHash').addEventListener('click', genHash);
+    genHash();
+
+    var WORDLIST = ['password','123456','admin','letmein','qwerty','hunter2','welcome','dragon','secret','cookiecrisp','booberry','Cherrypie1991','Gazette2026!','h0meAl0ne2026','gh05t3d@out','mcskidy','wareville','TryHackMe','supersecret','root','toor'];
+    $('btnCrackHash').addEventListener('click', async function(){
+      var target = ($('hashTarget').value || '').trim().toLowerCase(), out = $('hashCrackOut');
+      out.classList.remove('err');
+      var algo = null;
+      if(/^[0-9a-f]{32}$/.test(target)) algo = 'MD5';
+      else if(/^[0-9a-f]{40}$/.test(target)) algo = 'SHA-1';
+      else if(/^[0-9a-f]{64}$/.test(target)) algo = 'SHA-256';
+      else if(/^[0-9a-f]{128}$/.test(target)) algo = 'SHA-512';
+      else if(/^\$2[aby]\$/.test(target)){ out.textContent = 'Detected: bcrypt (slow salted hash — requires offline GPU rig).'; return; }
+      else { out.classList.add('err'); out.textContent = 'Unknown hash format (expected MD5, SHA-1, SHA-256, or SHA-512 hex).'; return; }
+
+      var t0 = performance.now(), found = null;
+      for(var i=0;i<WORDLIST.length;i++){
+        var d = await computeHash(algo, WORDLIST[i]);
+        if(d === target){ found = WORDLIST[i]; break; }
+      }
+      var ms = (performance.now() - t0).toFixed(1);
+      if(found !== null) out.textContent = 'Detected ' + algo + ' -> CRACKED: "' + found + '" (' + (i+1) + ' guesses in ' + ms + ' ms).';
+      else out.textContent = 'Detected ' + algo + ' -> Not found in ' + WORDLIST.length + '-word demo list (' + ms + ' ms).';
+    });
+
+    /* 4. Port Scanner Simulator */
+    var SCANS = {
+      gazette: [
+        'Starting Nmap 7.95 (Educational Simulator) — Target: 10.48.169.249',
+        'PORT     STATE SERVICE VERSION',
+        '22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu',
+        '80/tcp   open  http    Apache httpd 2.4.58 ((Ubuntu))',
+        '|_http-title: The Wareville Gazette',
+        '',
+        'Next CTF Steps: Run gobuster dir -u http://10.48.169.249 -w common.txt -x env'
+      ].join('\n'),
+      ecto1: [
+        'Starting Nmap 7.95 (Educational Simulator) — Target: 10.10.42.19',
+        'PORT     STATE SERVICE VERSION',
+        '22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 24.04',
+        '80/tcp   open  http    Apache httpd 2.4.58 (ECTO1 CGI)',
+        '',
+        'Next CTF Steps: Check /var/www/ecto1/call-ecto1.sh and inspect running services.'
+      ].join('\n'),
+      clinic: [
+        'Starting Nmap 7.95 (Educational Simulator) — Target: 10.10.77.31',
+        'PORT     STATE SERVICE VERSION',
+        '22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu',
+        '4242/tcp open  dicom   Orthanc DICOM C-STORE',
+        '8042/tcp open  http    Orthanc Explorer Web UI',
+        '',
+        'Next CTF Steps: Recover AE Title and test C-STORE metadata handling.'
+      ].join('\n'),
+      win: [
+        'Starting Nmap 7.95 (Educational Simulator) — Target: 10.10.99.44',
+        'PORT     STATE SERVICE       VERSION',
+        '135/tcp  open  msrpc         Microsoft Windows RPC',
+        '445/tcp  open  microsoft-ds  Windows SMB',
+        '3389/tcp open  ms-wbt-server Microsoft Terminal Services',
+        '',
+        'Next CTF Steps: Check local crash dumps, service configs, and inherited handles.'
+      ].join('\n')
+    };
+    $('btnRunScan').addEventListener('click', function(){
+      var key = $('scanPreset').value, out = $('scanOut');
+      out.textContent = 'Scanning ' + key + ' (simulated)...\n';
+      setTimeout(function(){ out.textContent = SCANS[key]; }, 350);
+    });
+  })();
+  </script>
+</body>
+</html>

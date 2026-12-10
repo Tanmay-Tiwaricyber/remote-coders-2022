@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Remote Coders" />
+  <title>Remote Coders — AI &amp; LLM Security (Prompt Injection &amp; Red-Teaming)</title>
+  <meta name="description" content="Remote Coders AI / LLM Security hub — Prompt injection, LLM hacking, AI red-teaming, agent hijacking, and practical defenses." />
+  <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="shortcut icon" href="res/web_icon.png" />
+  <script>
+    (function(){try{var t=localStorage.getItem('rc-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/rc-design.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-in">
+      <div class="hdr-left">
+        <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+          <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+          <span class="hud">Remote Coders</span>
+        </a>
+        <nav class="mainnav" aria-label="Primary">
+          <ul>
+            <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+            <li><a class="navlink active" href="ai-security.html"><span>AI Security</span></a></li>
+            <li><a class="navlink" href="cyber-tools.html"><span>Cyber Tools</span></a></li>
+            <li><a class="navlink" href="tryhackme.html"><span>THM Walkthroughs</span></a></li>
+            <li><a class="navlink" href="CTFs.html"><span>CTFs</span></a></li>
+            <li class="sep"><a class="navlink" href="Download Center.html"><span>Download Center</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hdr-right">
+        <div class="right-cluster">
+          <a class="btn btn-primary hdr-cta" href="cyber-tools.html">Open Cyber Tools</a>
+        </div>
+        <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+        <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mmenu" id="mmenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mlink" href="index.html">Home</a>
+      <a class="mlink" href="ai-security.html"><span class="chip">AI Security</span></a>
+      <a class="mlink" href="cyber-tools.html">Cyber Tools</a>
+      <a class="mlink" href="tryhackme.html">THM Walkthroughs</a>
+      <a class="mlink" href="CTFs.html">CTFs</a>
+      <a class="mlink" href="Download Center.html">Download Center</a>
+    </nav>
+    <div class="mmenu-spacer"></div>
+    <a class="mmenu-cta" href="cyber-tools.html">Open Cyber Tools</a>
+  </div>
+
+  <main id="main">
+    <!-- 01 HERO -->
+    <section id="top">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>AI &amp; LLM Security</p>
+            <p class="hud faint rhs">Prompt Injection · LLM Hacking · AI Red-Teaming</p>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="app-badge" data-reveal>
+            <div class="app-name-row">
+              <span class="num-pill">AI RED TEAM</span>
+              <span class="app-wordmark">LLM<span>Security</span></span>
+            </div>
+          </div>
+          <h1 data-reveal>AI &amp; <span class="app-hl">LLM Security</span>.</h1>
+          <p class="hero-sub" data-reveal>
+            Prompt injection, indirect context poisoning, tool &amp; MCP hijacking, and practical AI red-teaming playbooks for modern LLM applications.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="#vectors">Explore Attack Vectors</a>
+              <a class="btn btn-outline" href="aoc2026/aoc-2026-day6-writeup.html">AoC Day 6: hLLM Alone &rarr;</a>
+              <a class="btn btn-outline" href="roadmaps/prompt-engineering-roadmap.html">Prompt Roadmap</a>
+            </div>
+            <p class="hud faint">OWASP LLM Top 10 &middot; Direct &amp; Indirect Injection &middot; Agent Guardrails</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 CORE ATTACK VECTORS -->
+    <section id="vectors">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Attack Surface</p>
+            <p class="hud faint rhs">6 Core LLM Vulnerabilities</p>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 data-reveal>How attackers break <span class="app-hl">AI systems</span>.</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">LLM01</span><span class="hud faint">Direct Injection</span></div>
+            <h3>Direct Prompt Injection</h3>
+            <p>User input overrides developer system instructions via roleplay, instruction reframing, encoding (Base64/rot13), or multi-turn context drift.</p>
+            <div class="chips"><span class="chip-sm hot">#prompt-injection</span><span class="chip-sm">#jailbreak</span></div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">LLM01</span><span class="hud faint">Indirect Poisoning</span></div>
+            <h3>Indirect Context Injection</h3>
+            <p>Hidden instructions planted inside web pages, PDFs, emails, or RAG documents hijack the model when an AI assistant reads untrusted data.</p>
+            <div class="chips"><span class="chip-sm hot">#rag</span><span class="chip-sm">#indirect</span></div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">LLM07</span><span class="hud faint">System Leakage</span></div>
+            <h3>System Prompt Extraction</h3>
+            <p>Coaxing an LLM to repeat, summarize, translate, or JSON-serialize its hidden system prompt, internal API keys, or tool definitions.</p>
+            <div class="chips"><span class="chip-sm">#recon</span><span class="chip-sm">#prompt-leak</span></div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">LLM06</span><span class="hud faint">Excessive Agency</span></div>
+            <h3>Tool &amp; Agent Hijacking</h3>
+            <p>Tricking tool-calling agents or MCP servers into executing unintended shell commands, SQL queries, or exfiltrating private files via URLs.</p>
+            <div class="chips"><span class="chip-sm hot">#agents</span><span class="chip-sm">#mcp</span></div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">LLM02</span><span class="hud faint">Data Exposure</span></div>
+            <h3>Training &amp; RAG Data Leakage</h3>
+            <p>Extracting sensitive PII, internal documents, or cross-tenant records from poorly scoped vector databases or memorized model weights.</p>
+            <div class="chips"><span class="chip-sm">#pii</span><span class="chip-sm">#vector-db</span></div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <div class="gcard-top"><span class="hud app-hl">LLM05</span><span class="hud faint">Output Handling</span></div>
+            <h3>Insecure Output Handling</h3>
+            <p>Passing unvalidated LLM output directly into HTML (XSS), SQL queries (SQLi), or shell commands (RCE) without strict sanitization.</p>
+            <div class="chips"><span class="chip-sm">#xss</span><span class="chip-sm">#rce</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 RED-TEAMING & DEFENSES -->
+    <section id="methodology">
+      <span class="section-rule" aria-hidden="true"></span>
+      <div class="frame">
+        <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+        <div class="eyebrow">
+          <div class="eyebrow-in">
+            <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Red-Team &amp; Defense</p>
+            <p class="hud faint rhs">Practical Checklist</p>
+          </div>
+        </div>
+
+        <div class="walk-grid">
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Red Team</span><span class="hud faint">Testing Methodology</span></div>
+            <h3>1. Map Capabilities &amp; Trust Boundaries</h3>
+            <p>
+              Enumerate every tool, plugin, RAG source, and output sink connected to the model. Test whether untrusted external text (emails, web pages, uploaded files) enters the same context window as privileged tool calls without isolation.
+            </p>
+          </article>
+
+          <article class="wcard" data-reveal>
+            <div class="wcard-head"><span class="hud app-hl">Blue Team</span><span class="hud faint">Defense in Depth</span></div>
+            <h3>2. Enforce Deterministic Guardrails</h3>
+            <p>
+              Never rely on prompt wording alone to enforce security. Apply least-privilege permissions on every tool, require human approval for mutating actions, validate structured schemas (JSON Schema / Pydantic), and sanitize all model outputs before rendering or executing.
+            </p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Focus</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AoC 2026 Day 6: hLLM Alone</strong></td>
+                <td>Next-token prediction, hallucinations, ELF &amp; AIDE security prompting</td>
+                <td><a href="aoc2026/aoc-2026-day6-writeup.html">Read Writeup &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Prompt Engineering Roadmap</strong></td>
+                <td>Structured outputs, chain-of-thought, and prompt injection defense</td>
+                <td><a href="roadmaps/prompt-engineering-roadmap.html">Open Roadmap &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Codex &amp; Agentic AI Roadmap</strong></td>
+                <td>Tool calling, MCP sandboxing, and human-in-the-loop approval gates</td>
+                <td><a href="roadmaps/codex-roadmap.html">Open Roadmap &rarr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame">
+      <div class="fgrid">
+        <div class="fbrand">
+          <div class="hud">[ RC ] Remote Coders</div>
+          <p>An independent community for security researchers, developers, and learners. Practical writeups, engineering notes, and TryHackMe walkthroughs.</p>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Navigation</h3>
+          <ul>
+            <li><a href="ai-security.html">AI / LLM Security</a></li>
+            <li><a href="cyber-tools.html">Interactive Cyber Tools</a></li>
+            <li><a href="tryhackme.html">THM Walkthroughs</a></li>
+            <li><a href="CTFs.html">CTFs</a></li>
+          </ul>
+        </div>
+        <div class="fnav">
+          <h3 class="hud faint">Archive &amp; Info</h3>
+          <ul>
+            <li><a href="Download Center.html">Download Center</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="roadmaps.html">Roadmaps</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fbottom">
+        <p class="hud faint">&copy; 2026 Remote Coders — Independent Security &amp; Engineering Community</p>
+        <p class="hud faint">Developed by Silent Programmer</p>
+      </div>
+    </div>
+  </footer>
+  <script defer src="js/rc-ui.js"></script>
+</body>
+</html>

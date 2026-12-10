@@ -294,3 +294,18 @@ footer{border-top:1px solid var(--line)}
 .ascii-logo-sm{font-size:clamp(7.5px,1.2vw,10px);line-height:1.1}
 @keyframes rcGradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @media (prefers-reduced-motion:reduce){.ascii-logo{animation:none}}
+
+/* Room of the Week Showcase */
+.rotw-cta{border-top:0}
+.rotw-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rotw-icon{width:76px;height:76px;flex:none;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.36));border:0}
+.rotw-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rotw-meta p{margin-top:0}
+.rotw-meta h3{margin-top:0;font-size:clamp(26px,3vw,36px);line-height:1.05}
+.rotw-tags{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.rotw-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:639px){.rotw-actions .btn{width:100%}}
+.rotw-box{justify-content:space-between;gap:16px}
+.rotw-chain{display:block;margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--invert-fg) 18%,transparent);background:color-mix(in srgb,var(--invert-fg) 6%,transparent);font-family:var(--font-mono);font-size:15px;font-weight:700;line-height:1.5;color:var(--invert-fg)}
+.rotw-sub{margin-top:12px;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--invert-fg) 75%,transparent)}
+.rotw-box .btn{margin-top:8px}
