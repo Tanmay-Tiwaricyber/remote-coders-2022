@@ -50,15 +50,15 @@ window.RC_ROADMAP_CATALOG = (function(){
       phases: [
         { id: 'aie-1', num: '01', title: 'AI Foundations & Model APIs', subtitle: 'LLMs, tokens, embeddings, and pre-trained model ecosystems.', nodes: [
           n('aie-llm', 'LLM Fundamentals & Model Ecosystem', 'core', 'Open vs closed weights, tokenization, context windows, and inference parameters.', ['Tokens, context windows & pricing', 'OpenAI, Gemini, Anthropic & Open-Weight (Llama/Qwen)', 'Temperature, top-p & streaming (SSE)'], ['OpenAI API', 'Gemini API', 'Ollama'], null),
-          n('aie-prompt', 'Prompt Engineering & Structured Outputs', 'core', 'Zero/few-shot, system prompts, JSON Schema, and reasoning models.', ['System vs developer vs user messages', 'Strict JSON Schema / Pydantic outputs', 'Chain-of-Thought & prompt chaining'], ['Pydantic', 'Zod'], 'prompt-engineering-roadmap.html')
+          n('aie-prompt', 'Prompt Engineering & Structured Outputs', 'core', 'Zero/few-shot, system prompts, JSON Schema, and reasoning models.', ['System vs developer vs user messages', 'Strict JSON Schema / Pydantic outputs', 'Chain-of-Thought & prompt chaining'], ['Pydantic', 'Zod'], 'roadmaps/prompt-engineering-roadmap.html')
         ]},
         { id: 'aie-2', num: '02', title: 'RAG, Vector Databases & Agents', subtitle: 'Ground models in private data and connect external tools.', nodes: [
           n('aie-rag', 'Embeddings, Vector DBs & RAG', 'core', 'Chunking, dense/sparse hybrid search, reranking, and citations.', ['Chunking & metadata filtering', 'Vector DBs (pgvector, Qdrant, Pinecone)', 'Hybrid search (BM25 + Dense) & reranking'], ['pgvector', 'Qdrant', 'LlamaIndex'], null),
-          n('aie-agents', 'Tool Calling, Agents & MCP', 'core', 'Function calling, ReAct loops, memory, and Model Context Protocol.', ['Typed function/tool definitions', 'Multi-step agent loops & state', 'Model Context Protocol (MCP) servers'], ['MCP', 'LangGraph', 'Codex'], 'codex-roadmap.html')
+          n('aie-agents', 'Tool Calling, Agents & MCP', 'core', 'Function calling, ReAct loops, memory, and Model Context Protocol.', ['Typed function/tool definitions', 'Multi-step agent loops & state', 'Model Context Protocol (MCP) servers'], ['MCP', 'LangGraph', 'Codex'], 'roadmaps/codex-roadmap.html')
         ]},
         { id: 'aie-3', num: '03', title: 'Evals, Fine-Tuning & AI Security', subtitle: 'Measure quality, optimize cost/latency, and prevent prompt injection.', nodes: [
           n('aie-evals', 'Evals, Tracing & Observability', 'core', 'Golden datasets, LLM-as-a-Judge, latency/cost tracking, and caching.', ['Automated eval suites (Promptfoo)', 'LLM tracing (Langfuse / OpenTelemetry)', 'Semantic & prompt caching'], ['Promptfoo', 'Langfuse'], null),
-          n('aie-sec', 'AI Safety, Guardrails & Fine-Tuning', 'spec', 'Prompt injection defense, PII redaction, and LoRA fine-tuning.', ['Direct & indirect prompt injection defense', 'OWASP LLM Top 10 & input/output guardrails', 'When to fine-tune (LoRA) vs RAG'], ['OWASP LLM', 'PEFT'], 'cybersecurity-roadmap.html')
+          n('aie-sec', 'AI Safety, Guardrails & Fine-Tuning', 'spec', 'Prompt injection defense, PII redaction, and LoRA fine-tuning.', ['Direct & indirect prompt injection defense', 'OWASP LLM Top 10 & input/output guardrails', 'When to fine-tune (LoRA) vs RAG'], ['OWASP LLM', 'PEFT'], 'roadmaps/cybersecurity-roadmap.html')
         ]}
       ]
     },
@@ -73,11 +73,11 @@ window.RC_ROADMAP_CATALOG = (function(){
       phases: [
         { id: 'ag-1', num: '01', title: 'Agent Core & Tool Execution', subtitle: 'ReAct loops, tool schemas, planning, and structured state.', nodes: [
           n('ag-loop', 'Agent Architectures & Planning', 'core', 'Workflows vs autonomous agents, ReAct, Plan-and-Execute, and reflection.', ['Workflows vs autonomous agent loops', 'Task decomposition & backtracking', 'Stop conditions & max-step budgets'], ['LangGraph', 'Python'], null),
-          n('ag-tools', 'Tool Calling & MCP Integrations', 'core', 'Deterministic tool schemas, retries, sandboxing, and MCP servers.', ['Function calling & error recovery', 'Model Context Protocol (MCP)', 'Sandboxed code & shell execution'], ['MCP', 'Docker'], 'codex-roadmap.html')
+          n('ag-tools', 'Tool Calling & MCP Integrations', 'core', 'Deterministic tool schemas, retries, sandboxing, and MCP servers.', ['Function calling & error recovery', 'Model Context Protocol (MCP)', 'Sandboxed code & shell execution'], ['MCP', 'Docker'], 'roadmaps/codex-roadmap.html')
         ]},
         { id: 'ag-2', num: '02', title: 'Memory, Multi-Agent & Safety', subtitle: 'Persistent state, agent handoffs, human approvals, and evals.', nodes: [
           n('ag-mem', 'Short-Term & Long-Term Memory', 'rec', 'Context compaction, episodic memory, and vector/graph state.', ['Sliding window & context summarization', 'Persistent user/workspace memory'], ['Redis', 'pgvector'], null),
-          n('ag-eval-sec', 'Human-in-the-Loop, Security & Evals', 'core', 'Approval gates, prompt-injection isolation, and trajectory grading.', ['Approval gates for mutating actions', 'Trajectory & tool-call evaluation', 'Preventing indirect prompt injection'], ['Promptfoo', 'OpenTelemetry'], 'prompt-engineering-roadmap.html')
+          n('ag-eval-sec', 'Human-in-the-Loop, Security & Evals', 'core', 'Approval gates, prompt-injection isolation, and trajectory grading.', ['Approval gates for mutating actions', 'Trajectory & tool-call evaluation', 'Preventing indirect prompt injection'], ['Promptfoo', 'OpenTelemetry'], 'roadmaps/prompt-engineering-roadmap.html')
         ]}
       ]
     },
@@ -95,11 +95,11 @@ window.RC_ROADMAP_CATALOG = (function(){
           n('ads-stats', 'Statistics & Econometrics', 'core', 'Hypothesis testing, p-values, confidence intervals, A/B testing, and time series.', ['Hypothesis testing & A/B experiments', 'OLS assumptions & multicollinearity', 'Time series (ARIMA, seasonality)'], ['Statsmodels', 'SciPy'], null)
         ]},
         { id: 'ads-2', num: '02', title: 'Coding & Exploratory Data Analysis', subtitle: 'Python, SQL, data wrangling, and visualization.', nodes: [
-          n('ads-code', 'Python, SQL & Data Engineering', 'core', 'Pandas, Polars, DuckDB, SQL window functions, and APIs.', ['Pandas / Polars DataFrames', 'SQL CTEs & window functions', 'Data cleaning & missing-value imputation'], ['Python', 'Polars', 'DuckDB'], 'python-roadmap.html'),
+          n('ads-code', 'Python, SQL & Data Engineering', 'core', 'Pandas, Polars, DuckDB, SQL window functions, and APIs.', ['Pandas / Polars DataFrames', 'SQL CTEs & window functions', 'Data cleaning & missing-value imputation'], ['Python', 'Polars', 'DuckDB'], 'roadmaps/python-roadmap.html'),
           n('ads-viz', 'EDA & Data Visualization', 'core', 'Distributions, correlation heatmaps, outlier detection, and storytelling.', ['Univariate & bivariate analysis', 'Matplotlib, Seaborn & Plotly dashboards'], ['Matplotlib', 'Seaborn', 'Plotly'], null)
         ]},
         { id: 'ads-3', num: '03', title: 'Applied ML, Deep Learning & MLOps', subtitle: 'Predictive modeling, PyTorch, GenAI/RAG, and deployment.', nodes: [
-          n('ads-ml', 'Supervised & Unsupervised ML', 'core', 'Feature engineering, XGBoost/LightGBM, clustering, and model evaluation.', ['scikit-learn Pipelines & CV', 'XGBoost / LightGBM', 'ROC-AUC, F1 & calibration'], ['scikit-learn', 'XGBoost'], 'machine-learning-roadmap.html'),
+          n('ads-ml', 'Supervised & Unsupervised ML', 'core', 'Feature engineering, XGBoost/LightGBM, clustering, and model evaluation.', ['scikit-learn Pipelines & CV', 'XGBoost / LightGBM', 'ROC-AUC, F1 & calibration'], ['scikit-learn', 'XGBoost'], 'roadmaps/machine-learning-roadmap.html'),
           n('ads-dl', 'Deep Learning, LLMs & MLOps', 'rec', 'PyTorch, Hugging Face, RAG, MLflow tracking, and FastAPI serving.', ['PyTorch neural networks', 'LLM embeddings & RAG', 'MLflow & FastAPI deployment'], ['PyTorch', 'MLflow'], 'roadmap.html?track=mlops')
         ]}
       ]
@@ -155,7 +155,7 @@ window.RC_ROADMAP_CATALOG = (function(){
           n('mlo-pipe', 'Training Pipelines & Feature Stores', 'rec', 'Kubeflow/Airflow/Metaflow and online/offline feature parity.', ['Automated retraining pipelines', 'Feature stores (Feast)'], ['Kubeflow', 'Feast'], null)
         ]},
         { id: 'mlo-2', num: '02', title: 'Model Serving & Monitoring', subtitle: 'Low-latency inference, GPU orchestration, and drift detection.', nodes: [
-          n('mlo-serve', 'Model Serving & Inference Optimization', 'core', 'FastAPI, vLLM, Triton, ONNX, quantization, and Kubernetes.', ['REST/gRPC inference servers', 'Quantization & dynamic batching', 'Autoscaling on Kubernetes'], ['vLLM', 'Triton', 'Docker', 'Kubernetes'], 'devops-roadmap.html'),
+          n('mlo-serve', 'Model Serving & Inference Optimization', 'core', 'FastAPI, vLLM, Triton, ONNX, quantization, and Kubernetes.', ['REST/gRPC inference servers', 'Quantization & dynamic batching', 'Autoscaling on Kubernetes'], ['vLLM', 'Triton', 'Docker', 'Kubernetes'], 'roadmaps/devops-roadmap.html'),
           n('mlo-mon', 'Data & Concept Drift Monitoring', 'rec', 'Detecting distribution shifts, latency spikes, and silent accuracy decay.', ['Data drift vs concept drift', 'Canary rollouts & shadow deployments'], ['Evidently AI', 'Prometheus'], null)
         ]}
       ]
@@ -175,7 +175,7 @@ window.RC_ROADMAP_CATALOG = (function(){
         ]},
         { id: 'dj-2', num: '02', title: 'DRF, Async, Testing & Production', subtitle: 'APIs, permissions, background tasks, and deployment.', nodes: [
           n('dj-drf', 'Django REST Framework & Auth', 'core', 'Serializers, ViewSets, permissions, throttling, and JWT/session auth.', ['Serializers & ModelViewSets', 'Custom permissions & pagination'], ['DRF', 'SimpleJWT'], 'https://www.django-rest-framework.org/'),
-          n('dj-prod', 'Celery, Testing & Deployment', 'rec', 'Background tasks, pytest-django, Gunicorn/Uvicorn, and Whitenoise/Nginx.', ['pytest-django & factory_boy', 'Celery + Redis async tasks', 'Security checklist & Gunicorn deploy'], ['Celery', 'pytest-django', 'Gunicorn'], 'python-roadmap.html')
+          n('dj-prod', 'Celery, Testing & Deployment', 'rec', 'Background tasks, pytest-django, Gunicorn/Uvicorn, and Whitenoise/Nginx.', ['pytest-django & factory_boy', 'Celery + Redis async tasks', 'Security checklist & Gunicorn deploy'], ['Celery', 'pytest-django', 'Gunicorn'], 'roadmaps/python-roadmap.html')
         ]}
       ]
     },
@@ -872,7 +872,7 @@ window.RC_ROADMAP_CATALOG = (function(){
       phases: [
         { id: 'cr-1', num: '01', title: 'Review Craft & Automation', subtitle: 'Checklists, security smells, and constructive PR etiquette.', nodes: [
           n('cr-core', 'What to Look For & PR Etiquette', 'core', 'Correctness, edge cases, concurrency, error handling, and kind tone.', ['Checking invariants, boundaries & failure modes', 'Automating style/linting so humans review logic', 'Distinguishing blockers from nitpicks'], ['GitHub PRs', 'Linters'], 'https://google.github.io/eng-practices/review/'),
-          n('cr-sec', 'Security-Focused Review', 'rec', 'AuthZ checks, injection sinks, secret leaks, and dependency diffs.', ['Verifying authorization on every endpoint', 'Spotting SSRF, SQLi, XSS & path traversal'], ['Semgrep', 'git diff'], 'cybersecurity-roadmap.html')
+          n('cr-sec', 'Security-Focused Review', 'rec', 'AuthZ checks, injection sinks, secret leaks, and dependency diffs.', ['Verifying authorization on every endpoint', 'Spotting SSRF, SQLi, XSS & path traversal'], ['Semgrep', 'git diff'], 'roadmaps/cybersecurity-roadmap.html')
         ]}
       ]
     }
