@@ -224,6 +224,26 @@ tr:last-child td{border-bottom:0}
 
 footer{border-top:1px solid var(--line)}
 .fbottom{display:flex;flex-direction:column;gap:8px;padding:20px 24px}@media(min-width:768px){.fbottom{flex-direction:row;align-items:center;justify-content:space-between;padding:20px 40px}}
+.diff-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid;line-height:1}
+.diff-bars{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.diff-bars i{display:block;width:3px;border-radius:1px;background:currentColor;opacity:.25}
+.diff-bars i:nth-child(1){height:4px}
+.diff-bars i:nth-child(2){height:7px}
+.diff-bars i:nth-child(3){height:11px}
+.diff-easy{color:#16a34a;border-color:rgba(22,163,74,.45);background:rgba(22,163,74,.10)}
+.diff-easy .diff-bars i:nth-child(1){opacity:1}
+.diff-medium{color:#d97706;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12)}
+.diff-medium .diff-bars i:nth-child(1),.diff-medium .diff-bars i:nth-child(2){opacity:1}
+.diff-hard{color:#dc2626;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
+.diff-hard .diff-bars i{opacity:1}
+:root[data-theme="dark"] .diff-easy{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
+:root[data-theme="dark"] .diff-medium{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
+:root[data-theme="dark"] .diff-hard{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .diff-easy{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
+  :root:not([data-theme="light"]) .diff-medium{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
+  :root:not([data-theme="light"]) .diff-hard{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+}
 </style>
 </head>
 <body>
@@ -296,6 +316,7 @@ footer{border-top:1px solid var(--line)}
           <div class="app-name-row">
             <span class="num-pill">SQ3</span>
             <span class="app-wordmark">Doctors <span>Orders</span></span>
+            <span class="diff-badge diff-hard"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Hard</span>
           </div>
         </div>
 

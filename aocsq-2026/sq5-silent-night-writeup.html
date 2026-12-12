@@ -127,6 +127,16 @@ section{position:relative}
 .app-icon{width:96px;height:96px;border-radius:0;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.38)) drop-shadow(0 0 24px color-mix(in srgb,var(--app) 28%,transparent));border:0}@media(min-width:768px){.app-icon{width:112px;height:112px}}
 .app-name-row{display:flex;align-items:center;gap:12px}
 .num-pill{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.15em;background:var(--app);color:#000;padding:4px 8px}
+.diff-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid;line-height:1}
+.diff-bars{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.diff-bars i{display:block;width:3px;border-radius:1px;background:currentColor;opacity:.25}
+.diff-bars i:nth-child(1){height:4px}
+.diff-bars i:nth-child(2){height:7px}
+.diff-bars i:nth-child(3){height:11px}
+.diff-hard{color:#dc2626;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
+.diff-hard .diff-bars i{opacity:1}
+:root[data-theme="dark"] .diff-hard{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .diff-hard{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}}
 .app-wordmark{font-family:var(--font-display);font-weight:500;font-size:24px;letter-spacing:-.03em;color:var(--ink-strong)}
 .app-wordmark span{color:var(--app-ink)}
 
@@ -292,7 +302,7 @@ footer{border-top:1px solid var(--line)}
           <div class="app-name-row">
             <span class="num-pill">SQ5</span>
             <span class="app-wordmark">Silent <span>Night</span></span>
-            <span class="num-pill">HARD</span>
+            <span class="diff-badge diff-hard"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Hard</span>
           </div>
         </div>
 
