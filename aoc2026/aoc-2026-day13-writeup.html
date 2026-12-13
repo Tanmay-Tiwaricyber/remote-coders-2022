@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbourhood Watch — THM AoC 2026 Day 13 Writeup</title>
+<meta name="description" content="Wareville has gone dark, but McSkidy's SOC is still online. Read the records sent by town systems and decide which alert needs further investigation.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#siem"><span>SOC &amp; SIEM</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Investigation</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/socfundamentals-aoc2026-ta70kvk9k1" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="../CTFs.html">CTFs</a>
+    <a class="mlink" href="#siem">SOC &amp; SIEM</a>
+    <a class="mlink" href="#walkthrough">Investigation</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/socfundamentals-aoc2026-ta70kvk9k1" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>SOC Fundamentals &amp; SIEM Triage</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 13 Writeup · Difficulty: Easy</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/5e8dd9a4a45e18443162feab-1795529812556" alt="TryHackMe AoC 2026 Day 13 Neighbourhood Watch Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">13</span>
+            <span class="app-wordmark">Neighbourhood<span>Watch</span></span>
+            <span class="diff-badge diff-easy"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Easy</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Neighbourhood <span class="app-hl">Watch</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Wareville has gone dark, but McSkidy's SOC is still online. Read the records sent by town systems and decide which alert needs further investigation.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{EV1DENCE_B4_CL41MS}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/socfundamentals-aoc2026-ta70kvk9k1" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Difficulty: Easy &middot; Task 1–5 &middot; SIEM &middot; Alert Triage &middot; Case Hand-off &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Wareville Watch · Narrowing 2,481 Records to 1 Escalated Lead</figcaption>
+          <p class="hud faint">AoC 2026 · Day 13</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Triage Funnel · Event &rarr; Alert &rarr; Escalated Lead</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Ingestion</p>
+                <h3 style="margin-top:8px;font-size:22px">2,481 SIEM Records</h3>
+                <p style="font-size:13px">Host logs and network logs (firewall, DNS) collected into one central <code>SIEM</code> format.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Context Check</p>
+                <h3 style="margin-top:8px;font-size:22px">Close Expected Alert</h3>
+                <p style="font-size:13px"><code>HOUSE-GENERATOR</code> access at <code>08:05</code> matches the maintenance schedule &rarr; closed.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Escalate Lead</p>
+                <h3 style="margin-top:8px;font-size:22px">GRID-TRAIN-01</h3>
+                <p style="font-size:13px">Unapproved <code>10.10.24.19</code> (&times;3) then heartbeat lost &rarr; escalated (<code>THM{EV1DENCE_B4_CL41MS}</code>).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 SOC & SIEM CONCEPTS (Tasks 1-3) -->
+  <section id="siem">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 1–3 · SOC &amp; SIEM Vocabulary</p>
+          <p class="hud faint rhs">Events, Logs, Alerts &amp; Context</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>An alert is a <span class="app-hl">question</span>, not a verdict.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 1 &amp; 2</span><span class="hud faint">Host vs. Network Logs</span></div>
+          <h3>How a SIEM Collects &amp; Correlates</h3>
+          <p>
+            <strong>Host sources</strong> (laptops, workstations, servers like <code class="inline-code">SCHOOL-LAPTOP-03</code>) record local actions, while <strong>network sources</strong> (firewalls, DNS) record traffic between devices. A <strong>SIEM</strong> ingests both into one format and applies <strong>detection rules</strong> to raise alerts.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 3</span><span class="hud faint">Alert Triage</span></div>
+          <h3>Event &rarr; Log &rarr; Alert &rarr; Incident</h3>
+          <p>
+            An <strong>event</strong> is a single occurrence (like the <code class="inline-code">08:05</code> generator access); a <strong>log</strong> stores events. Checking the <strong>maintenance schedule</strong> proved the generator alert was expected activity, confirming that an alert alone never proves an incident.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 BLACKOUT INVESTIGATION & HAND-OFF (Tasks 4-5) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Tasks 4–5 · Blackout Timeline &amp; Hand-off</p>
+          <p class="hud faint rhs">Case W-1315 · GRID-TRAIN-01</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Pinning the <span class="app-hl">evidence</span> on GRID-TRAIN-01.</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Source</th>
+              <th>Destination</th>
+              <th>Result &amp; Assessment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>08:11</code></td>
+              <td><code>GRID-TRAIN-01</code></td>
+              <td><code>updates.wareville.local</code></td>
+              <td>Allowed — Approved update destination (routine).</td>
+            </tr>
+            <tr>
+              <td><code>08:12</code></td>
+              <td><code>TBFC-LAPTOP-07</code></td>
+              <td><code>GRID-TRAIN-01</code></td>
+              <td>Test account sign-in — Context lead, not proof of attack.</td>
+            </tr>
+            <tr>
+              <td><code>08:13</code></td>
+              <td><code>GRID-TRAIN-01</code></td>
+              <td><code>10.10.24.19</code></td>
+              <td><strong>Pinned:</strong> Unapproved bare IP contacted 3 times (Allowed).</td>
+            </tr>
+            <tr>
+              <td><code>08:14</code></td>
+              <td><code>GRID-TRAIN-01</code></td>
+              <td><code>soc.wareville.local</code></td>
+              <td><strong>Pinned:</strong> Controller heartbeat stopped immediately after.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 4</span><span class="hud faint">Measured Decision</span></div>
+          <h3>Escalate for Investigation</h3>
+          <p>
+            Closing the alert would discard a strong lead, while declaring a confirmed attack would claim more than the logs prove. The right call is <strong>Escalate for investigation</strong>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 5</span><span class="hud faint">Case W-1315</span></div>
+          <h3>Writing an Objective Hand-off</h3>
+          <p>
+            Separate observations from conclusions: name the asset (<code class="inline-code">GRID-TRAIN-01</code>), state the observation (contacted unapproved <code class="inline-code">10.10.24.19</code> three times before heartbeat stopped), and set the next action without guessing who caused it.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 13 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 15 / 15 Questions Solved · Easy</p>
+          <h3>Evidence before <span class="app-hl">claims</span>.</h3>
+          <p>
+            Wareville Watch narrowed 2,481 SIEM records down to 4 controller events, 2 pinned pieces of evidence, and 1 clean escalation hand-off.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>SIEM Triage</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Case Hand-off</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 5</p>
+          <code class="flag-val">THM{EV1DENCE_B4_CL41MS}</code>
+          <button class="btn" type="button" data-copy-val="THM{EV1DENCE_B4_CL41MS}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 1 · Q01</p><p class="acard-q">Which device started the normal connection?</p></div><div class="acard-a"><span class="acard-val">SCHOOL-LAPTOP-03</span><button class="copy-btn" type="button" data-copy-val="SCHOOL-LAPTOP-03">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 1 · Q02</p><p class="acard-q">Where was the connection going?</p></div><div class="acard-a"><span class="acard-val">school.wareville.local</span><button class="copy-btn" type="button" data-copy-val="school.wareville.local">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">Platform that collects logs and applies detection rules?</p></div><div class="acard-a"><span class="acard-val">SIEM</span><button class="copy-btn" type="button" data-copy-val="SIEM">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">Logs from a laptop or server are which kind of log source?</p></div><div class="acard-a"><span class="acard-val">host</span><button class="copy-btn" type="button" data-copy-val="host">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q03</p><p class="acard-q">What does a SIEM apply to collected logs?</p></div><div class="acard-a"><span class="acard-val">detection rules</span><button class="copy-btn" type="button" data-copy-val="detection rules">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q04</p><p class="acard-q">Stored record of one or more events?</p></div><div class="acard-a"><span class="acard-val">log</span><button class="copy-btn" type="button" data-copy-val="log">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">Single generator controller access before any rule matches?</p></div><div class="acard-a"><span class="acard-val">event</span><button class="copy-btn" type="button" data-copy-val="event">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Context showing the generator alert was expected?</p></div><div class="acard-a"><span class="acard-val">maintenance schedule</span><button class="copy-btn" type="button" data-copy-val="maintenance schedule">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q03</p><p class="acard-q">Does an alert alone confirm an incident happened?</p></div><div class="acard-a"><span class="acard-val">no</span><button class="copy-btn" type="button" data-copy-val="no">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q01</p><p class="acard-q">Which destination was not approved for GRID-TRAIN-01?</p></div><div class="acard-a"><span class="acard-val">10.10.24.19</span><button class="copy-btn" type="button" data-copy-val="10.10.24.19">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q02</p><p class="acard-q">What happened immediately after the repeated connections?</p></div><div class="acard-a"><span class="acard-val">heartbeat stopped</span><button class="copy-btn" type="button" data-copy-val="heartbeat stopped">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q03</p><p class="acard-q">What should McSkidy do with the alert?</p></div><div class="acard-a"><span class="acard-val">Escalate for investigation</span><button class="copy-btn" type="button" data-copy-val="Escalate for investigation">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q01</p><p class="acard-q">Is the grid activity a confirmed incident, or a lead?</p></div><div class="acard-a"><span class="acard-val">lead</span><button class="copy-btn" type="button" data-copy-val="lead">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q02</p><p class="acard-q">Should the hand-off name who caused the activity?</p></div><div class="acard-a"><span class="acard-val">no</span><button class="copy-btn" type="button" data-copy-val="no">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q03</p><p class="acard-q">Flag revealed on the case-closed screen?</p></div><div class="acard-a"><span class="acard-val">THM{EV1DENCE_B4_CL41MS}</span><button class="copy-btn" type="button" data-copy-val="THM{EV1DENCE_B4_CL41MS}">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 13 Writeup</p>
+      <p class="hud faint"><a href="../aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="../tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
