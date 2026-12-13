@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Remote Coders" />
   <title>Remote Coders — CTFs &amp; DEADFACE Writeups</title>
-  <meta name="description" content="Remote Coders CTF Hub — Complete DEADFACE CTF challenge writeups: Reverse Engineering, SQL Injection (SkyWave), and Misc challenges." />
+  <meta name="description" content="Remote Coders CTF Hub — Complete DEADFACE CTF 2026 &amp; 2024 challenge writeups across Reverse Engineering, PWN, Web, Crypto, OSINT, Forensics, SQL, and Misc." />
   <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
   <link rel="shortcut icon" href="res/web_icon.png" />
@@ -41,7 +41,7 @@
       </div>
       <div class="hdr-right">
         <div class="right-cluster">
-          <a class="btn btn-primary hdr-cta" href="blogs/deadfacectf2024.html">DEADFACE Hub</a>
+          <a class="btn btn-primary hdr-cta" href="blogs/deadfacectf2026.html">DEADFACE 2026</a>
         </div>
         <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
         <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
@@ -62,7 +62,7 @@
       <a class="mlink" href="about us.html">About</a>
     </nav>
     <div class="mmenu-spacer"></div>
-    <a class="mmenu-cta" href="blogs/deadfacectf2024.html">DEADFACE Hub</a>
+    <a class="mmenu-cta" href="blogs/deadfacectf2026.html">DEADFACE 2026</a>
   </div>
 
   <main id="main">
@@ -73,49 +73,666 @@
         <div class="eyebrow">
           <div class="eyebrow-in">
             <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>CTFs &amp; Competitions</p>
-            <p class="hud faint rhs">DEADFACE CTF · 7 Challenges</p>
+            <p class="hud faint rhs">DEADFACE CTF · 75 Challenges</p>
           </div>
         </div>
 
         <div class="hero-center">
           <div class="app-badge" data-reveal>
-            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">,-.----.     ,----..   
-\    /  \   /   /   \  
-;   :    \ |   :     : 
-|   | .\ : .   |  ;. / 
-.   : |: | .   ; /--`  
-|   |  \ : ;   | ;     
-|   : .  / |   : |     
-;   | |  \ .   | '___  
-|   | ;\  \'   ; : .'| 
-:   ' | \.''   | '/  : 
-:   : :-'  |   :    /  
-|   |.'     \   \ .'   
-`---'        `---`     </pre>
+            <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">    ,-.----.     ,----..   
+    \    /  \   /   /   \  
+    ;   :    \ |   :     : 
+    |   | .\ : .   |  ;. / 
+    .   : |: | .   ; /--`  
+    |   |  \ : ;   | ;     
+    |   : .  / |   : |     
+    ;   | |  \ .   | '___  
+    |   | ;\  \'   ; : .'| 
+    :   ' | \.''   | '/  : 
+    :   : :-'  |   :    /  
+    |   |.'     \   \ .'   
+    `---'        `---`     </pre>
             <div class="app-name-row">
               <span class="num-pill">CTF</span>
               <span class="app-wordmark">DEAD<span>FACE</span></span>
             </div>
           </div>
           <h1 data-reveal>CTF WRITEUPS</h1>
-          <p class="hero-sub" data-reveal>All DEADFACE CTF challenge writeups — Reverse Engineering, SQL Injection (SkyWave), and Misc puzzles with step-by-step methodology.</p>
+          <p class="hero-sub" data-reveal>All DEADFACE CTF 2026 (69 challenges) and DEADFACE CTF 2024 writeups — Reverse Engineering, PWN, Web, Crypto, OSINT, Forensics, Traffic Analysis, Database, and Misc puzzles.</p>
+          <div class="hero-actions" data-reveal>
+            <div class="btnrow">
+              <a class="btn btn-primary" href="blogs/deadfacectf2026.html">DEADFACE 2026 Hub</a>
+              <a class="btn btn-outline" href="blogs/deadfacectf2024.html">DEADFACE 2024 Hub</a>
+            </div>
+          </div>
         </div>
 
         <div class="toolbar">
           <div class="toolbar-in">
-            <input id="search" class="search-input" type="search" placeholder="Search DEADFACE challenges, tags..." aria-label="Search DEADFACE challenges, tags..." />
-            <div class="tag-bar" role="toolbar" aria-label="Filter by tag"><button class="tag-btn" type="button" data-tag="deadface">#deadface</button><button class="tag-btn" type="button" data-tag="rev">#rev</button><button class="tag-btn" type="button" data-tag="sql">#sql</button><button class="tag-btn" type="button" data-tag="misc">#misc</button><button class="tag-btn" type="button" data-tag="skywave">#skywave</button></div>
+            <input id="search" class="search-input" type="search" placeholder="Search DEADFACE challenges, categories, tags..." aria-label="Search DEADFACE challenges, tags..." />
+            <div class="tag-bar" role="toolbar" aria-label="Filter by tag"><button class="tag-btn" type="button" data-tag="deadface2026">#deadface2026</button><button class="tag-btn" type="button" data-tag="rev">#rev</button><button class="tag-btn" type="button" data-tag="pwn">#pwn</button><button class="tag-btn" type="button" data-tag="web">#web</button><button class="tag-btn" type="button" data-tag="crypto">#crypto</button><button class="tag-btn" type="button" data-tag="osint">#osint</button><button class="tag-btn" type="button" data-tag="forensics">#forensics</button><button class="tag-btn" type="button" data-tag="stego">#stego</button><button class="tag-btn" type="button" data-tag="traffic">#traffic</button><button class="tag-btn" type="button" data-tag="database">#database</button><button class="tag-btn" type="button" data-tag="mobile">#mobile</button><button class="tag-btn" type="button" data-tag="hostbusters">#hostbusters</button><button class="tag-btn" type="button" data-tag="brain-scans">#brain-scans</button><button class="tag-btn" type="button" data-tag="demonne">#demonne</button><button class="tag-btn" type="button" data-tag="sql">#sql</button><button class="tag-btn" type="button" data-tag="misc">#misc</button></div>
           </div>
         </div>
 
         <div class="grid-3">
-          <a class="gcard" href="blogs/deadface/cereal-killer-01-deadface-writeup.html" data-filter-card data-tags="rev reverse deadface rc4 base64 cereal killer" data-reveal>
+          <a class="gcard" href="blogs/deadface2026/a-pirates-life-for-me-part1-deadface2026.html" data-filter-card data-tags="deadface deadface2026 network pcap traffic traffic analysis" data-reveal>
             <div>
-              <div class="gcard-thumb contain"><img src="https://deadface.sfo3.cdn.digitaloceanspaces.com/2026/img/wayfinder/cerealkiller01.jpg" alt="Cereal Killer 01 — DEADFACE CTF" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">19 Oct 2026 &bull; Reverse</span><span class="hud app-hl">NEW</span></div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Traffic Analysis</span><span class="hud app-hl">25 pts</span></div>
+              <h3>A Pirate&#x27;s Life for Me: Part 1</h3>
+              <p>We got a pcap from a university cafe, and the description drops a weird detail: the barista saw someone using &quot;a browser they&#x27;ve never seen before&quot;. That&#x27;s...</p>
+              <div class="chips"><span class="chip-sm hot">#traffic</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/admitted-under-another-name-deadface2026.html" data-filter-card data-tags="database deadface deadface2026 sql" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Database</span><span class="hud app-hl">15 pts</span></div>
+              <h3>Admitted Under Another Name</h3>
+              <p>Aurora Health&#x27;s dumped patient registry hides a VIP who checked in under a fake name. Find their real MRN.</p>
+              <div class="chips"><span class="chip-sm hot">#database</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/alice-and-bob-would-like-a-word-deadface2026.html" data-filter-card data-tags="deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; OSINT</span><span class="hud app-hl">75 pts</span></div>
+              <h3>Alice and Bob Would Like a Word</h3>
+              <p>The description rants about privacy and ends with &quot;why on earth would you just leave your keys out in the open like that?&quot; Combined with the Alice &amp; Bob naming,...</p>
+              <div class="chips"><span class="chip-sm hot">#osint</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/art-heist-the-forgery-deadface2026.html" data-filter-card data-tags="deadface deadface2026 forensics" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Forensics</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Art Heist: The Forgery</h3>
+              <p>A ZIP of five painting scans. One of them is LAMIA&#x27;s forgery.</p>
+              <div class="chips"><span class="chip-sm hot">#forensics</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/bad-calibration-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">210 pts</span></div>
+              <h3>Bad Calibration</h3>
+              <p>The CS-9000 refuses to scan unless its calibration file passes an integrity check. Prove the check is worthless: tamper the calibration, keep the check green,...</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/bad-guys-be-bad-deadface2026.html" data-filter-card data-tags="deadface deadface2026 network pcap traffic traffic analysis" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Traffic Analysis</span><span class="hud app-hl">350 pts</span></div>
+              <h3>Bad Guys Be Bad</h3>
+              <p>A pcap of C2 traffic. The exfil config is hiding in plain sight, the data&#x27;s in DNS, and it&#x27;s all wrapped up.</p>
+              <div class="chips"><span class="chip-sm hot">#traffic</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/bedside-manner-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">15 pts</span></div>
+              <h3>Bedside Manner</h3>
+              <p>The hospital kiosk web app. Something&#x27;s left in the source.</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/cache-money-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">150 pts</span></div>
+              <h3>Cache Money</h3>
+              <p>The scheduled task (WindowsTelemetryCheck) launches a PowerShell script from an unusual directory. What&#x27;s the script&#x27;s full Windows path?</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/car-crash-deadface2026.html" data-filter-card data-tags="deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; OSINT</span><span class="hud app-hl">50 pts</span></div>
+              <h3>Car Crash</h3>
+              <p>One photo of a traffic accident with a commercial truck. Figure out which company owns the truck and when that company was founded. Flag is the founding date:...</p>
+              <div class="chips"><span class="chip-sm hot">#osint</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface/cereal-killer-01-deadface-writeup.html" data-filter-card data-tags="deadface deadface2026 rev reverse reverse engineering" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Reverse Engineering</span><span class="hud app-hl">50 pts</span></div>
               <h3>Cereal Killer 01</h3>
-              <p>Recover the password, decode the custom Base64 payload, decrypt it with RC4, and extract the flag from the hidden image.</p>
-              <div class="chips"><span class="chip-sm hot">#rev</span><span class="chip-sm">#deadface</span><span class="chip-sm">#rc4</span></div>
+              <p>A tinyurl link. What&#x27;s behind it: a 32-bit x86 ELF.</p>
+              <div class="chips"><span class="chip-sm hot">#rev</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/cereal-killer-02-deadface2026.html" data-filter-card data-tags="deadface deadface2026 rev reverse reverse engineering" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Reverse Engineering</span><span class="hud app-hl">150 pts</span></div>
+              <h3>Cereal Killer 02</h3>
+              <p>A 7z that opens with password KlippyAI (contents: the Linux binary, a Windows one, and a &quot;surprise&quot; KlippyAI .NET exe — I never ran that, static analysis of the...</p>
+              <div class="chips"><span class="chip-sm hot">#rev</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/cereal-killer-03-deadface2026.html" data-filter-card data-tags="deadface deadface2026 rev reverse reverse engineering" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Reverse Engineering</span><span class="hud app-hl">500 pts</span></div>
+              <h3>Cereal Killer 03</h3>
+              <p>The Reptilians edition of the Cereal Killer series. A tinyurl (https://tinyurl.com/2j5jvbdn) hides the CDN link to re03-win-x64.bin (Windows x64 PE, 145KB) — the...</p>
+              <div class="chips"><span class="chip-sm hot">#rev</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/chatty-cathy-deadface2026.html" data-filter-card data-tags="deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; OSINT</span><span class="hud app-hl">15 pts</span></div>
+              <h3>Chatty Cathy</h3>
+              <p>Find what lamia415 is blabbing about on GhostTown.</p>
+              <div class="chips"><span class="chip-sm hot">#osint</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/conduct-unbecoming-deadface2026.html" data-filter-card data-tags="deadface deadface2026 steg steganography stego" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Steganography</span><span class="hud app-hl">75 pts</span></div>
+              <h3>Conduct Unbecoming</h3>
+              <p>A &quot;recovered document&quot; from Night Veil University: a Student Conduct Notice for Cornelius Kellerman. We need the asset-id used to create the document.</p>
+              <div class="chips"><span class="chip-sm hot">#stego</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/crown-jewels-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">75 pts</span></div>
+              <h3>Crown Jewels</h3>
+              <p>The attacker copied several documents off the executive share. What was the first PDF read?</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/cursed-library-deadface2026.html" data-filter-card data-tags="binary deadface deadface2026 pwn" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; PWN</span><span class="hud app-hl">235 pts</span></div>
+              <h3>Cursed Library</h3>
+              <p>Remote: 159.65.228.107:5004. The zip is 537MB of noise: the real ELF is only ~33KB (the rest is a giant random blob appended after the section headers — ignore...</p>
+              <div class="chips"><span class="chip-sm hot">#pwn</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/cursed-mirror-deadface2026.html" data-filter-card data-tags="binary deadface deadface2026 pwn" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; PWN</span><span class="hud app-hl">150 pts</span></div>
+              <h3>Cursed Mirror</h3>
+              <p>Remote: 159.65.228.107:5003. Menu-driven binary; option 2 is where it breaks.</p>
+              <div class="chips"><span class="chip-sm hot">#pwn</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/dangerous-capability-deadface2026.html" data-filter-card data-tags="deadface deadface2026 hostbusters linux priv-esc" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Hostbusters</span><span class="hud app-hl">300 pts</span></div>
+              <h3>Dangerous Capability</h3>
+              <p>lilith left &quot;crypto tooling&quot; lying around charon. One of those tools was granted a Linux capability it should never have had. Use it to become the next user.</p>
+              <div class="chips"><span class="chip-sm hot">#hostbusters</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/data-go-brrrrr-deadface2026.html" data-filter-card data-tags="deadface deadface2026 network pcap traffic traffic analysis" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Traffic Analysis</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Data Go Brrrrr</h3>
+              <p>Small pcap (about 3KB). Someone&#x27;s pinging 10.10.14.7 from 192.168.1.50 — a lot.</p>
+              <div class="chips"><span class="chip-sm hot">#traffic</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/decode-dle-deadface2026.html" data-filter-card data-tags="crypto deadface deadface2026 dle — cryptography" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; DLE — Cryptography</span><span class="hud app-hl">25 pts</span></div>
+              <h3>DECODE</h3>
+              <p>Don&#x27;t be fooled by the name — the &quot;Decoddle&quot; image isn&#x27;t a colored-squares puzzle, it&#x27;s a classic logic lock puzzle (the kind where you guess a 3-digit code from...</p>
+              <div class="chips"><span class="chip-sm hot">#crypto</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/diagnosis-deadface2026.html" data-filter-card data-tags="de monne slayer deadface deadface2026 demonne web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Slayer</span><span class="hud app-hl">100 pts</span></div>
+              <h3>Diagnosis</h3>
+              <p>Same De Monne APK. The developer suspected a &quot;hidden activity due to manifest misconfiguration&quot;. He was right.</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/do-people-still-fax-in-2026-deadface2026.html" data-filter-card data-tags="deadface deadface2026 web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Web</span><span class="hud app-hl">100 pts</span></div>
+              <h3>Do People Still Fax in 2026? (3 of 4 series)</h3>
+              <p>&quot;Websites with documents. Exposure of files are always nasty little vulnerabilities. Find a document that doesn&#x27;t belong to you.&quot; Same Health Spark app at...</p>
+              <div class="chips"><span class="chip-sm hot">#web</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/doctor-appointment-deadface2026.html" data-filter-card data-tags="deadface deadface2026 web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Web</span><span class="hud app-hl">26 pts</span></div>
+              <h3>Doctor Appointment (1 of 4 series)</h3>
+              <p>The Health Spark Employer Portal at http://45.79.200.170:3000. Part 1 of the series — get in.</p>
+              <div class="chips"><span class="chip-sm hot">#web</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/dont-leave-me-hanging-deadface2026.html" data-filter-card data-tags="deadface deadface2026 network pcap traffic traffic analysis" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Traffic Analysis</span><span class="hud app-hl">500 pts</span></div>
+              <h3>Don&#x27;t Leave Me Hanging</h3>
+              <p>The help desk subnet (10.20.200.0/24) runs an Asterisk PBX. All the call traffic is encrypted twice: SIP over TLS, media over SRTP. Somewhere in there, an...</p>
+              <div class="chips"><span class="chip-sm hot">#traffic</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/down-the-rabbit-hole-deadface2026.html" data-filter-card data-tags="aurora aurora patient zero deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Aurora Patient Zero</span><span class="hud app-hl">10 pts</span></div>
+              <h3>Down the Rabbit Hole</h3>
+              <p>Continue examining the Patient Portal app (same IPA as Info Leaks). &quot;The application relies heavily on a unique...&quot; — find the patient&#x27;s ID.</p>
+              <div class="chips"><span class="chip-sm hot">#aurora</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/dump-it-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">150 pts</span></div>
+              <h3>Dump It</h3>
+              <p>Same hospital kiosk as Bedside Manner — but now we need to dump the patient data from the hidden maintenance console.</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/exfiltration-deadface2026.html" data-filter-card data-tags="deadface deadface2026 steg steganography stego" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Steganography</span><span class="hud app-hl">75 pts</span></div>
+              <h3>Exfiltration</h3>
+              <p>The ZIP unpacks to 20 JPEGs (image_01.jpg ... image_20.jpg), all tiny and boring. No appended data after EOI, no steghide password, nothing.</p>
+              <div class="chips"><span class="chip-sm hot">#stego</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/factory-settings-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Factory Settings</h3>
+              <p>The ScanWorks kiosk login wants real technician credentials. &quot;Nobody ever changes the defaults the vendor ships with.&quot;</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/file-dump-01-deadface2026.html" data-filter-card data-tags="deadface deadface2026 steg steganography stego" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Steganography</span><span class="hud app-hl">10 pts</span></div>
+              <h3>File Dump 01</h3>
+              <p>The ZIP has someone&#x27;s personal documents (notes.docx, resume.docx, reminders.docx). We need the DEADFACE alias of whoever exfiltrated them.</p>
+              <div class="chips"><span class="chip-sm hot">#stego</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/foothold-on-charon-deadface2026.html" data-filter-card data-tags="deadface deadface2026 hostbusters linux priv-esc" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Hostbusters</span><span class="hud app-hl">10 pts</span></div>
+              <h3>Foothold on Charon</h3>
+              <p>Note: Charon was reset for the final wave — same solve, new flag text (the original flag was deadface{f00th0ld_0n_ch4r0n}). DEADFACE runs an internal ops/staging...</p>
+              <div class="chips"><span class="chip-sm hot">#hostbusters</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/ghost-of-squares-past-deadface2026.html" data-filter-card data-tags="deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; OSINT</span><span class="hud app-hl">150 pts</span></div>
+              <h3>Ghost of Squares Past</h3>
+              <p>Five clues around Savannah&#x27;s historic squares, arranged as a compass (N/E/S/W + center). First four: the year each square was established. Fifth: the surname on...</p>
+              <div class="chips"><span class="chip-sm hot">#osint</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/git-good-deadface2026.html" data-filter-card data-tags="deadface deadface2026 hostbusters linux priv-esc" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Hostbusters</span><span class="hud app-hl">100 pts</span></div>
+              <h3>Git Good</h3>
+              <p>As deephax (creds from Looking Back&#x27;s .bash_history leak), you can see this member keeps a little tooling project in his home directory. &quot;deephax swears he...</p>
+              <div class="chips"><span class="chip-sm hot">#hostbusters</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/hail-caesar-deadface2026.html" data-filter-card data-tags="crypto cryptography deadface deadface2026" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Cryptography</span><span class="hud app-hl">5 pts</span></div>
+              <h3>Hail Caesar</h3>
+              <p>A photo of sticky notes next to a computer. The handwritten note reads: `` Zl qbt&#x27;f anzr vf Bqva ``</p>
+              <div class="chips"><span class="chip-sm hot">#crypto</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/hard-kept-secrets-deadface2026.html" data-filter-card data-tags="de monne slayer deadface deadface2026 demonne web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Slayer</span><span class="hud app-hl">20 pts</span></div>
+              <h3>Hard Kept Secrets</h3>
+              <p>The De Monne Financial APK hides an internal API token. Straight decompilation almost works — emphasis on almost.</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/headshot-deadface2026.html" data-filter-card data-tags="deadface deadface2026 steg steganography stego" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Steganography</span><span class="hud app-hl">10 pts</span></div>
+              <h3>Headshot</h3>
+              <p>The download is a ZIP with four PNGs: headshot001-003 plus an extra headshot003.png_original. That naming basically tells you which file was tampered with.</p>
+              <div class="chips"><span class="chip-sm hot">#stego</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/heavy-hand-deadface2026.html" data-filter-card data-tags="database deadface deadface2026 sql" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Database</span><span class="hud app-hl">100 pts</span></div>
+              <h3>Heavy Hand</h3>
+              <p>Aurora Health, part three: which prescriber is handing out way too many Schedule II drugs, and what&#x27;s their DEA number?</p>
+              <div class="chips"><span class="chip-sm hot">#database</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/hidden-in-plain-task-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">75 pts</span></div>
+              <h3>Hidden in Plain Task</h3>
+              <p>The attacker left persistence on Nathan&#x27;s workstation: a registered scheduled task. What&#x27;s its exact name?</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/hidden-loot-box-deadface2026.html" data-filter-card data-tags="deadface deadface2026 steg steganography stego" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Steganography</span><span class="hud app-hl">15 pts</span></div>
+              <h3>Hidden Loot Box</h3>
+              <p>&quot;Never judge a book by its cover.&quot; A single page at http://45.79.200.170:3001/ showing a loot box.</p>
+              <div class="chips"><span class="chip-sm hot">#stego</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/hooked-deadface2026.html" data-filter-card data-tags="deadface deadface2026 forensics" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Forensics</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Hooked</h3>
+              <p>A Chrome profile dump (History, Login Data, Cache) for DEMONNE-WS04, user Fletcher Kampeter. We need the URL he got hooked on — the phishing link.</p>
+              <div class="chips"><span class="chip-sm hot">#forensics</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/info-leaks-deadface2026.html" data-filter-card data-tags="aurora aurora patient zero deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Aurora Patient Zero</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Info Leaks</h3>
+              <p>Aurora Health is getting hit by highly targeted phishing against its patients. Where&#x27;s the attacker getting accurate patient info?</p>
+              <div class="chips"><span class="chip-sm hot">#aurora</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/infrequent-emojis-deadface2026.html" data-filter-card data-tags="crypto cryptography deadface deadface2026" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Cryptography</span><span class="hud app-hl">90 pts</span></div>
+              <h3>Infrequent Emojis</h3>
+              <p>spookyboi&#x27;s DoomScroll post 252: a big image plus emoji-coded comments underneath.</p>
+              <div class="chips"><span class="chip-sm hot">#crypto</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/inside-man-deadface2026.html" data-filter-card data-tags="de monne slayer deadface deadface2026 demonne web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Slayer</span><span class="hud app-hl">20 pts</span></div>
+              <h3>Inside Man</h3>
+              <p>Same De Monne APK as Hard Kept Secrets. This time: the backdoor account.</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/it-but-a-wee-bit-reverse-deadface2026.html" data-filter-card data-tags="deadface deadface2026 rev reverse reverse engineering" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Reverse Engineering</span><span class="hud app-hl">15 pts</span></div>
+              <h3>It But A Wee Bit Reverse</h3>
+              <p>A small x86-64 ELF, not stripped, built from crackme2.c.</p>
+              <div class="chips"><span class="chip-sm hot">#rev</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/keypad-oracle-deadface2026.html" data-filter-card data-tags="android deadface deadface2026 mobile" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Mobile</span><span class="hud app-hl">200 pts</span></div>
+              <h3>Keypad Oracle</h3>
+              <p>The download unzips to a macOS app bundle (Keypad-Oracle.app, an iOS simulator build). The main binary is a SwiftUI stub — the real logic is in...</p>
+              <div class="chips"><span class="chip-sm hot">#mobile</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/lilith-deadface2026.html" data-filter-card data-tags="deadface deadface2026 hostbusters linux priv-esc" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Hostbusters</span><span class="hud app-hl">250 pts</span></div>
+              <h3>Lilith</h3>
+              <p>&quot;sunstalker was granted a narrow permission &#x27;to help another member run a job.&#x27; Narrow permissions on the wrong binary aren&#x27;t narrow at all.&quot;</p>
+              <div class="chips"><span class="chip-sm hot">#hostbusters</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/live-boot-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">50 pts</span></div>
+              <h3>Live Boot</h3>
+              <p>&quot;Hospitals staff insists there&#x27;s no way to access the device&#x27;s OS. DEADFACE utilized keys that aren&#x27;t in the Field Manual.&quot;</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/locked-or-not-deadface2026.html" data-filter-card data-tags="android deadface deadface2026 mobile" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Mobile</span><span class="hud app-hl">150 pts</span></div>
+              <h3>Locked... or Not?</h3>
+              <p>A tiny APK (df-securenotes.apk, ~11KB) with a &quot;secure notes&quot; app. The note dialog shows &quot;Access denied&quot; no matter what password you type.</p>
+              <div class="chips"><span class="chip-sm hot">#mobile</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/looking-back-deadface2026.html" data-filter-card data-tags="deadface deadface2026 hostbusters linux priv-esc" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Hostbusters</span><span class="hud app-hl">30 pts</span></div>
+              <h3>Looking Back</h3>
+              <p>Note: Charon was reset for the final wave — same solve, new flag text (the original flag was deadface{h1st0ry_r3m3mb3rs_4ll}). Same Charon box (the disposable...</p>
+              <div class="chips"><span class="chip-sm hot">#hostbusters</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/name-to-a-face-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">10 pts</span></div>
+              <h3>Name to a Face</h3>
+              <p>After the poisoned name answer (from Uninvited Guest), Nathan&#x27;s workstation tried to authenticate over SMB. Which username did it send?</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/no-holding-back-deadface2026.html" data-filter-card data-tags="de monne slayer deadface deadface2026 demonne web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Slayer</span><span class="hud app-hl">210 pts</span></div>
+              <h3>No Holding Back</h3>
+              <p>Same De Monne APK. &quot;Details from pretty much any user they want, without knowing the user or their password&quot; — that sentence is an IDOR.</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/on-schedule-deadface2026.html" data-filter-card data-tags="deadface deadface2026 hostbusters linux priv-esc" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Hostbusters</span><span class="hud app-hl">200 pts</span></div>
+              <h3>On Schedule</h3>
+              <p>gh0st404 maintains a nightly collector script on charon. Somebody else&#x27;s account runs it on a schedule. Use that to become the next user.</p>
+              <div class="chips"><span class="chip-sm hot">#hostbusters</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/prying-eyes-deadface2026.html" data-filter-card data-tags="database deadface deadface2026 sql" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Database</span><span class="hud app-hl">55 pts</span></div>
+              <h3>Prying Eyes</h3>
+              <p>Aurora Health series. Someone&#x27;s been snooping on a VIP patient. Challenge 18 gave us the VIP&#x27;s MRN: AH-0044719.</p>
+              <div class="chips"><span class="chip-sm hot">#database</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/public-offering-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">75 pts</span></div>
+              <h3>Public Offering</h3>
+              <p>The rogue Kali device sent a ZIP archive outside the corporate network. Which public IP and TCP port received it?</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/real-pain-in-the-prostate-deadface2026.html" data-filter-card data-tags="deadface deadface2026 web" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Web</span><span class="hud app-hl">50 pts</span></div>
+              <h3>Real Pain in the Prostate (2 of 4 series)</h3>
+              <p>We&#x27;re inside Health Spark (http://45.79.200.170:3000) from Doctor Appointment. Now get data we shouldn&#x27;t see.</p>
+              <div class="chips"><span class="chip-sm hot">#web</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/return-to-sender-deadface2026.html" data-filter-card data-tags="deadface deadface2026 network pcap traffic traffic analysis" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Traffic Analysis</span><span class="hud app-hl">80 pts</span></div>
+              <h3>Return to Sender</h3>
+              <p>A compromised host is shipping stolen data out disguised as ordinary web traffic. Find it and piece it back together.</p>
+              <div class="chips"><span class="chip-sm hot">#traffic</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/schedule-of-concern-deadface2026.html" data-filter-card data-tags="database deadface deadface2026 sql" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Database</span><span class="hud app-hl">20 pts</span></div>
+              <h3>Schedule of Concern</h3>
+              <p>Aurora Health&#x27;s pharmacy formulary was leaked. Baseline question: how many of the drugs are DEA Schedule II?</p>
+              <div class="chips"><span class="chip-sm hot">#database</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/second-opinion-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">50 pts</span></div>
+              <h3>Second Opinion</h3>
+              <p>The touchscreen redacts the current patient to initials and a masked MRN. But the device has maintenance ports &quot;not locked or concealed with a plate&quot; — and the...</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/second-shift-deadface2026.html" data-filter-card data-tags="crypto cryptography deadface deadface2026" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Cryptography</span><span class="hud app-hl">90 pts</span></div>
+              <h3>Second Shift</h3>
+              <p>ZeroTrace pulled several files off a DEADFACE relay server used by mort1cia: one transmission preserved before AND after processing, plus a second outbound...</p>
+              <div class="chips"><span class="chip-sm hot">#crypto</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/signals-from-the-skull-deadface2026.html" data-filter-card data-tags="brain scans brain-scans deadface deadface2026 forensics linux" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Brain Scans</span><span class="hud app-hl">300 pts</span></div>
+              <h3>Signals from the Skull</h3>
+              <p>The CS-9000 leaks data over BLE. Sniff it, find the maintenance-log characteristic dribbling out a few bytes at a time, reassemble and decode.</p>
+              <div class="chips"><span class="chip-sm hot">#brain-scans</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/skeleton-key-deadface2026.html" data-filter-card data-tags="binary deadface deadface2026 pwn" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; PWN</span><span class="hud app-hl">125 pts</span></div>
+              <h3>Skeleton Key</h3>
+              <p>Remote: 159.65.228.107:5002. Same setup as The Crypt, but this time there&#x27;s a lock to pick with a ROP chain.</p>
+              <div class="chips"><span class="chip-sm hot">#pwn</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/the-attending-deadface2026.html" data-filter-card data-tags="database deadface deadface2026 sql" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Database</span><span class="hud app-hl">40 pts</span></div>
+              <h3>The Attending</h3>
+              <p>The VIP patient (is_vip = 1) had exactly one inpatient admission in November 2025. Which physician signed off on that stay?</p>
+              <div class="chips"><span class="chip-sm hot">#database</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/the-crypt-deadface2026.html" data-filter-card data-tags="binary deadface deadface2026 pwn" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; PWN</span><span class="hud app-hl">100 pts</span></div>
+              <h3>The Crypt</h3>
+              <p>Remote: 159.65.228.107:5001. Simple binary, classic bugs.</p>
+              <div class="chips"><span class="chip-sm hot">#pwn</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/the-original-reading-deadface2026.html" data-filter-card data-tags="database deadface deadface2026 sql" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Database</span><span class="hud app-hl">70 pts</span></div>
+              <h3>The Original Reading</h3>
+              <p>Aurora Health again — this time the clinical trials EDC audit trail. Someone changed a primary efficacy result during the Veltrexa Phase III trial, and we need...</p>
+              <div class="chips"><span class="chip-sm hot">#database</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/the-typo-that-bit-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">75 pts</span></div>
+              <h3>The Typo That Bit</h3>
+              <p>Nathan&#x27;s workstation tried to reach the executive share through a misspelled server name. Find the mistyped hostname in memory.</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/the-vibes-are-freaking-me-out-deadface2026.html" data-filter-card data-tags="deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; OSINT</span><span class="hud app-hl">75 pts</span></div>
+              <h3>The Vibes Are Freaking Me Out</h3>
+              <p>Intelligence says a DEADFACE operative built a browser extension using an AI model called &quot;Maude&quot; so they could communicate outside the GhostTown forums. Find...</p>
+              <div class="chips"><span class="chip-sm hot">#osint</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/twilight-zone-transfer-deadface2026.html" data-filter-card data-tags="deadface deadface2026 network pcap traffic traffic analysis" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; Traffic Analysis</span><span class="hud app-hl">50 pts</span></div>
+              <h3>Twilight Zone Transfer</h3>
+              <p>A misconfigured DNS server let someone pull an unauthorized zone transfer (AXFR). The capture contains the whole transfer — read the records.</p>
+              <div class="chips"><span class="chip-sm hot">#traffic</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/uninvited-guest-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Uninvited Guest</h3>
+              <p>&quot;Nathan&#x27;s workstation asked the local network to resolve a file-server name. Which corporate IPv4 address supplied the suspicious answer?&quot;</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/who-goes-there-deadface2026.html" data-filter-card data-tags="de monne breach deadface deadface2026 demonne forensics ir" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; De Monne Breach</span><span class="hud app-hl">25 pts</span></div>
+              <h3>Who Goes There?</h3>
+              <p>DEADFACE slipped a rogue Kali box onto De Monne Financial&#x27;s network, then someone used a legitimate employee account to hit the file share. From an 8GB memory...</p>
+              <div class="chips"><span class="chip-sm hot">#demonne</span><span class="chip-sm">#deadface2026</span></div>
+            </div>
+            <span class="hud gcard-link">Open &rarr;</span>
+          </a>
+          <a class="gcard" href="blogs/deadface2026/you-wouldnt-git-it-deadface2026.html" data-filter-card data-tags="deadface deadface2026 osint" data-reveal>
+            <div>
+              <div class="gcard-top"><span class="hud faint">DEADFACE 2026 &bull; OSINT</span><span class="hud app-hl">125 pts</span></div>
+              <h3>You Wouldn&#x27;t Git It</h3>
+              <p>&quot;Everybody wants to be a content creator these days... When I go on social media all I want to do is doom scroll until I fall asleep.&quot; This is the sequel to The...</p>
+              <div class="chips"><span class="chip-sm hot">#osint</span><span class="chip-sm">#deadface2026</span></div>
             </div>
             <span class="hud gcard-link">Open &rarr;</span>
           </a>
@@ -123,7 +740,7 @@
           <a class="gcard" href="blogs/deadface/Sleeping (Marble) Beauty.html" data-filter-card data-tags="misc deadface riddle" data-reveal>
             <div>
               <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/sleepingmarblebeauty.jpg" alt="Sleeping (Marble) Beauty" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">21 October 2024 &bull; Misc</span><span class="hud faint">02</span></div>
+              <div class="gcard-top"><span class="hud faint">21 October 2024 &bull; Misc</span><span class="hud faint">2024</span></div>
               <h3>Sleeping (Marble) Beauty</h3>
               <p>Image-based riddle — decode the hint and extract the flag.</p>
               <div class="chips"><span class="chip-sm">#misc</span><span class="chip-sm">#deadface</span></div>
@@ -134,7 +751,7 @@
           <a class="gcard" href="blogs/deadface/Winning Factors.html" data-filter-card data-tags="misc deadface" data-reveal>
             <div>
               <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/winningfactors.jpg" alt="Winning Factors" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">21 October 2024 &bull; Misc</span><span class="hud faint">03</span></div>
+              <div class="gcard-top"><span class="hud faint">21 October 2024 &bull; Misc</span><span class="hud faint">2024</span></div>
               <h3>Winning Factors</h3>
               <p>Spot the hidden message, then transform it to the correct format.</p>
               <div class="chips"><span class="chip-sm">#misc</span><span class="chip-sm">#deadface</span></div>
@@ -145,7 +762,7 @@
           <a class="gcard" href="blogs/deadface/Missing Pieces.html" data-filter-card data-tags="misc deadface" data-reveal>
             <div>
               <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/misc/missingpieces.jpg" alt="Missing Pieces" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">21 October 2024 &bull; Misc</span><span class="hud faint">04</span></div>
+              <div class="gcard-top"><span class="hud faint">21 October 2024 &bull; Misc</span><span class="hud faint">2024</span></div>
               <h3>Missing Pieces</h3>
               <p>Reconstruct and analyze — find what doesn’t belong.</p>
               <div class="chips"><span class="chip-sm">#misc</span><span class="chip-sm">#deadface</span></div>
@@ -156,7 +773,7 @@
           <a class="gcard" href="blogs/deadface/skywave1-hightower.html" data-filter-card data-tags="sql deadface skywave sqli" data-reveal>
             <div>
               <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 1: High Tower" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">22 October 2024 &bull; SQL</span><span class="hud faint">05</span></div>
+              <div class="gcard-top"><span class="hud faint">22 October 2024 &bull; SQL</span><span class="hud faint">2024</span></div>
               <h3>SkyWave 1: High Tower</h3>
               <p>Initial foothold: enumerate endpoints and validate SQLi vector.</p>
               <div class="chips"><span class="chip-sm">#sql</span><span class="chip-sm">#skywave</span><span class="chip-sm">#deadface</span></div>
@@ -167,7 +784,7 @@
           <a class="gcard" href="blogs/deadface/skywave2-Trifecta.html" data-filter-card data-tags="sql deadface skywave sqli" data-reveal>
             <div>
               <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 2: Trifecta" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">22 October 2024 &bull; SQL</span><span class="hud faint">06</span></div>
+              <div class="gcard-top"><span class="hud faint">22 October 2024 &bull; SQL</span><span class="hud faint">2024</span></div>
               <h3>SkyWave 2: Trifecta</h3>
               <p>Refine injection payloads and pivot to extract critical data.</p>
               <div class="chips"><span class="chip-sm">#sql</span><span class="chip-sm">#skywave</span><span class="chip-sm">#deadface</span></div>
@@ -178,7 +795,7 @@
           <a class="gcard" href="blogs/deadface/skywave3-Rabbit Ears.html" data-filter-card data-tags="sql deadface skywave sqli" data-reveal>
             <div>
               <div class="gcard-thumb contain"><img src="https://cyberhacktics.sfo2.digitaloceanspaces.com/DEADFACECTF2024/challenges/sql/sql03/sql03.jpg" alt="SkyWave 3: Rabbit Ears" loading="lazy" /></div>
-              <div class="gcard-top"><span class="hud faint">22 October 2024 &bull; SQL</span><span class="hud faint">07</span></div>
+              <div class="gcard-top"><span class="hud faint">22 October 2024 &bull; SQL</span><span class="hud faint">2024</span></div>
               <h3>SkyWave 3: Rabbit Ears</h3>
               <p>Escalate: automate enumeration and piece together the final flag.</p>
               <div class="chips"><span class="chip-sm">#sql</span><span class="chip-sm">#skywave</span><span class="chip-sm">#deadface</span></div>
@@ -209,6 +826,7 @@
         <div class="fnav">
           <h3 class="hud faint">DEADFACE CTF</h3>
           <ul>
+            <li><a href="blogs/deadfacectf2026.html">DEADFACE CTF 2026</a></li>
             <li><a href="blogs/deadfacectf2024.html">DEADFACE CTF 2024</a></li>
             <li><a href="blogs/deadface/cereal-killer-01-deadface-writeup.html">Cereal Killer 01</a></li>
             <li><a href="blogs/deadface/skywave1-hightower.html">SkyWave Series</a></li>

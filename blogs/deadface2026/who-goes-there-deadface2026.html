@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Coders — Who Goes There? | DEADFACE CTF 2026</title>
+<meta name="description" content="DEADFACE CTF 2026 — Who Goes There? (De Monne Breach, 25 pts) writeup: DEADFACE slipped a rogue Kali box onto De Monne Financial&#x27;s network, then someone used a legitimate employee account to hit the file share. From an 8GB memory...">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink" href="../../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink active" href="../../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="../deadfacectf2026.html">DEADFACE 2026</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../../index.html">Home</a>
+    <a class="mlink" href="../../blogs.html">Blogs</a>
+    <a class="mlink" href="../../tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="../../CTFs.html">CTFs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="../deadfacectf2026.html">DEADFACE 2026</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>DEADFACE CTF 2026 · De Monne Breach</p>
+          <p class="hud faint rhs">25 pts · Remote Coders</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">    ,-.----.     ,----..   
+    \    /  \   /   /   \  
+    ;   :    \ |   :     : 
+    |   | .\ : .   |  ;. / 
+    .   : |: | .   ; /--`  
+    |   |  \ : ;   | ;     
+    |   : .  / |   : |     
+    ;   | |  \ .   | '___  
+    |   | ;\  \'   ; : .'| 
+    :   ' | \.''   | '/  : 
+    :   : :-'  |   :    /  
+    |   |.'     \   \ .'   
+    `---'        `---`     </pre>
+          <div class="app-name-row">
+            <span class="num-pill">CTF</span>
+            <span class="app-wordmark">DEAD<span>FACE</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>WHO GOES THERE?</h1>
+        <p class="hero-sub" data-reveal>DEADFACE slipped a rogue Kali box onto De Monne Financial&#x27;s network, then someone used a legitimate employee account to hit the file share. From an 8GB memory image, name the compromised employee.</p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="deadface{nkessler}">Copy Flag</button>
+            <a class="btn btn-outline" href="../deadfacectf2026.html">&larr; DEADFACE 2026</a>
+          </div>
+          <p class="hud faint">DEADFACE CTF 2026 · De Monne Breach · 25 pts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">DEADFACE CTF 2026 · De Monne Breach</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Solving <span class="app-hl">Who Goes There?</span>.</h2>
+      </div>
+
+      <div style="padding:32px 24px 48px;">
+        <div class="prose">
+<h2>How I solved it</h2>
+<p>No volatility3 on the box, so I went old-school: targeted UTF-16LE strings extraction over the image (<code>strings -e l</code> + grep, plus a byte-offset scan for the interesting terms).</p>
+<p>The image is a Windows 10/11 workstation, <code>COMPUTERNAME=DMF-WS11-042</code>. Two things pop out:</p>
+<p><strong>1. The file share mapping.</strong> Someone ran, via <code>mshta</code> + PowerShell:</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Terminal / Output</span><button class="copy-btn" type="button" data-copy-val="net use h: \\filecl01fsh\users$">Copy</button></div>
+  <pre><code>net use h: \\filecl01fsh\users$</code></pre>
+</div>
+<p>Key detail: <code>net use</code> was issued **without any <code>/user:</code> override**, which means it authenticated as the <em>currently logged-on</em> user. That&#x27;s the compromised account.</p>
+<p><strong>2. Who&#x27;s logged on.</strong> <code>USERNAME=nkessler</code> appears 100+ times across the image (<code>USERPROFILE=C:\Users\nkessler</code>, OneDrive path, everything). It&#x27;s the only interactive user in there. There&#x27;s even the origin of the SSH key that shows up in strings:</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Terminal / Output</span><button class="copy-btn" type="button" data-copy-val="ssh-keygen.exe -t ed25519 -C nkessler@demonnefinancial.com">Copy</button></div>
+  <pre><code>ssh-keygen.exe -t ed25519 -C nkessler@demonnefinancial.com</code></pre>
+</div>
+<p>Scanning the whole image for other <code>@demonnefinancial.com</code> addresses or other <code>USERNAME=</code> values turned up nothing. One employee, one account: <strong>nkessler</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">DEADFACE CTF 2026 · 25 pts</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">DEADFACE CTF 2026 · De Monne Breach</p>
+          <h3>Challenge <span class="app-hl">solved</span>.</h3>
+          <p>DEADFACE slipped a rogue Kali box onto De Monne Financial&#x27;s network, then someone used a legitimate employee account to hit the file share. From an 8GB memory...</p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>De Monne Breach</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>25 pts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Who Goes There?</p>
+          <code class="flag-val">deadface{nkessler}</code>
+          <button class="btn" type="button" data-copy-val="deadface{nkessler}">Copy Flag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">DEADFACE CTF 2026 — Who Goes There? Writeup · 25 pts</p>
+      <p class="hud faint"><a href="../../CTFs.html">&larr; All CTFs</a> · <a href="../deadfacectf2026.html">DEADFACE 2026 Hub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../js/rc-ui.js"></script>
+</body>
+</html>

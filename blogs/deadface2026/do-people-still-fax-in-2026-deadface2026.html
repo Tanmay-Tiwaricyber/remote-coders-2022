@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Coders — Do People Still Fax in 2026? (3 of 4 series) | DEADFACE CTF 2026</title>
+<meta name="description" content="DEADFACE CTF 2026 — Do People Still Fax in 2026? (3 of 4 series) (Web, 100 pts) writeup: &quot;Websites with documents. Exposure of files are always nasty little vulnerabilities. Find a document that doesn&#x27;t belong to you.&quot; Same Health Spark app at...">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink" href="../../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink active" href="../../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="../deadfacectf2026.html">DEADFACE 2026</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../../index.html">Home</a>
+    <a class="mlink" href="../../blogs.html">Blogs</a>
+    <a class="mlink" href="../../tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="../../CTFs.html">CTFs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="../deadfacectf2026.html">DEADFACE 2026</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>DEADFACE CTF 2026 · Web</p>
+          <p class="hud faint rhs">100 pts · Remote Coders</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">    ,-.----.     ,----..   
+    \    /  \   /   /   \  
+    ;   :    \ |   :     : 
+    |   | .\ : .   |  ;. / 
+    .   : |: | .   ; /--`  
+    |   |  \ : ;   | ;     
+    |   : .  / |   : |     
+    ;   | |  \ .   | '___  
+    |   | ;\  \'   ; : .'| 
+    :   ' | \.''   | '/  : 
+    :   : :-'  |   :    /  
+    |   |.'     \   \ .'   
+    `---'        `---`     </pre>
+          <div class="app-name-row">
+            <span class="num-pill">CTF</span>
+            <span class="app-wordmark">DEAD<span>FACE</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>DO PEOPLE STILL FAX IN 2026? (3 OF 4 SERIES)</h1>
+        <p class="hero-sub" data-reveal>&quot;Websites with documents. Exposure of files are always nasty little vulnerabilities. Find a document that doesn&#x27;t belong to you.&quot; Same Health Spark app at http://45.79.200.170:3000.</p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="deadface{someone_should_report_this}">Copy Flag</button>
+            <a class="btn btn-outline" href="../deadfacectf2026.html">&larr; DEADFACE 2026</a>
+          </div>
+          <p class="hud faint">DEADFACE CTF 2026 · Web · 100 pts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">DEADFACE CTF 2026 · Web</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Solving <span class="app-hl">Do People Still Fax in 2026? (3 of 4 series)</span>.</h2>
+      </div>
+
+      <div style="padding:32px 24px 48px;">
+        <div class="prose">
+<h2>How I solved it</h2>
+<p><strong>Finding the document endpoint.</strong> The portal pages never mention it, but there&#x27;s a hidden Swagger UI at **<code>/api-docs</code>** (redirects to /api-docs/, spec embedded in swagger-ui-init.js). It documents one endpoint the site JS never calls:</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Terminal / Output</span><button class="copy-btn" type="button" data-copy-val="POST /file_document?id=&lt;integer&gt;
+body: {&quot;departmentid&quot;: ...}
+&quot;Download a member document (PDF)&quot;">Copy</button></div>
+  <pre><code>POST /file_document?id=&lt;integer&gt;
+body: {&quot;departmentid&quot;: ...}
+&quot;Download a member document (PDF)&quot;</code></pre>
+</div>
+<p>The spec even leaks that &quot;the website can only host 1000 files at most&quot; with an example id of 1009.</p>
+<p><strong>The IDOR.</strong> The endpoint takes a document id and a <code>departmentid</code> in the body — but never checks that the document belongs to the department in <em>your</em> JWT. So with john.smith&#x27;s normal user token (departmentid 10685), you can just ask for another department&#x27;s member records:</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Code · json</span><button class="copy-btn" type="button" data-copy-val="POST /file_document?id=1020
+Authorization: Bearer &lt;user JWT&gt;
+{&quot;departmentid&quot;: 18432}">Copy</button></div>
+  <pre><code>POST /file_document?id=1020
+Authorization: Bearer &lt;user JWT&gt;
+{&quot;departmentid&quot;: 18432}</code></pre>
+</div>
+<p>200 OK, <code>application/pdf</code> — a member medical record that definitely doesn&#x27;t belong to us. Cross-checks confirm the access control logic: your own department&#x27;s file (id 1009 + 10685) works, asking for <em>your</em> file via another department (1009 + 18432) gives 403, unknown ids 404. The check is &quot;does the departmentid in the body match the document&#x27;s department&quot; — the token is never consulted.</p>
+<p><strong>Reading the flag.</strong> The flag isn&#x27;t in the visible PDF text — it&#x27;s in the PDF&#x27;s uncompressed string objects (the metadata area):</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Terminal / Output</span><button class="copy-btn" type="button" data-copy-val="Title: Health Spark Member Record 1020
+object 17: (deadface{someone_should_report_this})">Copy</button></div>
+  <pre><code>Title: Health Spark Member Record 1020
+object 17: (deadface{someone_should_report_this})</code></pre>
+</div>
+<p><code>strings file.pdf</code> or any PDF object viewer shows it right away.</p>
+<h2>Dead ends worth mentioning</h2>
+<p>There&#x27;s no actual fax machine/spool anywhere — &quot;fax&quot; is just the theme. And don&#x27;t get distracted like I did by the mass-assignment + SSRF chain (<code>POST /api/profile {&quot;role&quot;:&quot;admin&quot;}</code> → <code>/api/admin/fetch-photo</code> → internal console at localhost:8080): that console&#x27;s <code>admin_console_token: deadface{oh_you_shouldnt_be_here}</code> is a <strong>decoy</strong> — rejected by the CTF for this challenge. The document exposure they wanted is the boring old IDOR on /file_document.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">DEADFACE CTF 2026 · 100 pts</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">DEADFACE CTF 2026 · Web</p>
+          <h3>Challenge <span class="app-hl">solved</span>.</h3>
+          <p>&quot;Websites with documents. Exposure of files are always nasty little vulnerabilities. Find a document that doesn&#x27;t belong to you.&quot; Same Health Spark app at...</p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Web</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100 pts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Do People Still Fax in 2026? (3 of 4 series)</p>
+          <code class="flag-val">deadface{someone_should_report_this}</code>
+          <button class="btn" type="button" data-copy-val="deadface{someone_should_report_this}">Copy Flag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">DEADFACE CTF 2026 — Do People Still Fax in 2026? (3 of 4 series) Writeup · 100 pts</p>
+      <p class="hud faint"><a href="../../CTFs.html">&larr; All CTFs</a> · <a href="../deadfacectf2026.html">DEADFACE 2026 Hub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../js/rc-ui.js"></script>
+</body>
+</html>

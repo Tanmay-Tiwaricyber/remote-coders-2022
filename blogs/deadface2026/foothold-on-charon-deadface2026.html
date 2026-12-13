@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Coders — Foothold on Charon | DEADFACE CTF 2026</title>
+<meta name="description" content="DEADFACE CTF 2026 — Foothold on Charon (Hostbusters, 10 pts) writeup: Note: Charon was reset for the final wave — same solve, new flag text (the original flag was deadface{f00th0ld_0n_ch4r0n}). DEADFACE runs an internal ops/staging...">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink" href="../../tryhackme.html"><span>THM Walkthroughs</span></a></li>
+          <li><a class="navlink active" href="../../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Walkthrough</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="../deadfacectf2026.html">DEADFACE 2026</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../../index.html">Home</a>
+    <a class="mlink" href="../../blogs.html">Blogs</a>
+    <a class="mlink" href="../../tryhackme.html">THM Walkthroughs</a>
+    <a class="mlink" href="../../CTFs.html">CTFs</a>
+    <a class="mlink" href="#walkthrough">Walkthrough</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="../deadfacectf2026.html">DEADFACE 2026</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>DEADFACE CTF 2026 · Hostbusters</p>
+          <p class="hud faint rhs">10 pts · Remote Coders</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <pre class="ascii-logo" role="img" aria-label="RC ASCII Logo">    ,-.----.     ,----..   
+    \    /  \   /   /   \  
+    ;   :    \ |   :     : 
+    |   | .\ : .   |  ;. / 
+    .   : |: | .   ; /--`  
+    |   |  \ : ;   | ;     
+    |   : .  / |   : |     
+    ;   | |  \ .   | '___  
+    |   | ;\  \'   ; : .'| 
+    :   ' | \.''   | '/  : 
+    :   : :-'  |   :    /  
+    |   |.'     \   \ .'   
+    `---'        `---`     </pre>
+          <div class="app-name-row">
+            <span class="num-pill">CTF</span>
+            <span class="app-wordmark">DEAD<span>FACE</span></span>
+          </div>
+        </div>
+
+        <h1 data-reveal>FOOTHOLD ON CHARON</h1>
+        <p class="hero-sub" data-reveal>*Note: Charon was reset for the final wave — same solve, new flag text (the original flag was <code>deadface{f00th0ld_0n_ch4r0n}</code>).* DEADFACE runs an internal ops/staging box they call <strong>charon</strong> — the coordination server for their &quot;Kingmaker&quot; influence-operation workstream. The challenge hands you a web shell at <code>http://hostbusters.dctf.io</code> and drops you in as the <code>svc-deploy</code> service account. Find the flag that proves your foothold.</p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="deadface{f00th0ld_p4st_th3_v31l}">Copy Flag</button>
+            <a class="btn btn-outline" href="../deadfacectf2026.html">&larr; DEADFACE 2026</a>
+          </div>
+          <p class="hud faint">DEADFACE CTF 2026 · Hostbusters · 10 pts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WALKTHROUGH -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
+          <p class="hud faint rhs">DEADFACE CTF 2026 · Hostbusters</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Solving <span class="app-hl">Foothold on Charon</span>.</h2>
+      </div>
+
+      <div style="padding:32px 24px 48px;">
+        <div class="prose">
+<h2>How I solved it</h2>
+<p>&quot;Charon is disposable&quot; — every web-shell session is a fresh copy of the box, so flags have to be grabbed in the session you&#x27;re in. Once the shell connects:</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Terminal / Output</span><button class="copy-btn" type="button" data-copy-val="charon:~$ whoami
+svc-deploy
+charon:~$ pwd
+/home/svc-deploy
+charon:~$ ls -la
+.bash_history   flag.txt">Copy</button></div>
+  <pre><code>charon:~$ whoami
+svc-deploy
+charon:~$ pwd
+/home/svc-deploy
+charon:~$ ls -la
+.bash_history   flag.txt</code></pre>
+</div>
+<p>That was easy:</p>
+<div class="codeblock">
+  <div class="codebar"><span class="hud faint">Terminal / Output</span><button class="copy-btn" type="button" data-copy-val="charon:~$ cat /home/svc-deploy/flag.txt">Copy</button></div>
+  <pre><code>charon:~$ cat /home/svc-deploy/flag.txt</code></pre>
+</div>
+<p>The &quot;foothold&quot; was handed to you on purpose — this challenge is the warm-up. The interesting part is what <code>/home</code> shows: real DEADFACE member accounts (deephax, gh0st404, lilith, mort1cia, spookyboi, sunstalker). That&#x27;s the setup for the rest of the series (Looking Back, and later Dangerous Capability).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">DEADFACE CTF 2026 · 10 pts</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">DEADFACE CTF 2026 · Hostbusters</p>
+          <h3>Challenge <span class="app-hl">solved</span>.</h3>
+          <p>Note: Charon was reset for the final wave — same solve, new flag text (the original flag was deadface{f00th0ld_0n_ch4r0n}). DEADFACE runs an internal ops/staging...</p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hostbusters</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 pts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Foothold on Charon</p>
+          <code class="flag-val">deadface{f00th0ld_p4st_th3_v31l}</code>
+          <button class="btn" type="button" data-copy-val="deadface{f00th0ld_p4st_th3_v31l}">Copy Flag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">DEADFACE CTF 2026 — Foothold on Charon Writeup · 10 pts</p>
+      <p class="hud faint"><a href="../../CTFs.html">&larr; All CTFs</a> · <a href="../deadfacectf2026.html">DEADFACE 2026 Hub</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../../js/rc-ui.js"></script>
+</body>
+</html>
