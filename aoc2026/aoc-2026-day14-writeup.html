@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pickpocket — THM AoC 2026 Day 14 Writeup</title>
+<meta name="description" content="See how an info stealer lifts saved browser passwords, and learn the habits that stop it.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#malware"><span>Malware &amp; Habits</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Demo</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/malwareawareness-aoc2026-593d0b1e31" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="../CTFs.html">CTFs</a>
+    <a class="mlink" href="#malware">Malware &amp; Habits</a>
+    <a class="mlink" href="#walkthrough">Demo</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/malwareawareness-aoc2026-593d0b1e31" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Malware Awareness &amp; Info Stealers</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 14 Writeup · Difficulty: Easy</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/6a3931407e04600c0d3f524d-1796047026704" alt="TryHackMe AoC 2026 Day 14 The Pickpocket Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">14</span>
+            <span class="app-wordmark">The<span>Pickpocket</span></span>
+            <span class="diff-badge diff-easy"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Easy</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>The <span class="app-hl">Pickpocket</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          See how an info stealer lifts saved browser passwords, and learn the habits that stop it.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{y0ur_br0ws3r_sp1lls_secr3ts}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/malwareawareness-aoc2026-593d0b1e31" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Difficulty: Easy &middot; Task 1–4 &middot; Info Stealer &middot; Password Manager &amp; MFA &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Browser Store vs. Password Manager Vault</figcaption>
+          <p class="hud faint">AoC 2026 · Day 14</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Browser vs. Vault · Why One Leaks &amp; One Holds</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Browser Store</p>
+                <h3 style="margin-top:8px;font-size:22px">Key Next to Lock</h3>
+                <p style="font-size:13px">Saved browser passwords are encrypted, but the unlock key sits on the same <code>computer</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Info Stealer</p>
+                <h3 style="margin-top:8px;font-size:22px">peek-passwords.sh</h3>
+                <p style="font-size:13px">Dumps 4 saved browser logins in plaintext, revealing <code>THM{y0ur_br0ws3r_sp1lls_secr3ts}</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Locked Vault</p>
+                <h3 style="margin-top:8px;font-size:22px">--target vault</h3>
+                <p style="font-size:13px"><code>vanfreezy.kdbx</code> needs a master password in the user's head &rarr; steals <strong>nothing</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 MALWARE & DEFENSES (Tasks 2-3) -->
+  <section id="malware">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 2–3 · Malware Types &amp; Habits</p>
+          <p class="hud faint rhs">Stop the Pickpocket</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Three habits that shut down <span class="app-hl">info stealers</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 2</span><span class="hud faint">Malicious Software</span></div>
+          <h3>The Malware Family</h3>
+          <p>
+            <strong>Malware</strong> is short for <strong>malicious software</strong>. Unlike noisy ransomware, a <strong>Trojan</strong> disguises itself as safe software (like "free" cracked apps), while <strong>Spyware</strong> / info stealers quietly watch and steal saved data unnoticed.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 3</span><span class="hud faint">3 Core Habits</span></div>
+          <h3>Password Manager + MFA + Safe Downloads</h3>
+          <p>
+            1) Store logins in a dedicated <strong>password manager</strong> (not your browser) and clear saved browser passwords. 2) Enable <strong>MFA</strong> (two-step verification) so a leaked password isn't enough. 3) Download only from official sources—cracked software is never safe.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 HANDS-ON DEMO (Task 4) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 4 · Catch It in the Act</p>
+          <p class="hud faint rhs">~/recovered-tool/peek-passwords.sh</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Browser <span class="app-hl">dumped</span>, vault <span class="app-hl">locked</span>.</h2>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Terminal · Running Safe Stand-In Info Stealer</span>
+          <button class="copy-btn" type="button" data-copy-val="cd ~/recovered-tool &amp;&amp; ./peek-passwords.sh &amp;&amp; ./peek-passwords.sh --target vault">Copy Commands</button>
+        </div>
+        <pre><span class="prompt">ubuntu@tryhackme:~$</span> cd ~/recovered-tool &amp;&amp; ./peek-passwords.sh
+[*] Found 4 saved login(s) in this browser:
+  [+] https://shop.wareville.thm/
+      username: b.baubles
+      password: <span class="prompt">THM{y0ur_br0ws3r_sp1lls_secr3ts}</span>
+
+<span class="prompt">ubuntu@tryhackme:~/recovered-tool$</span> ./peek-passwords.sh --target vault
+[*] Trying to steal from the password-manager vault: /home/ubuntu/vault/vanfreezy.kdbx
+[!] The vault is LOCKED.
+[!] It needs a master password that is NOT stored on this machine.
+[!] <span class="prompt">Nothing was stolen.</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 14 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 9 / 9 Questions Solved · Easy</p>
+          <h3>Empty-handed <span class="app-hl">bandits</span>.</h3>
+          <p>
+            Browser-saved passwords fell in seconds to <code>peek-passwords.sh</code>, while Van Freezy's locked password manager vault left the stealer with nothing.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Info Stealer Demo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vault Defense</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 4</p>
+          <code class="flag-val">THM{y0ur_br0ws3r_sp1lls_secr3ts}</code>
+          <button class="btn" type="button" data-copy-val="THM{y0ur_br0ws3r_sp1lls_secr3ts}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">What two words is "malware" short for?</p></div><div class="acard-a"><span class="acard-val">malicious software</span><button class="copy-btn" type="button" data-copy-val="malicious software">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">Type of malware that pretends to be something safe?</p></div><div class="acard-a"><span class="acard-val">Trojan</span><button class="copy-btn" type="button" data-copy-val="Trojan">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q03</p><p class="acard-q">Type of malware that quietly watches and steals your data?</p></div><div class="acard-a"><span class="acard-val">Spyware</span><button class="copy-btn" type="button" data-copy-val="Spyware">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">What should you use instead of your browser to store passwords?</p></div><div class="acard-a"><span class="acard-val">password manager</span><button class="copy-btn" type="button" data-copy-val="password manager">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Security habit often called "two-step verification"?</p></div><div class="acard-a"><span class="acard-val">MFA</span><button class="copy-btn" type="button" data-copy-val="MFA">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q03</p><p class="acard-q">The unlock key is kept on the same [ ? ] as the passwords.</p></div><div class="acard-a"><span class="acard-val">computer</span><button class="copy-btn" type="button" data-copy-val="computer">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q04</p><p class="acard-q">Is a cracked copy of expensive software safe? (Yea/Nay)</p></div><div class="acard-a"><span class="acard-val">Nay</span><button class="copy-btn" type="button" data-copy-val="Nay">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q01</p><p class="acard-q">What is the flag hidden among the stolen logins?</p></div><div class="acard-a"><span class="acard-val">THM{y0ur_br0ws3r_sp1lls_secr3ts}</span><button class="copy-btn" type="button" data-copy-val="THM{y0ur_br0ws3r_sp1lls_secr3ts}">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q02</p><p class="acard-q">What did the tool manage to steal from the password manager vault?</p></div><div class="acard-a"><span class="acard-val">nothing</span><button class="copy-btn" type="button" data-copy-val="nothing">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 14 Writeup</p>
+      <p class="hud faint"><a href="../aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="../tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
