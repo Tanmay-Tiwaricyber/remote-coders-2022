@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQ2: Box Office — THM Sidequests 2026 Writeup</title>
-<meta name="description" content="TryHackMe Sidequests 2026 writeup: inspect a trailing MP4 free atom, patch 64 bytes to wake an embedded ELF64 binary, and solve the Yeti's Sokoban puzzle to recover BCA-BGHCD.">
+<meta name="description" content="TryHackMe Sidequests 2026 writeup: inspect a trailing MP4 free atom, patch 64 bytes to wake an embedded ELF64 binary, and solve the Yeti's Sokoban puzzle to recover the final flag.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="https://cdn-images.tryhackme.com/room-icons/63588b5ef586912c7d03c4f0-1795766750932">
@@ -309,357 +309,329 @@ footer{border-top:1px solid var(--line)}
   <a class="mmenu-cta" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">Launch TryHackMe Room</a>
 </div>
 
-<main id="main">
-  <!-- 01 HERO -->
-  <section id="top">
-    <span class="section-rule" aria-hidden="true"></span>
-    <div class="frame">
-      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Box Office</p>
-          <p class="hud faint rhs">TryHackMe Sidequests 2026 · SQ2 Writeup</p>
-        </div>
-      </div>
-
-      <div class="hero-center">
-        <div class="hero-banner" aria-hidden="true">
-          <img src="https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1795714618181" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div class="app-badge" data-reveal>
-          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/63588b5ef586912c7d03c4f0-1795766750932" alt="TryHackMe Sidequests 2026 SQ2 Room Logo" loading="eager" decoding="async" referrerpolicy="no-referrer">
-          <div class="app-name-row">
-            <span class="num-pill">SQ2</span>
-            <span class="app-wordmark">Box<span>Office</span></span>
-            <span class="diff-badge diff-hard"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Hard</span>
-          </div>
-        </div>
-
-        <h1 data-reveal>Look deep within the <span class="app-hl">Yeti's</span> reel.</h1>
-        <p class="hero-sub" data-reveal>
-          The Bandit Yeti sent a video message. Inspect the trailing MP4 <code>free</code> atom, overwrite the first 64 bytes with the hidden ELF64 header, and solve the Sokoban TUI to recover the code.
-        </p>
-
-        <div class="hero-actions" data-reveal>
-          <div class="btnrow">
-            <a class="btn btn-primary" href="#walkthrough">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
-              Read Walkthrough
-            </a>
-            <button class="btn btn-outline copy-flag" type="button" data-flag="BCA-BGHCD">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <span>Copy Flag</span>
-            </button>
-            <a class="btn btn-outline" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-              TryHackMe Room
-            </a>
-          </div>
-          <p class="hud faint">MP4 Atoms &middot; Trailing Free Box &middot; Polyglot ELF64 &middot; BFS Sokoban &middot; Format ABC-DEFGH</p>
-          <div class="share">
-            <span class="hud share-label">Share</span>
-            <button class="btn btn-share" id="copyRoomBtn" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <span id="copyRoomLabel" aria-live="polite">Copy room link</span>
-            </button>
-            <a class="btn btn-share" href="https://tryhackme.com/room/sq2-box-office-4npjbgdt" target="_blank" rel="noopener">THM</a>
-          </div>
-        </div>
-      </div>
-
-      <figure class="showcase">
-        <div class="showcase-bar">
-          <figcaption class="hud faint">MP4 Polyglot &middot; Attack Summary</figcaption>
-          <p class="hud faint">MP4 &rarr; ELF64 &rarr; Sokoban &rarr; Flag</p>
-        </div>
-        <div class="showcase-stage">
-          <span aria-hidden="true" class="tick tick-in-tl"></span>
-          <span aria-hidden="true" class="tick tick-in-tr"></span>
-          <span aria-hidden="true" class="tick tick-in-bl"></span>
-          <span aria-hidden="true" class="tick tick-in-br"></span>
-          <div class="pipeline-box">
-            <p class="hud app-hl">Five-Stage Solve &middot; Video Only &middot; 46.12 s 1080p25</p>
-            <div class="pipeline-grid">
-              <div class="pcell">
-                <p class="hud faint">01 · Atom</p>
-                <p class="v">free (7,487B)</p>
-                <p>Extra trailing atom at 0x963C87 after mdat.</p>
-              </div>
-              <div class="pcell">
-                <p class="hud faint">02 · Poem</p>
-                <p class="v">64 Runes</p>
-                <p>Four-line clue + 128 hex chars = ELF64 header.</p>
-              </div>
-              <div class="pcell">
-                <p class="hud faint">03 · Patch</p>
-                <p class="v">data[:64]</p>
-                <p>Overwrite video head, keeping code at EOF.</p>
-              </div>
-              <div class="pcell">
-                <p class="hud faint">04 · Puzzle</p>
-                <p class="v">127 Moves</p>
-                <p>BFS solves the Sokoban TUI in WASD controls.</p>
-              </div>
-              <div class="pcell">
-                <p class="hud faint">05 · Code</p>
-                <p class="v">BCA-BGHCD</p>
-                <p>Top tile row read left-to-right with hyphen.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 02 CONCEPTS -->
-  <section id="highlights">
-    <span class="section-rule" aria-hidden="true"></span>
-    <div class="frame">
-      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Key Techniques</p>
-          <p class="hud faint rhs">Container Polyglots &amp; Search</p>
-        </div>
-      </div>
-
-      <div class="sec-head">
-        <h2 data-reveal>Nothing in the frames. Everything in the <span class="app-hl">atoms</span>.</h2>
-      </div>
-
-      <ul class="grid-3">
-        <li class="gcard" data-reveal>
-          <div class="gcard-top"><span class="hud app-hl">01 · Container</span><span class="hud faint">ISO BMFF</span></div>
-          <h3>Trailing Free Atom</h3>
-          <p>Video, audio, and spectrograms were completely clean. Parsing the MP4 atom tree revealed a 7,487-byte <code class="inline-code">free</code> box appended after <code class="inline-code">mdat</code>.</p>
-        </li>
-        <li class="gcard" data-reveal>
-          <div class="gcard-top"><span class="hud app-hl">02 · Polyglot</span><span class="hud faint">ELF64</span></div>
-          <h3>In-Place ELF Header</h3>
-          <p>Patching only the first 64 bytes turns the entire 9.8 MB MP4 into one <code class="inline-code">PT_LOAD</code> segment whose <code class="inline-code">e_phoff</code> and <code class="inline-code">e_entry</code> point right into the trailing atom.</p>
-        </li>
-        <li class="gcard" data-reveal>
-          <div class="gcard-top"><span class="hud app-hl">03 · Automation</span><span class="hud faint">BFS</span></div>
-          <h3>Sokoban State Search</h3>
-          <p>Tracking player + 4 crate coordinates in Python BFS finds the exact 127-move <code class="inline-code">wasd</code> sequence—avoiding the <code class="inline-code">r</code> reset trap.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 03 WALKTHROUGH -->
-  <section id="walkthrough">
-    <span class="section-rule" aria-hidden="true"></span>
-    <div class="frame">
-      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Walkthrough</p>
-          <p class="hud faint rhs">MP4 &rarr; ELF64 &rarr; Sokoban</p>
-        </div>
-      </div>
-
-      <div class="sec-head">
-        <h2 data-reveal>From video container to <span class="app-hl">executable</span>.</h2>
-      </div>
-
-      <div class="walk-grid">
-        <article class="wcard" data-reveal>
-          <div class="wcard-head"><span class="hud app-hl">Step 01</span><span class="hud faint">MP4 Structure</span></div>
-          <h3>Follow the Atoms</h3>
-          <p>
-            Parsing the top-level MP4 boxes shows <code class="inline-code">ftyp</code>, <code class="inline-code">moov</code>, <code class="inline-code">free</code>, <code class="inline-code">mdat</code> (9,809,438 bytes), and a second 7,487-byte <code class="inline-code">free</code> box starting at <code class="inline-code">0x963C87</code> through EOF (<code class="inline-code">0x9659C6</code>). Dumping it reveals a poem, a 128-char hex string, and raw machine code.
-          </p>
-        </article>
-
-        <article class="wcard" data-reveal>
-          <div class="wcard-head"><span class="hud app-hl">Step 02</span><span class="hud faint">64-Byte ELF64 Header</span></div>
-          <h3>Decode the Poem &amp; Runes</h3>
-          <p>
-            "Strike the head from the reel, sixty-four runes overwrite" means overwriting the first 64 bytes of the MP4 with the decoded 64-byte ELF64 header. Its <code class="inline-code">e_phoff</code> (<code class="inline-code">0x963dde</code>) and <code class="inline-code">e_entry</code> (<code class="inline-code">0xd63e16</code>) point straight into the trailing atom.
-          </p>
-        </article>
-      </div>
-
-      <div class="poem-box" data-reveal>
-        <blockquote>
-          A video I leave for the fools who ascend,<br>
-          but films become fangs when the first bytes you bend.<br>
-          Strike the head from the reel, sixty-four runes overwrite,<br>
-          and the elf beneath wakes to greet you tonight.
-          <cite>— The Bandit Yeti, hidden in the trailing free atom</cite>
-        </blockquote>
-      </div>
-
-      <div class="codeblock">
-        <div class="codebar">
-          <span class="hud faint">Python · Patch First 64 Bytes &amp; Run ELF64</span>
-          <button class="copy-btn" type="button" data-copy-text="VIDEO = &quot;challenge-1794812965658_2.mp4&quot;&#10;data = bytearray(open(VIDEO, &quot;rb&quot;).read())&#10;free = data[9845895:9853382]&#10;payload = free[8:]&#10;header = bytes.fromhex(payload[205:333].decode())&#10;data[:64] = header&#10;open(&quot;yeti_patched&quot;, &quot;wb&quot;).write(data)">Copy Script</button>
-        </div>
-        <pre><span class="cmt"># Extract the 64-byte ELF64 header from the trailing free atom (0x963C87..0x9659C6)</span>
-VIDEO = "challenge-1794812965658_2.mp4"
-data = bytearray(open(VIDEO, "rb").read())
-
-free = data[9845895:9853382]
-payload = free[8:]
-header = bytes.fromhex(payload[205:333].decode())
-
-<span class="cmt"># Overwrite the first 64 bytes of the MP4, keeping program header &amp; code at EOF</span>
-data[:64] = header
-open("yeti_patched", "wb").write(data)
-
-<span class="prompt">$</span> cp yeti_patched /tmp/ &amp;&amp; chmod +x /tmp/yeti_patched &amp;&amp; /tmp/yeti_patched</pre>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ELF64 Field</th>
-              <th>Value</th>
-              <th>Meaning</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>e_entry</code></td>
-              <td><code>0xd63e16</code></td>
-              <td>Entry point: original file offset <code>0x963e16</code> + <code>p_vaddr</code></td>
-            </tr>
-            <tr>
-              <td><code>e_phoff</code></td>
-              <td><code>0x963dde</code></td>
-              <td>Program header table inside the trailing <code>free</code> atom</td>
-            </tr>
-            <tr>
-              <td><code>p_offset</code> / <code>p_vaddr</code></td>
-              <td><code>0</code> / <code>0x400000</code></td>
-              <td>Maps the entire patched MP4 into memory as one <code>PT_LOAD</code> segment</td>
-            </tr>
-            <tr>
-              <td><code>p_filesz</code> / <code>p_memsz</code></td>
-              <td><code>0x9659c6</code></td>
-              <td>Exact size of the original MP4 video</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 SOKOBAN PUZZLE -->
-  <section id="puzzle">
-    <span class="section-rule" aria-hidden="true"></span>
-    <div class="frame">
-      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>The Sokoban Puzzle</p>
-          <p class="hud faint rhs">12&times;8 Grid · BFS Solver</p>
-        </div>
-      </div>
-
-      <div class="sec-head">
-        <h2 data-reveal>Push crates <span class="app-hl">A B C D</span> onto tiles left-to-right.</h2>
-      </div>
-
-      <div class="board-grid">
-        <div class="board-card" data-reveal>
-          <div class="board-card-head">
-            <h3>Initial Board</h3>
-            <span class="hud faint">Start</span>
-          </div>
-          <div class="board" id="board-initial" role="img" aria-label="Initial Sokoban board"></div>
-          <div class="board-legend">
-            <span><i class="swatch wall"></i>wall</span>
-            <span><i class="swatch tile"></i>tile</span>
-            <span><i class="swatch crate"></i>crate</span>
-            <span><i class="swatch player"></i>player</span>
-          </div>
-        </div>
-
-        <div class="board-card" data-reveal>
-          <div class="board-card-head">
-            <h3>Solved Board</h3>
-            <span class="hud app-hl">BCA BGHCD</span>
-          </div>
-          <div class="board" id="board-solved" role="img" aria-label="Solved Sokoban board"></div>
-          <div class="board-legend">
-            <span><i class="swatch wall"></i>wall</span>
-            <span><i class="swatch tile"></i>tile</span>
-            <span><i class="swatch crate"></i>crate</span>
-            <span><i class="swatch player"></i>player</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="codeblock">
-        <div class="codebar">
-          <span class="hud faint">WASD · 127-Move Solution (Note: 'r' resets level, use wasd)</span>
-          <button class="copy-btn" type="button" data-copy-text="wdwsaaasaawwdwwddsddwddsdsdsaaaaaaddwwddaaaaswwaassdaassddwddsdwdddwwaaaaaswwaassdsdddwsaawwddwdddsssaaawwaassdsdwwwddaassdddww">Copy Route</button>
-        </div>
-        <pre>wdwsaaasaawwdwwddsddwddsdsdsaaaaaaddwwddaaaaswwaassdaassddwddsdwdddwwaaaaaswwaassdsdddwsaawwddwdddsssaaawwaassdsdwwwddaassdddww</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 ANSWERS & FLAG -->
-  <section id="answers">
-    <span class="section-rule" aria-hidden="true"></span>
-    <div class="frame">
-      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
-      <div class="eyebrow">
-        <div class="eyebrow-in">
-          <p class="hud muted"><span class="faint">05</span><span class="faint" aria-hidden="true"> / </span>Recovered Code</p>
-          <p class="hud faint rhs">Verified · SideQuest 02 Complete</p>
-        </div>
-      </div>
-
-      <div class="split-cta">
-        <div class="split-panel">
-          <p class="hud app-hl">SideQuest 02 · Box Office Solved</p>
-          <h3>The reel wakes <span class="app-hl">up</span>.</h3>
-          <p>
-            With crates A–D placed on letter tiles in ascending left-to-right order, the top row reads <code>BCA BGHCD</code>. Turning the gap into a hyphen matches the required <code>ABC-DEFGH</code> format.
-          </p>
-          <ul class="check-row hud">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>MP4 Free Atom</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>ELF64 Patched</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Code Captured</li>
-          </ul>
-        </div>
-        <div class="flag-box">
-          <p class="hud">Recovered Code · SQ2</p>
-          <code class="flag-val">BCA-BGHCD</code>
-          <button class="btn copy-flag" type="button" data-flag="BCA-BGHCD">Copy Code</button>
-        </div>
-      </div>
-
-      <div class="answers-grid">
-        <div class="acard">
-          <div>
-            <p class="hud faint">Solved Board · Top Row</p>
-            <p class="acard-q">Raw tile sequence after pushing crates A–D into ascending left-to-right order.</p>
-          </div>
-          <div class="acard-a">
-            <span class="acard-val">BCA BGHCD</span>
-            <button class="copy-btn" type="button" data-copy-text="BCA BGHCD">Copy</button>
-          </div>
-        </div>
-        <div class="acard">
-          <div>
-            <p class="hud faint">Final Submission · ABC-DEFGH</p>
-            <p class="acard-q">Formatted answer for the TryHackMe SQ2: Box Office room.</p>
-          </div>
-          <div class="acard-a">
-            <span class="acard-val">BCA-BGHCD</span>
-            <button class="copy-btn" type="button" data-copy-text="BCA-BGHCD">Copy</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<main id="main" data-sq-title="Look deep within the Yeti's reel.">
+  <script type="application/octet-stream" id="sq-payload">
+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
+  </script>
 </main>
 
 <footer>
@@ -709,113 +681,6 @@ open("yeti_patched", "wb").write(data)
         document.body.style.overflow = '';
       });
     });
-  }
-
-  function copyText(text, btn, labelEl, doneLabel) {
-    function flash() {
-      if (labelEl) {
-        var orig = labelEl.textContent;
-        labelEl.textContent = doneLabel || 'Copied!';
-        setTimeout(function () { labelEl.textContent = orig; }, 1600);
-      } else if (btn) {
-        var origBtn = btn.textContent;
-        btn.textContent = doneLabel || 'Copied!';
-        setTimeout(function () { btn.textContent = origBtn; }, 1600);
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(flash, function () { fallbackCopy(text); flash(); });
-    } else {
-      fallbackCopy(text); flash();
-    }
-  }
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
-  document.querySelectorAll('.copy-flag').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var val = btn.dataset.flag || 'BCA-BGHCD';
-      var sp = btn.querySelector('span');
-      copyText(val, btn, sp, 'Copied!');
-    });
-  });
-
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      copyText(btn.dataset.copyText || '', btn, null, 'Copied');
-    });
-  });
-
-  var copyRoomBtn = document.getElementById('copyRoomBtn');
-  var copyRoomLabel = document.getElementById('copyRoomLabel');
-  if (copyRoomBtn) {
-    copyRoomBtn.addEventListener('click', function () {
-      copyText('https://tryhackme.com/room/sq2-box-office-4npjbgdt', copyRoomBtn, copyRoomLabel, 'Copied!');
-    });
-  }
-
-  var boards = {
-    initial: [
-      '############',
-      '############',
-      '##BCD#FGHIJ#',
-      '#  #      ##',
-      '# b c#d##a #',
-      '# #        #',
-      '#   #@ #####',
-      '############'
-    ].join('\n'),
-    solved: [
-      '############',
-      '############',
-      '##BCa bGHcd#',
-      '#  #     @##',
-      '#    # ##  #',
-      '# #        #',
-      '#   #  #####',
-      '############'
-    ].join('\n')
-  };
-
-  function renderBoard(el, text) {
-    if (!el) return;
-    var rows = text.trim().split('\n');
-    var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
-    el.style.gridTemplateColumns = 'repeat(' + cols + ', var(--cell))';
-    el.innerHTML = '';
-    rows.forEach(function (row) {
-      for (var x = 0; x < cols; x++) {
-        var ch = row[x] || ' ';
-        var cell = document.createElement('div');
-        cell.className = 'cell';
-        if (ch === '#') cell.classList.add('wall');
-        else if (ch === ' ') cell.classList.add('empty');
-        else if (ch === '@') { cell.classList.add('player'); cell.textContent = '@'; }
-        else if (/[a-d]/.test(ch)) { cell.classList.add('crate'); cell.textContent = ch.toUpperCase(); cell.title = 'Crate ' + ch.toUpperCase(); }
-        else if (/[A-Z]/.test(ch)) { cell.classList.add('tile'); cell.textContent = ch; cell.title = 'Tile ' + ch; }
-        el.appendChild(cell);
-      }
-    });
-  }
-  renderBoard(document.getElementById('board-initial'), boards.initial);
-  renderBoard(document.getElementById('board-solved'), boards.solved);
-
-  var reveals = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
   }
 })();
 </script>

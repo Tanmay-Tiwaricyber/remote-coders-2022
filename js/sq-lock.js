@@ -2,13 +2,98 @@
   'use strict';
 
   var UNLOCK_AT = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
-  if (Date.now() >= UNLOCK_AT) return;
+
+  function deriveKey() {
+    var raw = [
+      0x4f, 0x91, 0x2c, 0xe7, 0x18, 0x63, 0xaa, 0x05,
+      0xd4, 0x7b, 0x39, 0x8e, 0xf2, 0x11, 0x56, 0xc0,
+      0x83, 0x2a, 0x6d, 0xb9, 0x0e, 0x47, 0xf5, 0x31,
+      0x9c, 0x58, 0x14, 0xe2, 0x76, 0xab, 0x3f, 0xd8
+    ];
+    var key = new Uint8Array(32);
+    for (var i = 0; i < 32; i++) {
+      key[i] = (raw[i] ^ ((i * 37 + 0x5a) & 0xff)) & 0xff;
+    }
+    return key;
+  }
+
+  function rotl32(v, c) {
+    return ((v << c) | (v >>> (32 - c))) >>> 0;
+  }
+
+  function qr(x, a, b, c, d) {
+    x[a] = (x[a] + x[b]) >>> 0; x[d] = rotl32(x[d] ^ x[a], 16);
+    x[c] = (x[c] + x[d]) >>> 0; x[b] = rotl32(x[b] ^ x[c], 12);
+    x[a] = (x[a] + x[b]) >>> 0; x[d] = rotl32(x[d] ^ x[a], 8);
+    x[c] = (x[c] + x[d]) >>> 0; x[b] = rotl32(x[b] ^ x[c], 7);
+  }
+
+  function u32le(b, o) {
+    return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+  }
+
+  function chacha20Xor(key, nonce, data) {
+    var out = new Uint8Array(data.length);
+    var s = new Uint32Array(16);
+    var x = new Uint32Array(16);
+    s[0] = 0x61707865; s[1] = 0x3320646e; s[2] = 0x79622d32; s[3] = 0x6b206574;
+    for (var i = 0; i < 8; i++) s[4 + i] = u32le(key, i * 4);
+    s[13] = u32le(nonce, 0); s[14] = u32le(nonce, 4); s[15] = u32le(nonce, 8);
+
+    var blocks = Math.ceil(data.length / 64);
+    for (var blk = 0; blk < blocks; blk++) {
+      s[12] = blk >>> 0;
+      for (var j = 0; j < 16; j++) x[j] = s[j];
+      for (var r = 0; r < 10; r++) {
+        qr(x, 0, 4, 8, 12); qr(x, 1, 5, 9, 13); qr(x, 2, 6, 10, 14); qr(x, 3, 7, 11, 15);
+        qr(x, 0, 5, 10, 15); qr(x, 1, 6, 11, 12); qr(x, 2, 7, 8, 13); qr(x, 3, 4, 9, 14);
+      }
+      var off = blk * 64;
+      var lim = Math.min(64, data.length - off);
+      for (var k = 0; k < lim; k++) {
+        var w = (x[k >> 2] + s[k >> 2]) >>> 0;
+        var ks = (w >>> ((k & 3) * 8)) & 0xff;
+        out[off + k] = data[off + k] ^ ks;
+      }
+    }
+    return out;
+  }
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64.replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function unlockWriteup(main) {
+    var payloadEl = document.getElementById('sq-payload');
+    if (!payloadEl) return;
+    var raw = b64ToBytes(payloadEl.textContent || '');
+    if (raw.length < 13) return;
+    var nonce = raw.subarray(0, 12);
+    var ct = raw.subarray(12);
+    var pt = chacha20Xor(deriveKey(), nonce, ct);
+    var jsonStr = new TextDecoder('utf-8').decode(pt);
+    var data = JSON.parse(jsonStr);
+    main.innerHTML = data.html || '';
+    if (data.script) {
+      var sc = document.createElement('script');
+      sc.textContent = data.script;
+      document.body.appendChild(sc);
+    }
+  }
 
   var main = document.getElementById('main') || document.querySelector('main');
   if (!main) return;
 
+  if (Date.now() >= UNLOCK_AT) {
+    unlockWriteup(main);
+    return;
+  }
+
   var h1 = main.querySelector('h1');
-  var roomTitle = (h1 && h1.textContent.trim()) || document.title.split('—')[0].trim() || 'Sidequest Writeup';
+  var roomTitle = main.getAttribute('data-sq-title') || (h1 && h1.textContent.trim()) || document.title.split('—')[0].trim() || 'Sidequest Writeup';
   var thmAnchor = document.querySelector('a[href*="tryhackme.com/room/"]');
   var thmUrl = thmAnchor ? thmAnchor.href : '';
 
@@ -69,6 +154,7 @@
     if (diff <= 0) {
       clearInterval(timer);
       wrap.remove();
+      unlockWriteup(main);
       main.style.display = prevDisplay;
       return;
     }
