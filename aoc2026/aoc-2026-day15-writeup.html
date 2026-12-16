@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Turned Out the Lights? — THM AoC 2026 Day 15 Writeup</title>
+<meta name="description" content="Learn network traffic analysis with Wireshark by investigating a blackout in Wareville.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#wireshark"><span>Wireshark Basics</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Blackout PCAP</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/networktrafficanalysis-aoc2026-f9nsphgbrg" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="../CTFs.html">CTFs</a>
+    <a class="mlink" href="#wireshark">Wireshark Basics</a>
+    <a class="mlink" href="#walkthrough">Blackout PCAP</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/networktrafficanalysis-aoc2026-f9nsphgbrg" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Network Traffic Analysis &amp; Wireshark</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 15 Writeup · Difficulty: Easy</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/69d514a8a643762d5700ec6f-1795450112045" alt="TryHackMe AoC 2026 Day 15 Who Turned Out the Lights? Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">15</span>
+            <span class="app-wordmark">Who Turned Out<span>the Lights?</span></span>
+            <span class="diff-badge diff-easy"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Easy</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Who Turned Out <span class="app-hl">the Lights</span>?</h1>
+        <p class="hero-sub" data-reveal>
+          Learn network traffic analysis with Wireshark by investigating a blackout in Wareville.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/networktrafficanalysis-aoc2026-f9nsphgbrg" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Difficulty: Easy &middot; Task 1–4 &middot; Wireshark &middot; blackout.pcapng &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Inside blackout.pcapng · Following the GET Bandits</figcaption>
+          <p class="hud faint">AoC 2026 · Day 15</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">HTTP Stream Trail · From Login to Power Grid Shutdown</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Frame 67 (Auth)</p>
+                <h3 style="margin-top:8px;font-size:22px">gridops:black0ut</h3>
+                <p style="font-size:13px">Decoded Basic Auth header with <code>User-Agent: GET-Bandits/1.0</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Frame 79 (Shutdown)</p>
+                <h3 style="margin-top:8px;font-size:22px">/admin/blackout</h3>
+                <p style="font-size:13px">POST request with <code>zone=all&amp;action=shutdown</code> cut the grid power.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Frame 156 (C2)</p>
+                <h3 style="margin-top:8px;font-size:22px">tcp.stream eq 12</h3>
+                <p style="font-size:13px"><code>/checkin?id=6</code> JSON response revealed <code>THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 WIRESHARK BASICS (Tasks 2-3) -->
+  <section id="wireshark">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 2–3 · Packets &amp; training.pcapng</p>
+          <p class="hud faint rhs">Display Filters &amp; Streams</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Filter noise with <span class="app-hl">http</span>, then follow the stream.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 2</span><span class="hud faint">Network Fundamentals</span></div>
+          <h3>Packets, IPs &amp; PCAP Files</h3>
+          <p>
+            Network data travels in small chunks called <strong>packets</strong>, each carrying a source and destination <strong>IP address</strong>. Packet captures are saved in <strong>PCAP</strong> (<code>.pcap</code> / <code>.pcapng</code>) files for later investigation.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 3</span><span class="hud faint">training.pcapng</span></div>
+          <h3>Filtering &amp; Decoding Basic Auth</h3>
+          <p>
+            Typing <code>http</code> in the display filter bar isolates web traffic. Expanding <code>Authorization: Basic</code> in Frame 28 automatically decodes <code>townhall:gingerbread</code>, while <strong>Follow &rarr; HTTP Stream</strong> reveals the HTML title <code>welcome</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 BLACKOUT INVESTIGATION (Task 4) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 4 · Investigating blackout.pcapng</p>
+          <p class="hud faint rhs">frame contains "THM{"</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Catching the <span class="app-hl">GET Bandits</span> in the capture.</h2>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Wireshark · HTTP Streams from blackout.pcapng</span>
+          <button class="copy-btn" type="button" data-copy-val="frame contains &quot;THM{&quot;">Copy Display Filter</button>
+        </div>
+        <pre><span class="prompt">[Frame 67]</span> GET /admin HTTP/1.1
+Host: 10.80.74.54
+Authorization: Basic Z3JpZG9wczpibGFjazB1dA==  &rarr;  Credentials: <span class="prompt">gridops:black0ut</span>
+User-Agent: <span class="prompt">GET-Bandits/1.0</span>
+
+<span class="prompt">[Frame 79 · tcp.stream eq 6]</span> POST <span class="prompt">/admin/blackout</span> HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+zone=all&amp;action=shutdown  &rarr;  200 OK ("Grid Shutdown Confirmed")
+
+<span class="prompt">[Frame 156 · tcp.stream eq 12]</span> GET /checkin?id=6 HTTP/1.1
+Host: 203.0.113.66:8080
+User-Agent: GET-Bandits/1.0
+HTTP/1.0 200 OK (application/json)
+{"flag":"<span class="prompt">THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}</span>","status":"ack"}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 15 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 11 / 11 Questions Solved · Easy</p>
+          <h3>Blackout <span class="app-hl">traced</span>.</h3>
+          <p>
+            By filtering <code>blackout.pcapng</code> for HTTP traffic, decoding Basic Authentication in Frame 67, inspecting the shutdown POST in Frame 79, and locating <code>THM{</code> in Frame 156, we reconstructed the entire attack.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>training.pcapng Practised</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic Auth Decoded</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 4</p>
+          <code class="flag-val">THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}</code>
+          <button class="btn" type="button" data-copy-val="THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">What do we call one small chunk of data sent across a network?</p></div><div class="acard-a"><span class="acard-val">packet</span><button class="copy-btn" type="button" data-copy-val="packet">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">What identifies who sent a packet and who it is meant for?</p></div><div class="acard-a"><span class="acard-val">IP address</span><button class="copy-btn" type="button" data-copy-val="IP address">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q03</p><p class="acard-q">What is the short name for a saved packet capture file?</p></div><div class="acard-a"><span class="acard-val">PCAP</span><button class="copy-btn" type="button" data-copy-val="PCAP">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">What display filter shows only HTTP traffic in Wireshark?</p></div><div class="acard-a"><span class="acard-val">http</span><button class="copy-btn" type="button" data-copy-val="http">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Which column shows where a packet is going?</p></div><div class="acard-a"><span class="acard-val">Destination</span><button class="copy-btn" type="button" data-copy-val="Destination">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q03</p><p class="acard-q">What is the page title returned in the first HTTP stream?</p></div><div class="acard-a"><span class="acard-val">welcome</span><button class="copy-btn" type="button" data-copy-val="welcome">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q04</p><p class="acard-q">What credentials were decoded in training.pcapng?</p></div><div class="acard-a"><span class="acard-val">townhall:gingerbread</span><button class="copy-btn" type="button" data-copy-val="townhall:gingerbread">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q01</p><p class="acard-q">What User-Agent is the attacker using on their requests?</p></div><div class="acard-a"><span class="acard-val">GET-Bandits/1.0</span><button class="copy-btn" type="button" data-copy-val="GET-Bandits/1.0">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q02</p><p class="acard-q">What page did the attacker request to cut the power?</p></div><div class="acard-a"><span class="acard-val">/admin/blackout</span><button class="copy-btn" type="button" data-copy-val="/admin/blackout">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q03</p><p class="acard-q">What credentials did the attacker use to log into the Wareville Power Grid admin page?</p></div><div class="acard-a"><span class="acard-val">gridops:black0ut</span><button class="copy-btn" type="button" data-copy-val="gridops:black0ut">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q04</p><p class="acard-q">Following the streams, what flag did you find?</p></div><div class="acard-a"><span class="acard-val">THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}</span><button class="copy-btn" type="button" data-copy-val="THM{gr1d_g03s_d4rk_1n_w4r3v1ll3}">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 15 Writeup</p>
+      <p class="hud faint"><a href="../aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="../tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
