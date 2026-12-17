@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unwrap the Evidence — THM AoC 2026 Day 17 Writeup</title>
+<meta name="description" content="The GET Bandits blacked out Wareville. Revive their corrupted evidence file and uncover the secrets hidden inside.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#forensics"><span>Magic Bytes &amp; EXIF</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Hidden Stash</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/digitalforensics-aoc2026-0hl4xr6ed8" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="../CTFs.html">CTFs</a>
+    <a class="mlink" href="#forensics">Magic Bytes &amp; EXIF</a>
+    <a class="mlink" href="#walkthrough">Hidden Stash</a>
+    <a class="mlink" href="#answers"><span class="chip">Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/digitalforensics-aoc2026-0hl4xr6ed8" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Digital Forensics &amp; File Recovery</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 17 Writeup · Difficulty: Medium</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/6645aa8c024f7893371eb7ac-1796028239631" alt="TryHackMe AoC 2026 Day 17 Unwrap the Evidence Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">17</span>
+            <span class="app-wordmark">Unwrap<span>the Evidence</span></span>
+            <span class="diff-badge diff-medium"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Unwrap the <span class="app-hl">Evidence</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          The GET Bandits blacked out Wareville. Revive their corrupted evidence file and uncover the secrets hidden inside.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="10.10.13.37">Copy C2 Server IP</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/digitalforensics-aoc2026-0hl4xr6ed8" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Difficulty: Medium &middot; Task 1–4 &middot; Magic Bytes &middot; EXIF &middot; binwalk &middot; 10 Questions Solved</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Three Layers of grid_dump Forensics</figcaption>
+          <p class="hud faint">AoC 2026 · Day 17</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Evidence Chain · Repair &rarr; Metadata &rarr; Extraction</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Magic Bytes</p>
+                <h3 style="margin-top:8px;font-size:22px">FF D8 FF</h3>
+                <p style="font-size:13px">Restored JPEG header on <code>grid_dump</code>, revealing <code>OPERATION-BLACKOUT</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · EXIF Metadata</p>
+                <h3 style="margin-top:8px;font-size:22px">London</h3>
+                <p style="font-size:13px"><code>51.507400, -0.127800</code> captured at <code>2026:12:15 03:47:22</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Hidden Zip</p>
+                <h3 style="margin-top:8px;font-size:22px">10.10.13.37</h3>
+                <p style="font-size:13px">Extracted encrypted <code>orders.txt</code> with key <code>bl4ck0ut</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 MAGIC BYTES & EXIF (Tasks 2-3) -->
+  <section id="forensics">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 2–3 · File Repair &amp; EXIF Metadata</p>
+          <p class="hud faint rhs">xxd, hexedit &amp; exiftool</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Reviving the <span class="app-hl">corrupted</span> JPEG and reading its memory.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 2</span><span class="hud faint">Magic Bytes</span></div>
+          <h3>Restoring FF D8 FF</h3>
+          <p>
+            Running <code>file grid_dump</code> returned <code>data</code> because the first 3 bytes were wiped to <code>00 00 00</code>. Inspecting with <code>xxd</code> showed <code>JFIF</code> and <code>Exif</code> markers — restoring <code>FF D8 FF</code> revived the JPEG and revealed <code>OPERATION-BLACKOUT</code>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 3</span><span class="hud faint">EXIF Geolocation</span></div>
+          <h3>Timestamp &amp; GPS in exiftool</h3>
+          <p>
+            Running <code>exiftool -c "%.6f" -DateTimeOriginal -GPSPosition grid_dump</code> extracted <code>2026:12:15 03:47:22</code> and <code>51.507400 N, 0.127800 W</code> (<code>51.507400, -0.127800</code>), pointing directly to <strong>London</strong>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 HIDDEN STASH WALKTHROUGH (Task 4) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 4 · Steganography &amp; Embedded Archive</p>
+          <p class="hud faint rhs">strings · binwalk · unzip</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Extracting the encrypted <span class="app-hl">orders.txt</span> archive.</h2>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Terminal · ~/Desktop/grid_dump Forensics</span>
+          <button class="copy-btn" type="button" data-copy-val="unzip -P bl4ck0ut grid_dump &amp;&amp; strings orders.txt">Copy Extract Command</button>
+        </div>
+        <pre><span class="prompt">ubuntu@tryhackme:~/Desktop$</span> binwalk grid_dump
+DECIMAL       HEXADECIMAL     DESCRIPTION
+0             0x0             JPEG image data, JFIF standard 1.01
+30            0x1E            TIFF image data, big-endian, offset of first image directory: 8
+600587        0x92A0B         <span class="prompt">Zip archive</span> data, encrypted at least v2.0 to extract, name: orders.txt
+
+<span class="prompt">ubuntu@tryhackme:~/Desktop$</span> strings grid_dump | tail -n 5
+orders.txtUT
+GETBandits note: vault key is <span class="prompt">bl4ck0ut</span>
+
+<span class="prompt">ubuntu@tryhackme:~/Desktop$</span> unzip -P bl4ck0ut grid_dump &amp;&amp; strings orders.txt
+GET Bandits C2 server: <span class="prompt">10.10.13.37</span> | disable <span class="prompt">grid lockout</span> to restore power</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Findings</p>
+          <p class="hud faint rhs">Verified · Day 17 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 10 / 10 Questions Solved · Medium</p>
+          <h3>Evidence <span class="app-hl">unwrapped</span>.</h3>
+          <p>
+            By repairing the wiped JPEG magic bytes, reading EXIF GPS coordinates, and extracting the password-protected Zip archive appended to <code>grid_dump</code>, we recovered the bandits' C2 server IP and the exact action needed to restore power.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>JPEG Header Repaired</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>EXIF Location Traced</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hidden Zip Extracted</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Bandits C2 Server · Task 4</p>
+          <code class="flag-val">10.10.13.37</code>
+          <button class="btn" type="button" data-copy-val="10.10.13.37">Copy C2 IP</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">When you first run file before repairing, what file type is reported?</p></div><div class="acard-a"><span class="acard-val">data</span><button class="copy-btn" type="button" data-copy-val="data">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">What type of file is the evidence?</p></div><div class="acard-a"><span class="acard-val">JPEG</span><button class="copy-btn" type="button" data-copy-val="JPEG">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q03</p><p class="acard-q">What is the full magic byte signature (in hex) you restored?</p></div><div class="acard-a"><span class="acard-val">FF D8 FF</span><button class="copy-btn" type="button" data-copy-val="FF D8 FF">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q04</p><p class="acard-q">What did the bandits name this operation?</p></div><div class="acard-a"><span class="acard-val">OPERATION-BLACKOUT</span><button class="copy-btn" type="button" data-copy-val="OPERATION-BLACKOUT">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">Original date and time the grid_dump photo was taken?</p></div><div class="acard-a"><span class="acard-val">2026:12:15 03:47:22</span><button class="copy-btn" type="button" data-copy-val="2026:12:15 03:47:22">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Which city do the GPS coordinates point to?</p></div><div class="acard-a"><span class="acard-val">London</span><button class="copy-btn" type="button" data-copy-val="London">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q01</p><p class="acard-q">What password did you find hidden inside the file?</p></div><div class="acard-a"><span class="acard-val">bl4ck0ut</span><button class="copy-btn" type="button" data-copy-val="bl4ck0ut">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q02</p><p class="acard-q">According to binwalk, what type of file is hidden inside?</p></div><div class="acard-a"><span class="acard-val">Zip archive</span><button class="copy-btn" type="button" data-copy-val="Zip archive">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q03</p><p class="acard-q">What is the IP address of the GET Bandits' control server?</p></div><div class="acard-a"><span class="acard-val">10.10.13.37</span><button class="copy-btn" type="button" data-copy-val="10.10.13.37">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q04</p><p class="acard-q">According to the note, what must be disabled to restore the power?</p></div><div class="acard-a"><span class="acard-val">grid lockout</span><button class="copy-btn" type="button" data-copy-val="grid lockout">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 17 Writeup</p>
+      <p class="hud faint"><a href="../aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="../tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
