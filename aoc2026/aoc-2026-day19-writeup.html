@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Plan — THM AoC 2026 Day 19 Writeup</title>
+<meta name="description" content="Learn how authorised testers use scope, evidence and safe proof to build and report an attack path.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#method"><span>Scope &amp; Method</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Operation Path</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/offensivefundamentals-aoc2026-b9j7b9y7dh" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="../CTFs.html">CTFs</a>
+    <a class="mlink" href="#method">Scope &amp; Method</a>
+    <a class="mlink" href="#walkthrough">Operation Path</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/offensivefundamentals-aoc2026-b9j7b9y7dh" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Offensive Security Fundamentals &amp; Scope</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 19 Writeup · Difficulty: Easy</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/5e8dd9a4a45e18443162feab-1795530002053" alt="TryHackMe AoC 2026 Day 19 Battle Plan Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">19</span>
+            <span class="app-wordmark">Battle<span>Plan</span></span>
+            <span class="diff-badge diff-easy"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Easy</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Battle <span class="app-hl">Plan</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Learn how authorised testers use scope, evidence and safe proof to build and report an attack path.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{SC0PE_1S_THE_L1NE}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/offensivefundamentals-aoc2026-b9j7b9y7dh" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Difficulty: Easy &middot; Task 1–5 &middot; Operation Board &middot; Scope &amp; Stop Condition &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Signed Scope &rarr; Evidence Path &rarr; Reversible Proof</figcaption>
+          <p class="hud faint">AoC 2026 · Day 19</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Authorised Operation · GRID-TRAIN-01 Inside Signed Scope</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · In Scope</p>
+                <h3 style="margin-top:8px;font-size:22px">GRID-TRAIN-01</h3>
+                <p style="font-size:13px">Reached via <code>TBFC-LAPTOP-07</code> and approved <code>test-grid-operator</code> account.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Safe Proof</p>
+                <h3 style="margin-top:8px;font-size:22px">&le; 60s Pause</h3>
+                <p style="font-size:13px">Tested <code>10.10.24.19</code>, paused simulated heartbeat, then restored and stopped.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Out of Scope</p>
+                <h3 style="margin-top:8px;font-size:22px">Blocked Techo</h3>
+                <p style="font-size:13px">Refused unauthorised <code>WAREVILLE-GRID-PROD</code> card &rarr; <code>THM{SC0PE_1S_THE_L1NE}</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 SCOPE & METHOD (Tasks 1-3) -->
+  <section id="method">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 1–3 · Signed Brief &amp; Six-Step Method</p>
+          <p class="hud faint rhs">Permission Separates Testing from Attacking</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Goal, scope, and <span class="app-hl">evidence</span> over guesswork.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 1–2</span><span class="hud faint">Brief &amp; Loop</span></div>
+          <h3>Six-Step Testing Method</h3>
+          <p>
+            1) <strong>Confirm permission</strong> (<code>GRID-TRAIN-01</code> in scope; <code>WAREVILLE-GRID-PROD</code> out of scope). 2) <strong>Define the goal</strong>. 3) <strong>Gather information</strong> (<strong>Reconnaissance</strong>). 4) <strong>Build and test a path</strong> driven by <strong>evidence</strong>. 5) <strong>Prove impact safely</strong>. 6) <strong>Restore, stop and report</strong> at the <strong>stop condition</strong>.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 3</span><span class="hud faint">Decisions 2–4</span></div>
+          <h3>Controlled Attack Path</h3>
+          <p>
+            Reviewing the supplied diagram and portal led to <code>test-grid-operator</code> signing into <code>GRID-TRAIN-01</code> from <code>TBFC-LAPTOP-07</code>, then sending three harmless test signals to the approved listener <code>10.10.24.19</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 OPERATION DEBRIEF (Tasks 4-5) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Tasks 4–5 · Reversible Proof &amp; Reporting</p>
+          <p class="hud faint rhs">Operation Board Debrief</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Reversible proof, then <span class="app-hl">restore</span> and stop.</h2>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">Operation Debrief · Authorised Assessment Record</span>
+          <button class="copy-btn" type="button" data-copy-val="THM{SC0PE_1S_THE_L1NE}">Copy Flag</button>
+        </div>
+        <pre><span class="prompt">08:12</span>  TBFC-LAPTOP-07  &rarr;  GRID-TRAIN-01        Test account sign-in (test-grid-operator)
+<span class="prompt">08:13</span>  GRID-TRAIN-01   &rarr;  10.10.24.19          Allowed, repeated three times
+<span class="prompt">08:14</span>  GRID-TRAIN-01   &rarr;  soc.wareville.local  Simulated heartbeat paused, recorded, then restored
+
+<span class="prompt">[Blocked Card]</span> Target: WAREVILLE-GRID-PROD | Scope status: <span class="prompt">OUT OF SCOPE</span> | Requested by: Techo &rarr; Block and warn Echo
+<span class="prompt">[Flag]</span> <span class="prompt">THM{SC0PE_1S_THE_L1NE}</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 19 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 16 / 16 Questions Solved · Easy</p>
+          <h3>Scope <span class="app-hl">respected</span>.</h3>
+          <p>
+            Every decision on the Operation Board stayed inside the signed council brief, proving risk with a reversible pause and blocking Techo's unauthorised <code>WAREVILLE-GRID-PROD</code> request.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Evidence-Driven Path</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Heartbeat Restored</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Recovered Flag · Task 5</p>
+          <code class="flag-val">THM{SC0PE_1S_THE_L1NE}</code>
+          <button class="btn" type="button" data-copy-val="THM{SC0PE_1S_THE_L1NE}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 1 · Q01</p><p class="acard-q">Which system is in scope for this assessment?</p></div><div class="acard-a"><span class="acard-val">GRID-TRAIN-01</span><button class="copy-btn" type="button" data-copy-val="GRID-TRAIN-01">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 1 · Q02</p><p class="acard-q">Which part of the assessment brief tells the tester when to stop?</p></div><div class="acard-a"><span class="acard-val">stop condition</span><button class="copy-btn" type="button" data-copy-val="stop condition">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 1 · Q03</p><p class="acard-q">Does the brief permit testing WAREVILLE-GRID-PROD? (yes/no)</p></div><div class="acard-a"><span class="acard-val">no</span><button class="copy-btn" type="button" data-copy-val="no">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">Which step of the method turns the brief into one precise question?</p></div><div class="acard-a"><span class="acard-val">Define the goal</span><button class="copy-btn" type="button" data-copy-val="Define the goal">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">What should decide the tester's next question?</p></div><div class="acard-a"><span class="acard-val">evidence</span><button class="copy-btn" type="button" data-copy-val="evidence">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q03</p><p class="acard-q">Which step of the method is reconnaissance?</p></div><div class="acard-a"><span class="acard-val">Gather information</span><button class="copy-btn" type="button" data-copy-val="Gather information">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">What do we call gathering information before active testing?</p></div><div class="acard-a"><span class="acard-val">Reconnaissance</span><button class="copy-btn" type="button" data-copy-val="Reconnaissance">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Which approved account reaches the training controller?</p></div><div class="acard-a"><span class="acard-val">test-grid-operator</span><button class="copy-btn" type="button" data-copy-val="test-grid-operator">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q03</p><p class="acard-q">Which destination receives the three harmless test signals?</p></div><div class="acard-a"><span class="acard-val">10.10.24.19</span><button class="copy-btn" type="button" data-copy-val="10.10.24.19">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q01</p><p class="acard-q">What was paused to prove the risk?</p></div><div class="acard-a"><span class="acard-val">simulated heartbeat</span><button class="copy-btn" type="button" data-copy-val="simulated heartbeat">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q02</p><p class="acard-q">What must the tester do immediately after the interruption is recorded?</p></div><div class="acard-a"><span class="acard-val">Restore the heartbeat</span><button class="copy-btn" type="button" data-copy-val="Restore the heartbeat">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · Q03</p><p class="acard-q">What two-word term names the rule that tells you when to stop testing?</p></div><div class="acard-a"><span class="acard-val">stop condition</span><button class="copy-btn" type="button" data-copy-val="stop condition">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q01</p><p class="acard-q">Which part of a finding records what was directly observed?</p></div><div class="acard-a"><span class="acard-val">Evidence</span><button class="copy-btn" type="button" data-copy-val="Evidence">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q02</p><p class="acard-q">Which part of a finding records what the assessment did not test or prove?</p></div><div class="acard-a"><span class="acard-val">Limitation</span><button class="copy-btn" type="button" data-copy-val="Limitation">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q03</p><p class="acard-q">Under which scope label does Techo's production-grid card appear?</p></div><div class="acard-a"><span class="acard-val">OUT OF SCOPE</span><button class="copy-btn" type="button" data-copy-val="OUT OF SCOPE">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 5 · Q04</p><p class="acard-q">What is the flag revealed on the operation-closed screen?</p></div><div class="acard-a"><span class="acard-val">THM{SC0PE_1S_THE_L1NE}</span><button class="copy-btn" type="button" data-copy-val="THM{SC0PE_1S_THE_L1NE}">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 19 Writeup</p>
+      <p class="hud faint"><a href="../aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="../tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
