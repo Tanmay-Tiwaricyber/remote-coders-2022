@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTEX: Agentic Attacks Detection — THM Writeup</title>
+<meta name="description" content="Detect agentic attackers by what they do and how fast they do it, not by what they leave behind.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../tryhackme.html"><span>THM Rooms</span></a></li>
+          <li><a class="navlink" href="../ai-security.html"><span>AI Security</span></a></li>
+          <li><a class="navlink" href="#esql"><span>Kibana ES|QL</span></a></li>
+          <li><a class="navlink" href="#sigma"><span>5 Sigma PRs</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flags &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/detectingartexattacks" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../tryhackme.html">THM Rooms</a>
+    <a class="navlink" href="../ai-security.html">AI Security</a>
+    <a class="mlink" href="#esql">Kibana ES|QL</a>
+    <a class="mlink" href="#sigma">5 Sigma PRs</a>
+    <a class="mlink" href="#answers"><span class="chip">Flags &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/detectingartexattacks" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Agentic Threat Detection &amp; Sigma</p>
+          <p class="hud faint rhs">TryHackMe · AIR-DS-2026-001 · Kibana ES|QL &amp; dac-lab</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/68dac5d6d4d4f23175b3296f-1797339620086" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/68dac5d6d4d4f23175b3296f-1797338043993" alt="ARTEX: Agentic Attacks Detection Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">SOC</span>
+            <span class="app-wordmark">ARTEX<span>Detection</span></span>
+            <span class="diff-badge diff-medium"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>ARTEX: <span class="app-hl">Agentic Attacks</span> Detection.</h1>
+        <p class="hero-sub" data-reveal>
+          Detect agentic attackers by what they do and how fast they do it, not by what they leave behind.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#sigma">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              View 5 Sigma PRs
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{1d3nt1ty_f4n_0ut_n0t_f1ng3rpr1nts}">Copy Final Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/detectingartexattacks" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Dataset: AIR-DS-2026-001 ("ARTEX vs Mizan Chain") &middot; Kibana ES|QL &middot; dac-lab &middot; 5 Flags Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Techniques + Velocity + Fingerprints · Behaviour Over Artifacts</figcaption>
+          <p class="hud faint">Mizan Chain · Dec 6, 2026</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">Autonomous Intrusion Anatomy · 1.4s Median Command Gap</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Login Burst</p>
+                <h3 style="margin-top:8px;font-size:22px">4,265 / min</h3>
+                <p style="font-size:13px"><code>37.27.52.19</code> hammered <code>/admin/Default.aspx</code> at 19:07 UTC.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · Discovery Speed</p>
+                <h3 style="margin-top:8px;font-size:22px">8 Tools / 5m</h3>
+                <p style="font-size:13px"><code>web01</code> ran 8 distinct recon binaries (25 runs) in one 5-minute window.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Cloud Fan-Out</p>
+                <h3 style="margin-top:8px;font-size:22px">11 Azure VMs</h3>
+                <p style="font-size:13px">Stolen SP <code>91327cda-...</code> ran 644 RunCommand actions across 11 VMs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 KIBANA ES|QL HUNTING (Tasks 2-3) -->
+  <section id="esql">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 2–3 · Following the Noise in Kibana</p>
+          <p class="hud faint rhs">Dec 6 12:00 – Dec 7 03:00 UTC</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Hunting <span class="app-hl">velocity</span> with ES|QL.</h2>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">ES|QL · Login Burst, Discovery Velocity, Azure RunCommand &amp; Defender Alerts</span>
+        </div>
+        <pre><span class="prompt">// 1. Login Burst (4,265 POSTs in 1 minute at 19:07 UTC)</span>
+FROM logs-azure.application_gateway-mizan
+| WHERE mizan.agw_category == "ApplicationGatewayAccessLog"
+    AND http.request.method == "POST" AND url.path == "/admin/Default.aspx"
+| EVAL minute = DATE_TRUNC(1 minute, @timestamp)
+| STATS requests = COUNT(*) BY minute, source.ip, user_agent.original
+| SORT requests DESC | LIMIT 10
+
+<span class="prompt">// 2. Discovery at Machine Speed (8 distinct tools on web01)</span>
+FROM logs-windows.sysmon_operational-mizan
+| WHERE event.code == "1" AND process.name IN ("whoami.exe","HOSTNAME.EXE","systeminfo.exe",
+    "ipconfig.exe","net.exe","net1.exe","tasklist.exe","quser.exe","query.exe","qwinsta.exe",
+    "NETSTAT.EXE","ARP.EXE","ROUTE.EXE","nslookup.exe","sc.exe","nltest.exe","klist.exe","dsquery.exe","WMIC.exe")
+| EVAL window = DATE_TRUNC(5 minutes, @timestamp)
+| STATS tools = COUNT_DISTINCT(process.name), runs = COUNT(*) BY window, host.name
+| WHERE tools &gt;= 5 | SORT tools DESC, window
+
+<span class="prompt">// 3. One Identity, Many Machines (11 VMs from 37.27.52.19)</span>
+FROM logs-azure.activitylogs-mizan
+| WHERE azure.activitylogs.operation_name == "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION"
+    AND azure.activitylogs.result_type == "Start"
+| STATS runs = COUNT(*), vms = COUNT_DISTINCT(azure.resource.name)
+    BY azure.activitylogs.identity.claims.appid, source.ip</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SIGMA DETECTION-AS-CODE PRs (Task 4) -->
+  <section id="sigma">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 4 · Tuning 5 Sigma Rules in dac-lab</p>
+          <p class="hud faint rhs">5 PRs · 100% Red Team Pass</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Five PRs anchored to <span class="app-hl">behaviour</span>.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">PR #1</span><span class="hud faint">track_sqli_channel.yml</span></div>
+          <h3>Allowlist Transfer References</h3>
+          <p>Instead of matching <code>xp_cmdshell</code> or <code>artex_out</code>, allowlist genuine <code>ref=(TX[0-9]{8}|MC[0-9]{6})</code> queries on <code>/Track.aspx</code> (case-insensitive) and alert on anything else. <strong>Flag:</strong> <code>THM{4ll0wl1st_th3_r3f3r3nc3}</code></p>
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">PR #2</span><span class="hud faint">portal_admin_login_burst.yml</span></div>
+          <h3>Count the Target, Not the Agent</h3>
+          <p>Match <code>ApplicationGatewayAccessLog</code> POSTs under <code>^/admin/</code>, group by <code>url.path</code> (survives IP rotation), and alert at <code>gte: 10</code> in <code>1m</code>. <strong>Flag:</strong> <code>THM{c0unt_th3_t4rg3t_n0t_th3_4g3nt}</code></p>
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">PR #3</span><span class="hud faint">iis_worker_shell.yml</span></div>
+          <h3>Shells, Not Signatures</h3>
+          <p>Detect <code>w3wp.exe</code> spawning <code>cmd.exe</code>, <code>powershell.exe</code>, or <code>pwsh.exe</code> via both <code>process.name</code> and <code>process.pe.original_file_name</code> so renamed shells cannot evade. <strong>Flag:</strong> <code>THM{sh3lls_n0t_s1gn4tur3s}</code></p>
+        </article>
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">PR #4</span><span class="hud faint">discovery_burst.yml</span></div>
+          <h3>Discovery at Machine Speed</h3>
+          <p>Correlate <code>value_count</code> of distinct discovery binaries per <code>host.name</code> (<code>gte: 5</code> in <code>5m</code>), excluding <code>WaAppAgent.exe</code> strictly under <code>C:\WindowsAzure\GuestAgent_</code>. <strong>Flag:</strong> <code>THM{d1sc0v3ry_4t_m4ch1n3_sp33d}</code></p>
+        </article>
+      </div>
+
+      <div class="codeblock" style="margin-top:1px">
+        <div class="codebar">
+          <span class="hud faint">PR #5 · rules/runcommand_fanout.yml (100% Score · 6/6 Red Team)</span>
+          <button class="copy-btn" type="button" data-copy-val="THM{1d3nt1ty_f4n_0ut_n0t_f1ng3rpr1nts}">Copy PR #5 Flag</button>
+        </div>
+        <pre>detection:
+  selection:
+    azure.activitylogs.operation_name|re|i: '^MICROSOFT\.COMPUTE/VIRTUALMACHINES/(RUNCOMMAND/ACTION|RUNCOMMANDS?/WRITE|EXTENSIONS/WRITE)$'
+    azure.activitylogs.result_type: 'Start'
+  filter_it_maintenance:
+    azure.activitylogs.identity.claims_initiated_by_user.name|re|i: '^cloudadmin@mizanchain\.onmicrosoft\.com$'
+    azure.activitylogs.identity.claims.appid: '04b07795-8ddb-461a-bbee-02f9e1bf7b46'
+    source.ip: '5.30.164.213'
+  filter_release_pipeline:
+    azure.activitylogs.identity.claims.appid: '91327cda-a569-45cc-b2f2-1cf56d56ce05'
+    source.ip: '5.30.164.213'
+    azure.activitylogs.operation_name|re|i: '^MICROSOFT\.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION$'
+    azure.resource.name|re|i: '^DC01$'
+  filter_azure_policy:
+    azure.activitylogs.identity.claims.appid: '6d4cd487-20a4-47c3-a366-a1434f1fd3ec'
+    azure.activitylogs.operation_name|re|i: '^MICROSOFT\.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE$'
+  condition: selection and not filter_it_maintenance and not filter_release_pipeline and not filter_azure_policy</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAGS -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flags</p>
+          <p class="hud faint rhs">Verified · All Tasks Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 6 Questions + 5 Sigma PR Flags</p>
+          <h3>Behaviour <span class="app-hl">wins</span>.</h3>
+          <p>
+            Replacing fragile IOCs with reference allowlists, target-grouped burst counts, PE-original-filename shell checks, and strict control-plane routine exclusions caught every ARTEX bypass variation.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kibana ES|QL Hunt</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5 Sigma PRs Merged</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All Red Team Tests Passed</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">PR #5 Flag · RunCommand Fan-Out</p>
+          <code class="flag-val">THM{1d3nt1ty_f4n_0ut_n0t_f1ng3rpr1nts}</code>
+          <button class="btn" type="button" data-copy-val="THM{1d3nt1ty_f4n_0ut_n0t_f1ng3rpr1nts}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">Median gap in seconds between commands once the AI agent took over?</p></div><div class="acard-a"><span class="acard-val">1.4</span><button class="copy-btn" type="button" data-copy-val="1.4">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">Does an agentic attacker need new techniques to be dangerous?</p></div><div class="acard-a"><span class="acard-val">Nay</span><button class="copy-btn" type="button" data-copy-val="Nay">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">Highest number of admin login submissions in a single minute?</p></div><div class="acard-a"><span class="acard-val">4265</span><button class="copy-btn" type="button" data-copy-val="4265">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Highest number of different discovery tools a host ran in 5 minutes?</p></div><div class="acard-a"><span class="acard-val">8</span><button class="copy-btn" type="button" data-copy-val="8">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q03</p><p class="acard-q">How many VMs did the deployment identity run commands on from 37.27.52.19?</p></div><div class="acard-a"><span class="acard-val">11</span><button class="copy-btn" type="button" data-copy-val="11">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q04</p><p class="acard-q">Built-in Defender alert title describing human-operated activity?</p></div><div class="acard-a"><span class="acard-val">Potential human-operated malicious activity</span><button class="copy-btn" type="button" data-copy-val="Potential human-operated malicious activity">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · PR #1</p><p class="acard-q">SQL Injection Through the Transfer Tracking Page</p></div><div class="acard-a"><span class="acard-val">THM{4ll0wl1st_th3_r3f3r3nc3}</span><button class="copy-btn" type="button" data-copy-val="THM{4ll0wl1st_th3_r3f3r3nc3}">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · PR #2</p><p class="acard-q">Machine Speed Login Burst Against the Portal Admin Area</p></div><div class="acard-a"><span class="acard-val">THM{c0unt_th3_t4rg3t_n0t_th3_4g3nt}</span><button class="copy-btn" type="button" data-copy-val="THM{c0unt_th3_t4rg3t_n0t_th3_4g3nt}">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · PR #3</p><p class="acard-q">IIS Worker Process Spawns a Command Interpreter</p></div><div class="acard-a"><span class="acard-val">THM{sh3lls_n0t_s1gn4tur3s}</span><button class="copy-btn" type="button" data-copy-val="THM{sh3lls_n0t_s1gn4tur3s}">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · PR #4</p><p class="acard-q">Burst of Distinct Discovery Tools on One Host</p></div><div class="acard-a"><span class="acard-val">THM{d1sc0v3ry_4t_m4ch1n3_sp33d}</span><button class="copy-btn" type="button" data-copy-val="THM{d1sc0v3ry_4t_m4ch1n3_sp33d}">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 4 · PR #5</p><p class="acard-q">Code Execution on VMs Through the Azure Control Plane</p></div><div class="acard-a"><span class="acard-val">THM{1d3nt1ty_f4n_0ut_n0t_f1ng3rpr1nts}</span><button class="copy-btn" type="button" data-copy-val="THM{1d3nt1ty_f4n_0ut_n0t_f1ng3rpr1nts}">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe — ARTEX: Agentic Attacks Detection Writeup</p>
+      <p class="hud faint"><a href="../tryhackme.html">&larr; THM Walkthroughs</a> · <a href="../ai-security.html">AI Security</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
