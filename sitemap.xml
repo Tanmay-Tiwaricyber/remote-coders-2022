@@ -44,6 +44,7 @@
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/blog1.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/blog2.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/blog3.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://r3mote-cod3rs.netlify.app/blogs/blog4.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/cs_shortnotes.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/deadface2026/a-pirates-life-for-me-part1-deadface2026.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/deadface2026/admitted-under-another-name-deadface2026.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -126,7 +127,6 @@
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/imp_diff_cs.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/blogs/liveclass.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/contact%20us.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://r3mote-cod3rs.netlify.app/cyber-tools.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/darkside_of_scams.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/download%20center/keyecho.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/download%20center/lecturesnap.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -135,6 +135,7 @@
   <url><loc>https://r3mote-cod3rs.netlify.app/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/partners.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/roadmap.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://r3mote-cod3rs.netlify.app/room-of-the-week.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/roadmaps.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/roadmaps/backend-roadmap.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://r3mote-cod3rs.netlify.app/roadmaps/c-roadmap.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

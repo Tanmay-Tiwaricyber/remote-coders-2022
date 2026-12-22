@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle Language by Anthropic (Simple Guide) · Remote Coders</title>
+<meta name="description" content="A simple, beginner-friendly guide to Rattle, Anthropic's experimental Rust-like language that uses math proofs instead of tests to verify AI-written code.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to article</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink active" href="../blogs.html"><span>Blogs</span></a></li>
+          <li><a class="navlink" href="../ai-security.html"><span>AI Security</span></a></li>
+          <li><a class="navlink" href="#how"><span>How It Works</span></a></li>
+          <li><a class="navlink" href="#limits"><span>Should You Use It?</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="../blogs.html">&larr; All Blogs</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../blogs.html"><span class="chip">Blogs</span></a>
+    <a class="mlink" href="../ai-security.html">AI Security</a>
+    <a class="mlink" href="#how">How It Works</a>
+    <a class="mlink" href="#limits">Should You Use It?</a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="../blogs.html">&larr; All Blogs</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Simple Tech Explainer</p>
+          <p class="hud faint rhs">22 December 2026 · 4 min read</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://analyticsindiamag.com/cdn-cgi/image/width=1280,quality=60,format=auto,fit=scale-down/https://gspoceeuwjazjpplxtxe.supabase.co/storage/v1/object/public/imported-images/1787916785299-2ai6du.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <div class="app-name-row">
+            <span class="num-pill">BLOG 04</span>
+            <span class="app-wordmark">Rattle<span>by Anthropic</span></span>
+          </div>
+        </div>
+        <h1 data-reveal>What is <span class="app-hl">Rattle</span>? Explained Simply.</h1>
+        <p class="hero-sub" data-reveal>
+          Anthropic open-sourced an experimental programming language called Rattle in December 2026. Here is why it matters—without any heavy jargon.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 THE SIMPLE IDEA -->
+  <section id="idea">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>The Big Idea</p>
+          <p class="hud faint rhs">Tests vs. Math Proofs</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Why <span class="app-hl">normal tests</span> aren't enough for AI code.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">The Problem</span><span class="hud faint">Checking Examples</span></div>
+          <h3>Tests Only Check a Few Cases</h3>
+          <p>
+            Imagine checking a calculator by testing <code>2 + 2 = 4</code> and <code>5 + 3 = 8</code>. Passing those tests feels good, but it doesn't prove the calculator won't crash on a weird number like <code>0</code> or <code>-999999</code>. Because AI agents now write thousands of lines of code in minutes, humans can't keep up with checking every edge case.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Rattle's Solution</span><span class="hud faint">Math Proof</span></div>
+          <h3>No Proof, No Build</h3>
+          <p>
+            <strong>Rattle</strong> replaces guesswork with a strict rule: your code must come with a <strong>mathematical proof</strong> showing it always obeys its rules. If the proof is missing or wrong, the compiler simply refuses to build the program. And because AI is great at generating both code and proofs, the AI handles the hard math work.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 HOW IT WORKS -->
+  <section id="how">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Inside the Rattle Repo</p>
+          <p class="hud faint rhs">4 Simple Parts</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>How Rattle checks code in <span class="app-hl">plain English</span>.</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part</th><th>Nickname</th><th>What It Actually Does</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>rattle/</code></strong></td><td>The Language</td><td>Looks like <strong>Rust</strong>, but lets you write promises on functions using <code>requires</code> (what must be true before running) and <code>ensures</code> (what is guaranteed after).</td></tr>
+            <tr><td><strong><code>antt/</code></strong></td><td>The Judge</td><td>A built-in proof checker that reads your code and math proof, and says "Yes, this is 100% true" or rejects the build.</td></tr>
+            <tr><td><strong><code>x86-model/</code></strong></td><td>The Final Check</td><td>Makes sure the proof holds all the way down to the final compiled Linux machine code—so nothing breaks during compilation.</td></tr>
+            <tr><td><strong><code>AGENTS.md</code></strong></td><td>AI Cheat Sheet</td><td>Instructions included in the repo so AI coding agents (like Claude) know how to write and fix Rattle proofs on their own.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SHOULD YOU USE IT? -->
+  <section id="limits">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Current Status</p>
+          <p class="hud faint rhs">Research Preview · Apache 2.0</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Research Preview · Not for Production Yet</p>
+          <h3>Great for learning, <span class="app-hl">early days</span> for apps.</h3>
+          <p>
+            Anthropic released Rattle as an unmaintained research preview on x86-64 Linux. It hasn't been security-audited for real company apps yet, so don't use it in production—think of it as a sneak peek at how AI-written software will be verified in the future.
+          </p>
+        </div>
+        <div class="flag-box">
+          <p class="hud">TL;DR Summary</p>
+          <code class="flag-val">Rust-like + Math Proofs = Safer AI Code</code>
+          <a class="btn" href="../blogs.html">Back to All Blogs &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">Remote Coders — Blog 04: Rattle Language by Anthropic</p>
+      <p class="hud faint"><a href="../blogs.html">&larr; Blogs</a> · <a href="../ai-security.html">AI Security</a> · <a href="../index.html">Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>

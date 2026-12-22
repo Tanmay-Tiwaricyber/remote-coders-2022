@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room of the Week — Remote Coders</title>
+<meta name="description" content="Weekly TryHackMe room spotlight and archive of previous featured walkthroughs on Remote Coders.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="index.html"><span>Home</span></a></li>
+          <li><a class="navlink active" href="room-of-the-week.html"><span>Room of the Week</span></a></li>
+          <li><a class="navlink" href="tryhackme.html"><span>THM Rooms</span></a></li>
+          <li><a class="navlink" href="aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="ai-security.html"><span>AI Security</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="tryhackme.html">All THM Rooms &rarr;</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="index.html">Home</a>
+    <a class="mlink" href="room-of-the-week.html"><span class="chip">Room of the Week</span></a>
+    <a class="mlink" href="tryhackme.html">THM Rooms</a>
+    <a class="mlink" href="aoc2026.html">AoC 2026</a>
+    <a class="mlink" href="ai-security.html">AI Security</a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="tryhackme.html">All THM Rooms &rarr;</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Weekly TryHackMe Spotlight</p>
+          <p class="hud faint rhs">Spoiler-Free · No Flags Displayed</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/68dac5d6d4d4f23175b3296f-1797338043993" alt="ARTEX: Agentic Attacks Detection Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">WK 02</span>
+            <span class="app-wordmark">Room of<span>the Week</span></span>
+          </div>
+        </div>
+        <h1 data-reveal>Room of the <span class="app-hl">Week</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          One standout TryHackMe room featured every week — complete with attack &amp; detection breakdown, spoiler-free with zero flags shown.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CURRENT ROOM OF THE WEEK -->
+  <section id="current">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Current Spotlight · Dec 22, 2026</p>
+          <p class="hud faint rhs">AI Threat Detection · Kibana &amp; Sigma</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">This Week · Medium · AI Threat Detection</p>
+          <h3>ARTEX: <span class="app-hl">Agentic Attacks</span> Detection</h3>
+          <p>
+            Detect agentic attackers by what they do and how fast they do it, not by what they leave behind. Investigate the Mizan Chain intrusion in Kibana ES|QL and tune 5 Sigma Detection-as-Code rules in <code>dac-lab</code>.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kibana ES|QL Velocity Hunt</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5 Sigma PRs Tuned</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% Red Team Verified</li>
+          </ul>
+          <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
+            <a class="btn btn-primary" href="thm/artex-agentic-attacks-detection.html">Read Walkthrough &rarr;</a>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/detectingartexattacks" target="_blank" rel="noopener">Open THM Room ↗</a>
+          </div>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Detection Pipeline · 5 Stages</p>
+          <code class="flag-val">ES|QL Hunt &rarr; Allowlist &rarr; Burst &rarr; Control-Plane</code>
+          <p class="hud" style="margin-top:16px">Dataset: AIR-DS-2026-001 · dac-lab</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PREVIOUS ROOMS OF THE WEEK (WITHOUT FLAGS) -->
+  <section id="previous">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Previous Spotlights</p>
+          <p class="hud faint rhs">Spoiler-Free Archive · Without Flags</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Previous <span class="app-hl">Rooms of the Week</span>.</h2>
+      </div>
+
+      <div class="grid-3">
+        <!-- Week 01 -->
+        <article class="gcard" data-reveal>
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px">
+              <img class="app-icon" style="width:72px;height:72px" src="https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1795714552132" alt="SQ3: Doctors Orders Icon" loading="lazy" referrerpolicy="no-referrer" />
+              <span class="num-pill">WK 01</span>
+            </div>
+            <div class="gcard-top"><span class="hud app-hl">Sidequests 2026 · SQ3</span><span class="hud faint">6-Stage Chain</span></div>
+            <h3>SQ3: Doctors Orders</h3>
+            <p>
+              Trace a blackmailer across social sites via OSINT, crack a reused password, leak a DICOM AE title from a coerced screenshot, turn C-STORE metadata into a shell, and abuse a root tar wildcard.
+            </p>
+            <div class="chips">
+              <span class="diff-badge diff-hard"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Hard</span>
+              <span class="chip-sm">#osint</span>
+              <span class="chip-sm">#dicom</span>
+              <span class="chip-sm">#privesc</span>
+            </div>
+          </div>
+          <div class="btnrow" style="margin-top:24px;justify-content:flex-start">
+            <a class="btn btn-primary" href="aocsq-2026/sq3-doctors-orders-writeup.html">Read Walkthrough &rarr;</a>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/sq3-doctors-orders-4dtbmvsp" target="_blank" rel="noopener">THM Room ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">Remote Coders — Room of the Week Archive (Spoiler-Free)</p>
+      <p class="hud faint"><a href="index.html">&larr; Home</a> · <a href="tryhackme.html">All THM Rooms</a> · <a href="aoc2026.html">AoC 2026</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/rc-ui.js"></script>
+<script src="js/rc-fx.js"></script>
+</body>
+</html>
