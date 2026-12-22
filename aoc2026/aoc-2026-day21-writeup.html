@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top of the Stairs — THM AoC 2026 Day 21 Writeup</title>
+<meta name="description" content="Techo has gone rogue. Learn privilege escalation: climb from a low-privilege foothold to root.">
+<meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="shortcut icon" href="../res/web_icon.png">
+<script>
+(function(){ try{ var t=localStorage.getItem('rc-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; }catch(e){} })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Geist+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/rc-design.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writeup</a>
+
+<header class="hdr" role="banner">
+  <div class="hdr-in">
+    <div class="hdr-left">
+      <a class="brand-cell" href="../index.html" aria-label="Remote Coders Home">
+        <svg viewBox="0 0 34 24" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 7-8 7"/><line x1="17" y1="19" x2="29" y2="19"/></svg>
+        <span class="hud">Remote Coders</span>
+      </a>
+      <nav class="mainnav" aria-label="Primary">
+        <ul>
+          <li><a class="navlink" href="../index.html"><span>Home</span></a></li>
+          <li><a class="navlink" href="../aoc2026.html"><span>AoC 2026</span></a></li>
+          <li><a class="navlink" href="../CTFs.html"><span>CTFs</span></a></li>
+          <li><a class="navlink" href="#privesc"><span>Privesc &amp; CVE</span></a></li>
+          <li><a class="navlink" href="#walkthrough"><span>Root Climb</span></a></li>
+          <li class="sep"><a class="navlink active" href="#answers"><span>Flag &amp; Answers</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hdr-right">
+      <div class="right-cluster">
+        <a class="btn btn-primary hdr-cta" href="https://tryhackme.com/room/privilegeescalation-aoc2026-2owxuuuvpt" target="_blank" rel="noopener">Open THM Room ↗</a>
+      </div>
+      <button class="iconcell theme-btn" aria-label="Toggle color theme"></button>
+      <button class="iconcell cell-burger" id="menuBtn" aria-label="Open main menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" hidden>
+  <nav aria-label="Mobile">
+    <a class="mlink" href="../index.html">Home</a>
+    <a class="mlink" href="../aoc2026.html">AoC 2026 Hub</a>
+    <a class="mlink" href="../CTFs.html">CTFs</a>
+    <a class="mlink" href="#privesc">Privesc &amp; CVE</a>
+    <a class="mlink" href="#walkthrough">Root Climb</a>
+    <a class="mlink" href="#answers"><span class="chip">Flag &amp; Answers</span></a>
+  </nav>
+  <div class="mmenu-spacer"></div>
+  <a class="mmenu-cta" href="https://tryhackme.com/room/privilegeescalation-aoc2026-2owxuuuvpt" target="_blank" rel="noopener">Open THM Room ↗</a>
+</div>
+
+<main id="main">
+  <!-- 01 HERO -->
+  <section id="top">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">01</span><span class="faint" aria-hidden="true"> / </span>Linux Privilege Escalation</p>
+          <p class="hud faint rhs">TryHackMe AoC 2026 · Day 21 Writeup · Difficulty: Easy</p>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-banner" aria-hidden="true">
+          <img src="https://cdn-images.tryhackme.com/room-icons/66a0fc10eedec6c761912ac0-1795194504216" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div class="app-badge" data-reveal>
+          <img class="app-icon" src="https://cdn-images.tryhackme.com/room-icons/5f04259cf9bf5b57aed2c476-1795782710838" alt="TryHackMe AoC 2026 Day 21 Top of the Stairs Room Icon" loading="eager" decoding="async" referrerpolicy="no-referrer">
+          <div class="app-name-row">
+            <span class="num-pill">21</span>
+            <span class="app-wordmark">Top of<span>the Stairs</span></span>
+            <span class="diff-badge diff-easy"><span class="diff-bars" aria-hidden="true"><i></i><i></i><i></i></span>Easy</span>
+          </div>
+        </div>
+
+        <h1 data-reveal>Top of <span class="app-hl">the Stairs</span>.</h1>
+        <p class="hero-sub" data-reveal>
+          Techo has gone rogue. Learn privilege escalation: climb from a low-privilege foothold to root.
+        </p>
+
+        <div class="hero-actions" data-reveal>
+          <div class="btnrow">
+            <a class="btn btn-primary" href="#walkthrough">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+              Read Walkthrough
+            </a>
+            <button class="btn btn-outline" type="button" data-copy-val="THM{Priv_escing_to_the_grid}">Copy Flag</button>
+            <a class="btn btn-outline" href="https://tryhackme.com/room/privilegeescalation-aoc2026-2owxuuuvpt" target="_blank" rel="noopener">TryHackMe Room ↗</a>
+          </div>
+          <p class="hud faint">Difficulty: Easy &middot; Task 1–4 &middot; CVE-2025-32463 &middot; sudo --chroot &middot; Flag Captured</p>
+        </div>
+      </div>
+
+      <!-- Showcase Frame -->
+      <figure class="showcase">
+        <div class="showcase-bar">
+          <figcaption class="hud faint">Vertical Escalation · bandit-hunter (UID 1001) &rarr; root (UID 0)</figcaption>
+          <p class="hud faint">AoC 2026 · Day 21</p>
+        </div>
+        <div class="showcase-stage">
+          <span aria-hidden="true" class="tick tick-in-tl"></span>
+          <span aria-hidden="true" class="tick tick-in-tr"></span>
+          <span aria-hidden="true" class="tick tick-in-bl"></span>
+          <span aria-hidden="true" class="tick tick-in-br"></span>
+          <div class="pipeline-box" style="max-width:960px;margin:0 auto;border:1px solid var(--line);background:var(--bg);padding:28px">
+            <p class="hud app-hl">techo-relay · Enumerate &rarr; Understand CVE-2025-32463 &rarr; Root Shell</p>
+            <div class="grid-3" style="margin-top:18px;border:1px solid var(--line)">
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">01 · Foothold</p>
+                <h3 style="margin-top:8px;font-size:22px">sudo 1.9.15p5</h3>
+                <p style="font-size:13px"><code>bandit-hunter</code> (<code>uid=1001</code>) had zero <code>sudo -l</code> rights, but ran vulnerable <code>sudo</code>.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">02 · The Flaw</p>
+                <h3 style="margin-top:8px;font-size:22px">--chroot (-R)</h3>
+                <p style="font-size:13px">Resolved <code>nsswitch.conf</code> inside a fake root before checking sudoers policy.</p>
+              </div>
+              <div class="gcard" style="padding:20px">
+                <p class="hud faint">03 · Root Shell</p>
+                <h3 style="margin-top:8px;font-size:22px">uid=0(root)</h3>
+                <p style="font-size:13px"><code>./exploit.sh</code> loaded the rogue library as root &rarr; <code>THM{Priv_escing_to_the_grid}</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 PRIVESC & CVE-2025-32463 (Tasks 2-3) -->
+  <section id="privesc">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">02</span><span class="faint" aria-hidden="true"> / </span>Tasks 2–3 · SUID, Vertical Escalation &amp; Enumeration</p>
+          <p class="hud faint rhs">CVE-2025-32463 · Patched in 1.9.17p1</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>Trusted tools become the <span class="app-hl">ladder</span> to root.</h2>
+      </div>
+
+      <div class="walk-grid">
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 2</span><span class="hud faint">Core Concepts</span></div>
+          <h3>Vertical Escalation &amp; SUID</h3>
+          <p>
+            Climbing from a normal user to <strong>root</strong> (UID 0) is <strong>vertical</strong> privilege escalation. Programs with the <strong>SUID</strong> bit execute with the privileges of the file's <strong>owner</strong> (such as <code>sudo</code>), making logic flaws inside them critical.
+          </p>
+        </article>
+
+        <article class="wcard" data-reveal>
+          <div class="wcard-head"><span class="hud app-hl">Task 3</span><span class="hud faint">CVE-2025-32463</span></div>
+          <h3>sudo 1.9.15p5 &amp; --chroot</h3>
+          <p>
+            <code>sudo --version</code> revealed <code>1.9.15p5</code>. Its <code>--chroot</code> (<code>-R</code>) option resolves paths inside an attacker-controlled directory—reading a malicious <code>nsswitch.conf</code> before checking sudoers. Upgrading to <code>1.9.17p1</code> fixes it.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ROOT CLIMB WALKTHROUGH (Task 4) -->
+  <section id="walkthrough">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">03</span><span class="faint" aria-hidden="true"> / </span>Task 4 · Exploiting techo-relay &amp; Capturing Flag</p>
+          <p class="hud faint rhs">./exploit.sh &rarr; uid=0(root)</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2 data-reveal>From <span class="app-hl">$</span> to <span class="app-hl">#</span> in one script.</h2>
+      </div>
+
+      <div class="codeblock">
+        <div class="codebar">
+          <span class="hud faint">SSH Session · bandit-hunter@techo-relay</span>
+          <button class="copy-btn" type="button" data-copy-val="cd ~ &amp;&amp; ./exploit.sh">Copy Exploit Command</button>
+        </div>
+        <pre><span class="prompt">bandit-hunter@techo-relay:~$</span> cd ~ &amp;&amp; ./exploit.sh
+<span class="prompt">root@techo-relay:/#</span> id &amp;&amp; cat /root/flag.txt
+uid=0(root) gid=0(root) groups=0(root),1001(bandit-hunter)
+<span class="prompt">THM{Priv_escing_to_the_grid}</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ANSWERS & FLAG -->
+  <section id="answers">
+    <span class="section-rule" aria-hidden="true"></span>
+    <div class="frame">
+      <span class="tick tick-l" aria-hidden="true"></span><span class="tick tick-r" aria-hidden="true"></span>
+      <div class="eyebrow">
+        <div class="eyebrow-in">
+          <p class="hud muted"><span class="faint">04</span><span class="faint" aria-hidden="true"> / </span>Answers &amp; Flag</p>
+          <p class="hud faint rhs">Verified · Day 21 Complete</p>
+        </div>
+      </div>
+
+      <div class="split-cta">
+        <div class="split-panel">
+          <p class="hud app-hl">Room Complete · 8 / 8 Questions Solved + Root Flag · Easy</p>
+          <h3>Root <span class="app-hl">reclaimed</span>.</h3>
+          <p>
+            By enumerating <code>sudo 1.9.15p5</code>, understanding how <code>--chroot</code> loads a rogue <code>nsswitch.conf</code> before policy checks, and running <code>./exploit.sh</code>, we climbed to <code>uid=0(root)</code> and read <code>/root/flag.txt</code>.
+          </p>
+          <ul class="check-row hud">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Version Enumerated</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Root Shell Verified</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Flag Captured</li>
+          </ul>
+        </div>
+        <div class="flag-box">
+          <p class="hud">Root Flag · /root/flag.txt</p>
+          <code class="flag-val">THM{Priv_escing_to_the_grid}</code>
+          <button class="btn" type="button" data-copy-val="THM{Priv_escing_to_the_grid}">Copy Flag</button>
+        </div>
+      </div>
+
+      <div class="answers-grid">
+        <div class="acard"><div><p class="hud faint">Task 2 · Q01</p><p class="acard-q">Name of the all-powerful Linux account with user ID 0?</p></div><div class="acard-a"><span class="acard-val">root</span><button class="copy-btn" type="button" data-copy-val="root">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q02</p><p class="acard-q">The Baron Samedit flaw abused which command?</p></div><div class="acard-a"><span class="acard-val">sudo</span><button class="copy-btn" type="button" data-copy-val="sudo">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q03</p><p class="acard-q">When SUID is set, a program runs with the privileges of the file's ___?</p></div><div class="acard-a"><span class="acard-val">owner</span><button class="copy-btn" type="button" data-copy-val="owner">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 2 · Q04</p><p class="acard-q">Moving straight up from ordinary user to admin is called ___ privesc?</p></div><div class="acard-a"><span class="acard-val">vertical</span><button class="copy-btn" type="button" data-copy-val="vertical">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q01</p><p class="acard-q">What sudo version is installed on Techo's box?</p></div><div class="acard-a"><span class="acard-val">1.9.15p5</span><button class="copy-btn" type="button" data-copy-val="1.9.15p5">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q02</p><p class="acard-q">Which sudo option does CVE-2025-32463 abuse to escalate to root?</p></div><div class="acard-a"><span class="acard-val">--chroot</span><button class="copy-btn" type="button" data-copy-val="--chroot">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q03</p><p class="acard-q">Filename of the malicious config file inside the fake root directory?</p></div><div class="acard-a"><span class="acard-val">nsswitch.conf</span><button class="copy-btn" type="button" data-copy-val="nsswitch.conf">Copy</button></div></div>
+        <div class="acard"><div><p class="hud faint">Task 3 · Q04</p><p class="acard-q">Which sudo release fixed CVE-2025-32463?</p></div><div class="acard-a"><span class="acard-val">1.9.17p1</span><button class="copy-btn" type="button" data-copy-val="1.9.17p1">Copy</button></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="frame">
+    <div class="fbottom">
+      <p class="hud faint">TryHackMe Advent of Cyber 2026 — Day 21 Writeup</p>
+      <p class="hud faint"><a href="../aoc2026.html">&larr; AoC 2026 Hub</a> · <a href="../tryhackme.html">THM Walkthroughs</a></p>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../js/rc-ui.js"></script>
+</body>
+</html>
