@@ -290,10 +290,10 @@ footer{border-top:1px solid var(--line)}
 .prose section:first-child{margin-top:0}
 
 /* RC 3D ASCII Logo */
-.ascii-logo{margin:0;padding:0;border:0;font-family:var(--font-mono);font-size:clamp(10px,1.8vw,14px);font-weight:700;line-height:1.12;letter-spacing:0;text-align:left;white-space:pre;user-select:none;background:linear-gradient(120deg,var(--app-ink),var(--accent-ink),#a855f7,#ec4899,var(--app-ink));background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rcGradientShift 6s ease infinite}
+.ascii-logo{margin:0;padding:0;border:0;font-family:var(--font-mono);font-size:clamp(10px,1.8vw,14px);font-weight:700;line-height:1.12;letter-spacing:0;text-align:left;white-space:pre;user-select:none;background:linear-gradient(110deg,var(--ink-strong) 20%,var(--app-ink) 46%,#ffffff 50%,var(--accent) 54%,var(--ink-strong) 80%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rcAsciiSweep 3.2s linear infinite}
 .ascii-logo-sm{font-size:clamp(7.5px,1.2vw,10px);line-height:1.1}
-@keyframes rcGradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@media (prefers-reduced-motion:reduce){.ascii-logo{animation:none}}
+@keyframes rcAsciiSweep{0%{background-position:130% 0}100%{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){.ascii-logo{animation:none;background:none;color:var(--ink-strong);-webkit-text-fill-color:var(--ink-strong)}}
 
 /* Room of the Week Showcase */
 .rotw-cta{border-top:0}
@@ -323,11 +323,15 @@ footer{border-top:1px solid var(--line)}
 .diff-medium .diff-bars i:nth-child(1),.diff-medium .diff-bars i:nth-child(2){opacity:1}
 .diff-hard{color:#dc2626;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
 .diff-hard .diff-bars i{opacity:1}
+.diff-insane{color:#9333ea;border-color:rgba(147,51,234,.55);background:rgba(147,51,234,.12)}
+.diff-insane .diff-bars i{opacity:1}
 :root[data-theme="dark"] .diff-easy{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
 :root[data-theme="dark"] .diff-medium{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
 :root[data-theme="dark"] .diff-hard{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+:root[data-theme="dark"] .diff-insane{color:#c084fc;border-color:rgba(192,132,252,.5);background:rgba(168,85,247,.16)}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .diff-easy{color:#4ade80;border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.12)}
   :root:not([data-theme="light"]) .diff-medium{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
   :root:not([data-theme="light"]) .diff-hard{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+  :root:not([data-theme="light"]) .diff-insane{color:#c084fc;border-color:rgba(192,132,252,.5);background:rgba(168,85,247,.16)}
 }
